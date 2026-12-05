@@ -1,4 +1,5 @@
 """Build the private, static bilingual preview. Run from any working directory."""
+import argparse
 from html import escape
 import json
 from pathlib import Path
@@ -8,16 +9,21 @@ from xml.etree import ElementTree as ET
 
 from site_data import BRAND, DOMAIN, FAQ, LANGUAGES, MEDIA, PAGES, PROCESS, ROUTES, SERVICES
 from quote_flow import render_quote
+from geography import render_area, render_ontario
+from offerings import OFFERINGS, render_catalogue, render_examples, render_related
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'dist'
+CANDIDATE_OUT = ROOT / 'dist-release'
+SEARCH_EXCLUDED = {'quote', 'privacy', '404'}
 
 
 class Page:
-    def __init__(self, key, lang):
+    def __init__(self, key, lang, release_candidate=False):
         self.key = key
         self.lang = lang
         self.i = int(lang == "fr")
+        self.release_candidate = release_candidate
 
     def t(self, en, fr):
         return fr if self.i else en
@@ -53,7 +59,9 @@ class Page:
                    (' aria-current="true"' if self.i == j else '') + f'>{code.upper()}</a>' for j, code in enumerate(LANGUAGES)]
         brand = self.wordmark(dark_background=True)
         labels = {"services": self.t("Services","Services"), "buyers": self.t("Contractors & property managers","Entrepreneurs et gestionnaires"), "area": self.t("Service area","Territoire desservi")}
-        active = "services" if self.key in SERVICES else self.key
+        active = {"catalogue": "services", "ontario": "area"}.get(self.key, self.key)
+        if self.key in SERVICES:
+            active = "services"
         nav = ''.join(f'<a href="{self.url(k)}"'+(' aria-current="page"' if k == self.key else ' class="current"' if k == active else '')+f'>{v}</a>' for k,v in labels.items())
         return f'''<a class="skip" href="#main">{self.t("Skip to content","Aller au contenu")}</a>
 <header class="mast"><div class="mast-inner">{brand}<nav id="site-navigation" class="site-nav" aria-label="{self.t("Main navigation","Navigation principale")}">{nav}</nav>
@@ -62,7 +70,8 @@ class Page:
 <button type="button" class="menu-toggle" aria-controls="site-navigation" aria-expanded="false" aria-label="Menu"><span></span><span></span></button></div></div></header>'''
 
     def footer(self):
-        links = (self.link("services", "Services"),self.link("area",self.t("Service area","Territoire desservi")),self.link("about",self.t("About","À propos")),self.link("privacy",self.t("Privacy","Confidentialité")))
+        links = (self.link("services", "Services"), self.link("catalogue", self.t("Access packages","Forfaits d’accès")),
+                 self.link("examples", self.t("Project examples","Exemples de projets")), self.link("ontario", "Ontario"), self.link("area",self.t("Service area","Territoire desservi")),self.link("about",self.t("About","À propos")),self.link("privacy",self.t("Privacy","Confidentialité")))
         return f'''<footer><div class="frame footer-row"><div>{self.wordmark()}<p>ScaffoldServices.ca</p></div><nav aria-label="{self.t("Footer","Pied de page")}">{"".join(links)}</nav></div></footer>'''
 
     def service_cards(self):
@@ -91,9 +100,13 @@ class Page:
 <h1>{self.t("Commercial scaffolding for building repairs and maintenance.","Échafaudages commerciaux pour la réparation et l’entretien des bâtiments.")}</h1>
 <p>{self.t("Scaffold rental, installation and removal for storefront repairs and hard-to-reach interiors. Send site details and photos for a written quote.","Location, montage et démontage d’échafaudages pour les devantures et les travaux intérieurs en hauteur. Transmettez les détails et les photos du chantier pour obtenir une soumission.")}</p>
 <div class="hero-actions">{self.quote()}{self.link("services",self.t("Explore services","Voir les services"),"subtle")}</div></div>{self.photo("storefront",True)}</section>
-<section class="frame services-block" id="services"><div class="section-heading"><h2>{self.t("Scaffolding services","Services d’échafaudage")}</h2>{self.link("services",self.t("Compare services","Comparer les services"),"textlink")}</div>{self.service_cards()}</section>
+<nav class="market-nav" aria-label="{self.t("Project location","Lieu du chantier")}"><div class="frame"><strong>{self.t("Planning a project in Ontario?","Vous planifiez des travaux en Ontario?")}</strong>{self.link("ontario",self.t("Plan by Ontario city","Planifier par ville ontarienne"),"textlink")}{self.link("area",self.t("Find another Canadian city","Trouver une autre ville canadienne"),"textlink")}</div></nav>
+<section class="frame services-block" id="services"><div class="section-heading"><h2>{self.t("Scaffolding services","Services d’échafaudage")}</h2>{self.link("services",self.t("Compare services","Comparer les services"),"textlink")}</div>{self.service_cards()}<p class="catalogue-entry">{self.link("catalogue", self.t("Browse access packages and equipment","Consulter les forfaits d’accès et le matériel"), "textlink")}</p></section>
 {self.steps()}
-<section class="frame feature"><div><p class="eyebrow">{self.t("Occupied buildings","Immeubles occupés")}</p><h2>{self.t("When the lobby stays open.","Quand le hall reste ouvert.")}</h2></div><div><p>{self.t("Consider a painter working over a lobby stairwell. Before estimating access, we need to know how the scaffold reaches the lobby, which doors tenants use and when the work area can be set aside.","Prenons le cas de travaux de peinture au-dessus d’un escalier. Pour évaluer les besoins, nous devons connaître le trajet du matériel, les portes utilisées par les occupants et les heures où la zone peut être réservée aux travaux.")}</p>{self.link("buyers",self.t("Site coordination checklist","Aide-mémoire pour le chantier"),"textlink")}</div></section>
+<section class="frame example-feature">{self.photo("atrium-lighting")}<div><p class="eyebrow">{self.t("Illustrated project example","Exemple de projet illustré")}</p>
+<h2>{self.t("After hours in an Ottawa atrium","En soirée dans un atrium à Ottawa")}</h2>
+<p>{self.t("In this fictional scenario, an electrician needs to reach a group of pendant lights before the lobby reopens. Two photos help scope the quote. One shows the fixtures overhead. The other shows the route from the service entrance.","Dans ce scénario fictif, un électricien doit atteindre des luminaires suspendus avant la réouverture du hall. Pour préparer la soumission, il fournit une vue des luminaires et une autre du trajet depuis l’entrée de service.")}</p>
+{self.link("examples",self.t("See three illustrated project examples","Voir les trois exemples de projets illustrés"),"textlink")}</div></section>
 <section class="faq"><div class="frame faq-inner"><h2>{self.t("Before you request a quote","Avant de demander une soumission")}</h2><div>{faqs}</div></div></section>{self.cta()}'''
 
     def intro(self, key=None):
@@ -117,6 +130,7 @@ class Page:
         body = ''.join(f'<li>{s}</li>' for s in bullets)
         return f'''<section class="detail-hero frame"><div>{self.intro()}<p>{ex}</p>{self.quote(self.key)}</div>{self.photo("facade" if exterior else "interior",True)}</section>
 <section class="frame text-grid"><div><h2>{self.t("What to include","Renseignements à fournir")}</h2><ul>{body}</ul></div><div><h2>{self.t("What affects the quote","Ce qui influence le prix")}</h2><p>{self.t("Transport depends on the delivery location and unloading route. Erection and dismantling depend on the access layout and the time available on site. Rental duration is listed separately. If the job runs longer, ask us to review the extension and pickup date.","Le transport dépend du lieu de livraison et du trajet de déchargement. Le montage et le démontage dépendent de la configuration et des heures d’accès. La durée de location est indiquée séparément. Si les travaux se prolongent, nous révisons avec vous la durée et la date de reprise.")}</p></div></section>
+{render_related(self,self.key)}
 <section class="frame reading"><h2>{self.t("What happens next","Après votre demande")}</h2><p>{self.t("We check the site details and crew availability, follow up on open questions and prepare a written scope. Your trade carries out the repair or maintenance. Installation dates are agreed after you review the quote.","Nous vérifions les détails et la disponibilité de l’équipe, précisons les points en suspens et préparons une soumission écrite. Votre entrepreneur effectue la réparation ou l’entretien. Nous convenons des dates de montage après l’examen de la soumission.")}</p>{self.quote(self.key)}</section>'''
 
     def buyers(self):
@@ -132,11 +146,6 @@ class Page:
         cards = ''.join('<article><h2>'+h+'</h2><ul>'+''.join('<li>'+b+'</li>' for b in items)+'</ul></article>' for h,items in groups)
         return '<section class="frame">'+self.intro()+f'<div class="text-grid buyers-grid">{cards}</div></section>'+self.cta()
 
-    def area(self):
-        return f'''<section class="frame reading">{self.intro()}<h2>{self.t("Start with the site location","Commencez par le lieu du chantier")}</h2><p>{self.t("We accept enquiries about projects in Canada. Availability depends on the site, transport, crew and rental dates. You can start with a city or postal code and discuss the exact delivery address later.","Nous recevons les demandes pour des projets au Canada. La disponibilité dépend du chantier, du transport, de l’équipe et des dates de location. Pour commencer, indiquez la ville ou le code postal. L’adresse de livraison pourra être précisée plus tard.")}</p>
-<form class="area-form" data-quote-path="{self.url("quote")}"><label for="project-location">{self.t("City or postal code","Ville ou code postal")}</label><input id="project-location" type="text" maxlength="140" required><button type="submit" class="button primary">{self.t("Continue to quote","Poursuivre la demande")}</button></form>
-<noscript>{self.link("quote", self.t("Enter the location on the quote form","Indiquer le lieu dans le formulaire de soumission"))}</noscript></section>'''
-
     def privacy(self):
         pairs = [
             (self.t("What the preview receives","Renseignements reçus dans l’aperçu"),self.t("Use sample details and photos when trying the form. A submission includes the name, contact method, location and scope you enter, together with any optional details and photos you choose to send. Avoid identifiable people and confidential site documents.","Utilisez des coordonnées et des photos fictives pour essayer le formulaire. La demande comprend le nom, le moyen de contact, le lieu et la description du projet ainsi que les précisions et photos que vous choisissez de joindre. Évitez les personnes identifiables et les documents confidentiels.")),
@@ -150,12 +159,15 @@ class Page:
         if self.key == "quote":
             return render_quote(self.lang)
         if self.key == "services":
-            return '<section class="frame service-index">'+self.intro()+self.service_cards()+'</section>'+self.steps()+self.cta()
+            return '<section class="frame service-index">'+self.intro()+self.service_cards()+'<div class="service-resources">'+self.link("catalogue",self.t("Compare access packages and equipment","Comparer les forfaits d’accès et le matériel"),"textlink")+self.link("examples",self.t("Browse illustrated examples","Consulter les exemples illustrés"),"textlink")+'</div></section>'+self.steps()+self.cta()
         if self.key == "about":
             return f'''<section class="frame reading">{self.intro()}<h2>{self.t("What we coordinate","Ce que nous coordonnons")}</h2><p>{self.t("Scaffold Services is the point of contact for the rental, delivery, erection, dismantling and pickup of commercial scaffolding. Your contractor handles the glazing, painting, repair or maintenance work.","Scaffold Services coordonne la location, la livraison, le montage, le démontage et la reprise des échafaudages commerciaux. Votre entrepreneur effectue les travaux de vitrerie, de peinture, de réparation ou d’entretien.")}</p><p>{self.t("Share the work area, rental period and access constraints. We check whether the site can be served, clarify missing details and agree the scope with you in writing before scheduling.","Décrivez la zone de travail, la durée de location et les contraintes d’accès. Nous vérifions la possibilité de desservir le chantier, précisons les détails manquants et convenons par écrit de la portée des travaux avant de fixer les dates.")}</p></section>{self.steps()}{self.cta()}'''
         if self.key == "404":
             return '<section class="frame reading">'+self.intro()+self.link("home",self.t("Back to home","Retour à l’accueil"),"button primary")+'</section>'
-        return {"home":self.home,"buyers":self.buyers,"area":self.area,"privacy":self.privacy}[self.key]()
+        if self.key in ("area", "ontario", "catalogue", "examples"):
+            render = {"area": render_area, "ontario": render_ontario, "catalogue": render_catalogue, "examples": render_examples}
+            return render[self.key](self)
+        return {"home":self.home,"buyers":self.buyers,"privacy":self.privacy}[self.key]()
 
     def render(self):
         title = escape(self.title(self.key)) + " | " + BRAND
@@ -169,47 +181,60 @@ class Page:
                    "logo": DOMAIN + "/assets/brand/crossbrace.png"}
             graph = [org]
             if self.key != "home":
-                parts = ["home"] + (["services"] if self.key in SERVICES else []) + [self.key]
+                parents = {"ontario": "area", "catalogue": "services", **dict.fromkeys(SERVICES, "services")}
+                parts = ["home"] + ([parents[self.key]] if self.key in parents else []) + [self.key]
                 labels = [self.t("Home","Accueil") if k=="home" else self.title(k) for k in parts]
                 items = [{"@type":"ListItem","position":n+1,"name":label,"item":DOMAIN+self.url(k)} for n,(label,k) in enumerate(zip(labels,parts))]
                 graph.append({"@type":"BreadcrumbList","itemListElement":items})
                 crumb = '<nav class="crumb frame" aria-label="'+self.t("Breadcrumb","Fil d’Ariane")+'">'+'<span aria-hidden="true">/</span>'.join(self.link(k,label) if k!=self.key else f'<span aria-current="page">{label}</span>' for k,label in zip(parts,labels))+'</nav>'
             if self.key in SERVICES:
                 graph.append({"@type":"Service","name":self.title(self.key),"provider":{"@id":org["@id"]},"url":canonical})
+            if self.key == "catalogue":
+                graph.append({"@type": "ItemList", "name": self.title("catalogue"), "itemListElement": [
+                    {"@type": "ListItem", "position": n, "name": item["name"][self.i], "url": f"{canonical}#{slug}"}
+                    for n, (slug, item) in enumerate(OFFERINGS.items(), start=1)
+                ]})
             meta += '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False)+'</script>'
+        scoped_css = '<link rel="stylesheet" href="/assets/offerings.css">' if self.key in (*SERVICES, "catalogue", "examples") else ""
+        robots = "index,follow" if self.release_candidate and self.key not in SEARCH_EXCLUDED else "noindex,nofollow"
         return f'''<!doctype html>
-<html lang="{LANGUAGES[self.lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<html lang="{LANGUAGES[self.lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="{robots}"><meta name="referrer" content="no-referrer">
 <title>{title}</title><meta name="description" content="{desc}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:locale" content="{LANGUAGES[self.lang].replace('-','_')}"><meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{DOMAIN}/assets/brand/social.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{BRAND}">{meta}
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css"><link rel="preload" href="/assets/fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin><script src="/assets/site.js" defer></script></head>
+<link rel="stylesheet" href="/assets/site.css">{scoped_css}<link rel="preload" href="/assets/fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin><script src="/assets/site.js" defer></script></head>
 <body>{self.header()}<main id="main" tabindex="-1">{crumb}{self.content()}</main>{self.footer()}</body></html>'''
 
 
-def build():
+def build(release_candidate=False):
+    output = CANDIDATE_OUT if release_candidate else OUT
     with TemporaryDirectory(prefix="scaffold-build-",dir=ROOT) as tmp:
         stage = Path(tmp)
         shutil.copytree(ROOT / 'public', stage, dirs_exist_ok=True)
         # Owner review materials are included only in this local preview target.
-        shutil.copytree(ROOT / 'design', stage / 'design')
+        if not release_candidate:
+            shutil.copytree(ROOT / 'design', stage / 'design')
         ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
         sitemap = ET.Element("urlset", xmlns=ns)
         for key in ROUTES:
             for lang in LANGUAGES:
-                page = Page(key,lang)
+                page = Page(key,lang,release_candidate)
                 route = page.url(key)
                 dest = stage / route.strip("/") / "index.html"
                 dest.parent.mkdir(parents=True,exist_ok=True)
                 dest.write_text(page.render(),encoding="utf-8")
-                if key != "404":
+                if key != "404" and (not release_candidate or key not in SEARCH_EXCLUDED):
                     ET.SubElement(ET.SubElement(sitemap,"url"),"loc").text = DOMAIN + route
         ET.ElementTree(sitemap).write(stage/"sitemap.xml",encoding="utf-8",xml_declaration=True)
-        (stage/"robots.txt").write_text("User-agent: *\nDisallow: /\n",encoding="utf-8")
-        if OUT.exists():
-            shutil.rmtree(OUT)
-        stage.rename(OUT)
-    print(f"Built {len(ROUTES)*len(LANGUAGES)} bilingual page paths in {OUT}")
+        rules = f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n" if release_candidate else "User-agent: *\nDisallow: /\n"
+        (stage/"robots.txt").write_text(rules,encoding="utf-8")
+        if output.exists():
+            shutil.rmtree(output)
+        stage.rename(output)
+    print(f"Built {len(ROUTES)*len(LANGUAGES)} bilingual page paths in {output}")
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--release-candidate", action="store_true", help="Write public search settings to dist-release/ for pre-launch review.")
+    build(parser.parse_args().release_candidate)

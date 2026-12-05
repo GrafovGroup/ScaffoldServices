@@ -1,5 +1,6 @@
 """Accessible English and Canadian French quote form for the static-site builder."""
 from html import escape
+from offerings import OFFERINGS
 
 
 def render_quote(lang):
@@ -31,6 +32,10 @@ def render_quote(lang):
     service = select_field("service", t("Scaffold service", "Service d’échafaudage"),
                            [("", unsure), ("exterior", t("Storefront or low-rise façade", "Devanture ou façade de faible hauteur")),
                             ("interior", t("Interior access", "Accès intérieur"))])
+    package_options = ''.join(
+        f'<option value="{slug}" data-service="{item["service"]}">{escape(item["name"][french])}</option>'
+        for slug, item in OFFERINGS.items()
+    )
     language = select_field("preferred_language", t("Preferred contact language", "Langue de communication souhaitée"),
                             [("", t("No preference", "Aucune préférence")), ("en", t("English", "Anglais")), ("fr", t("French", "Français"))])
     unit = select_field("height_unit", t("Unit", "Unité"), [("ft", t("Feet", "Pieds")), ("m", t("Metres", "Mètres"))])
@@ -52,6 +57,10 @@ def render_quote(lang):
         <legend>{t("Your project", "Votre projet")}</legend>
         {input_field("location", t("City or postal code", "Ville ou code postal"), 'autocomplete="off" maxlength="140" required', False)}
         {service}
+        <div class="q-field"><label for="q-package">{t("Access package or equipment", "Forfait d’accès ou matériel")} <small>({optional})</small></label>
+          <select id="q-package" name="package" aria-describedby="q-error-package">
+            <option value="">{t("Help me choose", "À déterminer")}</option>{package_options}
+          </select>{field_error("package")}</div>
         <div class="q-field"><label for="q-scope">{t("What work needs scaffold access?", "Quels travaux nécessitent un échafaudage?")}</label>
           <textarea id="q-scope" name="scope" rows="4" required maxlength="4000" aria-describedby="q-error-scope"></textarea>{field_error("scope")}</div>
         <div class="q-field"><label for="q-access">{t("What needs to stay open while the work is underway?", "Quels espaces doivent rester ouverts pendant les travaux?")} <small>({optional})</small></label>

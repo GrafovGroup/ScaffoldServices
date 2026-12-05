@@ -23,6 +23,13 @@ document.addEventListener('focusin', event => {
 });
 window.matchMedia('(min-width:65.01rem)').addEventListener('change', () => closeMenu());
 const areaForm = document.querySelector('.area-form');
+document.addEventListener('click', event => {
+  const cityLink = event.target.closest('a[data-quote-city]');
+  if (!cityLink || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  try {
+    sessionStorage.setItem('scaffold.quote.location', cityLink.dataset.quoteCity);
+  } catch { /* The quote form can also accept a location directly. */ }
+});
 if (areaForm) {
   areaForm.addEventListener('submit', event => {
     event.preventDefault();

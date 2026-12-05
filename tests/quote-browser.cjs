@@ -32,6 +32,11 @@ async function run() {
     await en.goto(url + "/services/storefront-facade-scaffolding/");
     await en.locator('a[href="/quote/?service=exterior"]').first().click();
     assert.equal(await en.locator("#q-service").inputValue(), "exterior");
+    assert.equal(await en.locator("#q-package").inputValue(), "");
+    await en.goto(url + "/services/access-packages/");
+    await en.locator('#glazing-bay a[href*="package=glazing-bay"]').click();
+    assert.equal(await en.locator("#q-package").inputValue(), "glazing-bay");
+    assert.equal(await en.locator("#q-service").inputValue(), "exterior");
     const photo = name => ({ name, mimeType: "image/png", buffer: picture });
     await en.locator("#q-name").fill("Test Glazing Contractor");
     await en.locator("#q-location").fill("Example City");
@@ -51,7 +56,10 @@ async function run() {
 
     const fr = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: "fr-CA" });
     fr.setDefaultTimeout(10000);
-    await fr.goto(url + "/quote/?service=interior");
+    await fr.goto(url + "/project-examples/");
+    await fr.locator('#atrium-lighting a[href*="package=atrium-lighting"]').tap();
+    assert.equal(await fr.locator("#q-package").inputValue(), "atrium-lighting");
+    assert.equal(await fr.locator("#q-service").inputValue(), "interior");
     await fr.locator("#q-name").fill("Gestionnaire exemple");
     await fr.locator("#q-location").fill("Ville exemple");
     await fr.locator("#q-phone").fill("514 555-0100");
@@ -63,6 +71,8 @@ async function run() {
     assert.equal(await fr.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
     assert.equal(await fr.locator("#q-name").inputValue(), "Gestionnaire exemple");
     assert.equal(await fr.locator("#q-service").inputValue(), "interior");
+    assert.equal(await fr.locator("#q-package").inputValue(), "atrium-lighting");
+    assert.equal(await fr.locator("#q-package option:checked").textContent(), "Accès aux luminaires d’un atrium");
     assert.match(await fr.locator("#q-photo-status").textContent(), /de nouveau/);
     assert.equal(await fr.locator("#q-files li").count(), 0);
     await fr.locator("#q-submit").tap();
@@ -70,10 +80,20 @@ async function run() {
     assert.equal(await fr.locator("#q-receipt-heading").textContent(), "Demande d’essai reçue");
 
     // Reject an oversized photo, then simulate a transport failure and retry the same draft.
-    await fr.goto(url + "/fr/soumission/?service=interior");
+    await fr.goto(url + "/fr/territoire-desservi/ontario/");
+    await fr.locator('a[data-quote-city="Hamilton, ON"]').tap();
+    await fr.locator("#q-submit:enabled").waitFor();
+    assert.equal(fr.url(), url + "/fr/soumission/");
+    assert.equal(await fr.locator("#q-location").inputValue(), "Hamilton, ON");
+    await fr.locator("#q-package").selectOption("interior-tower");
+    assert.equal(await fr.locator("#q-service").inputValue(), "interior");
+    await fr.locator("#q-service").selectOption("exterior");
+    assert.equal(await fr.locator("#q-package").inputValue(), "");
+    assert.ok(await fr.locator('#q-package option[value="interior-tower"]').isDisabled());
+    await fr.locator("#q-service").selectOption("interior");
+    await fr.locator("#q-package").selectOption("stairwell-painting");
     await fr.locator("#q-name").fill("Essai de reprise");
     await fr.locator("#q-phone").fill("514 555-0130");
-    await fr.locator("#q-location").fill("Ville exemple");
     await fr.locator("#q-scope").fill("Accès à la cage d’escalier.");
     await fr.locator("#q-photos").setInputFiles({ name: "large.png", mimeType: "image/png", buffer: Buffer.alloc(5 * 1024 * 1024 + 1) });
     await fr.locator("#q-error-photos:visible").waitFor();
@@ -83,6 +103,7 @@ async function run() {
     await fr.locator("#q-submit").tap();
     await fr.locator("#q-alert:visible").waitFor();
     assert.equal(await fr.locator("#q-name").inputValue(), "Essai de reprise");
+    assert.equal(await fr.locator("#q-package").inputValue(), "stairwell-painting");
     assert.equal(await fr.locator("#q-files li").count(), 1);
     await fr.locator("#q-submit").tap();
     await fr.locator("#q-receipt:visible").waitFor({ timeout: 10000 });
@@ -95,11 +116,16 @@ async function run() {
     assert.deepEqual(rows.map(row => row[1]), [2, 0, 1]);
     assert.equal(rows[0][0].access, "Keep the shop entrance open.");
     assert.equal(rows[0][0].duration, "2 days");
+    assert.equal(rows[0][0].package, "glazing-bay");
     assert.equal(rows[1][0].locale, "fr");
     assert.equal(rows[1][0].email, "");
     assert.equal(rows[1][0].target_date, "");
     assert.equal(rows[1][0].height, "");
-    console.log("3 browser journeys passed; private receiver verified once per request (2, 0, 1 attachments).");
+    assert.equal(rows[1][0].package, "atrium-lighting");
+    assert.equal(rows[1][0].service, "interior");
+    assert.equal(rows[2][0].location, "Hamilton, ON");
+    assert.equal(rows[2][0].package, "stairwell-painting");
+    console.log("3 quote journeys passed with private receiver verification, including catalogue and example selection, language switching, city transfer without URL data, and photo retry.");
   } finally {
     if (browser) await browser.close();
     host.kill("SIGINT");

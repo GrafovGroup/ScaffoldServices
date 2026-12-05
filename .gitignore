@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 dist/
+dist-release/
 .env
 .env.*
 !.env.example

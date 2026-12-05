@@ -113,10 +113,28 @@ class QuoteJourney(unittest.TestCase):
         self.assertEqual((status, response["status"]), (200, "preview_received"))
         [(content, reply)] = self.rows("SELECT details, reply_to FROM enquiries")
         self.assertIsNone(reply)
-        self.assertEqual(json.loads(content)["scope"], values["scope"])
+        details = json.loads(content)
+        self.assertEqual(details["scope"], values["scope"])
+        self.assertEqual(details["package"], "")
         self.assertEqual(self.rows("SELECT COUNT(*) FROM attachments")[0][0], 0)
         self.assertIn("Demande d’essai reçue", render_quote("fr"))
         self.assertIn("What needs to stay open while the work is underway?", render_quote("en"))
+
+    def test_package_is_validated_against_its_service(self):
+        for package, service in (("unknown-package", "interior"), ("interior-tower", "exterior")):
+            with self.subTest(package=package, service=service):
+                values = dict(self.values, locale="fr", package=package, service=service)
+                status, response = self.post(values)
+                self.assertEqual(status, 422)
+                self.assertIn("package", response["fields"])
+        self.assertEqual(self.rows("SELECT COUNT(*) FROM enquiries")[0][0], 0)
+
+        values = dict(self.values, package="interior-tower", service="", location="Hamilton, ON")
+        self.assertEqual(self.post(values)[0], 200)
+        [(content,)] = self.rows("SELECT details FROM enquiries")
+        details = json.loads(content)
+        self.assertEqual((details["package"], details["service"], details["location"]),
+                         ("interior-tower", "interior", "Hamilton, ON"))
 
     def test_oversize_and_delivery_failure_retry(self):
         values = dict(self.values, locale="fr")

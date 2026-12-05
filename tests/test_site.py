@@ -145,6 +145,86 @@ class BilingualSite(unittest.TestCase):
                     self.assertEqual([item["position"] for item in items], list(range(1, len(items) + 1)))
                     self.assertTrue(all(item["item"] in expected for item in items))
 
+    def test_city_guides_cover_major_markets_in_both_languages(self):
+        # Named centres of all 41 Statistics Canada CMAs, all provincial and
+        # territorial capitals, and larger municipalities within those metros.
+        markets = {
+            "ON": ("Toronto", "Ottawa", "Kingston", "Belleville", "Quinte West", "Peterborough",
+                   "Oshawa", "Hamilton", "St. Catharines", "Niagara Falls", "Kitchener", "Cambridge",
+                   "Waterloo", "Brantford", "Guelph", "London", "Windsor", "Barrie", "Greater Sudbury",
+                   "Thunder Bay", "Mississauga", "Brampton", "Markham", "Vaughan", "Oakville",
+                   "Richmond Hill", "Burlington", "Whitby", "Milton", "Ajax", "Chatham-Kent",
+                   "Clarington", "Pickering",),
+            "QC": ("Montréal", "Quebec City", "Gatineau", "Saguenay", "Sherbrooke", "Trois-Rivières",
+                   "Drummondville", "Laval", "Longueuil", "Lévis", "Terrebonne",
+                   "Saint-Jean-sur-Richelieu",),
+            "BC": ("Vancouver", "Victoria", "Kelowna", "Kamloops", "Chilliwack", "Nanaimo",
+                   "Abbotsford", "Mission", "Surrey", "Burnaby", "Richmond", "Coquitlam",
+                   "Langley Township", "Saanich", "Delta", "Maple Ridge",),
+            "AB": ("Calgary", "Edmonton", "Red Deer", "Lethbridge", "Strathcona County",),
+            "SK": ("Saskatoon", "Regina",),
+            "MB": ("Winnipeg",),
+            "NB": ("Moncton", "Fredericton", "Saint John",),
+            "NS": ("Halifax", "Cape Breton",),
+            "NL": ("St. John’s",),
+            "PE": ("Charlottetown",),
+            "YT": ("Whitehorse",),
+            "NT": ("Yellowknife",),
+            "NU": ("Iqaluit",),
+        }
+        french = {"Quebec City": "Québec", "Greater Sudbury": "Grand Sudbury", "St. John’s": "Saint-Jean de Terre-Neuve",
+                  "Langley Township": "Canton de Langley", "Strathcona County": "Comté de Strathcona", "Cape Breton": "Cap-Breton"}
+        for index in range(2):
+            with self.subTest(locale=index):
+                locations = set()
+                for key in ("area", "ontario"):
+                    main = self.pages[ROUTES[key][index]][2].find(".//main")
+                    links = main.findall(".//a[@data-quote-city]")
+                    for link in links:
+                        self.assertEqual(link.get("href"), ROUTES["quote"][index])
+                        self.assertTrue(link.text.strip())
+                        city = link.get("data-quote-city")
+                        locations.add(city)
+                        if key == "ontario":
+                            self.assertTrue(city.endswith(", ON"), city)
+                    if key == "ontario":
+                        self.assertGreaterEqual(len({a.get("data-quote-city") for a in links}), 45)
+                    other = "area" if key == "ontario" else "ontario"
+                    self.assertIsNotNone(main.find(f".//a[@href='{ROUTES[other][index]}']"))
+                self.assertGreaterEqual(len(locations), 96)
+                for code, names in markets.items():
+                    for name in names:
+                        label = french.get(name, name) if index else name
+                        self.assertIn(f"{label}, {code}", locations)
+
+    def test_release_candidate_sitemap_and_robots_match_the_public_content(self):
+        # Exercise the release target alongside the default preview without
+        # ever opening a listener or writing to the running preview's output.
+        candidate = self.dist.parent / "release"
+        with patch.object(build, "CANDIDATE_OUT", candidate):
+            build.build(release_candidate=True)
+        self.assertFalse((candidate / "design").exists())
+        self.assertTrue((self.dist / "design" / "index.html").is_file())
+        rules = (candidate / "robots.txt").read_text().splitlines()
+        self.assertIn("Allow: /", rules)
+        self.assertNotIn("Disallow: /", rules)
+        self.assertIn(f"Sitemap: {DOMAIN}/sitemap.xml", rules)
+        published = []
+        for route, (key, _, _) in self.pages.items():
+            with self.subTest(route=route):
+                source = (candidate / route.strip("/") / "index.html").read_text(encoding="utf-8")
+                head = Document(source).root.find("head")
+                directives = head.find("meta[@name='robots']").get("content").split(",")
+                if key in {"quote", "privacy", "404"}:
+                    self.assertIn("noindex", directives)
+                else:
+                    self.assertNotIn("noindex", directives)
+                    self.assertNotIn("nofollow", directives)
+                    self.assertEqual(head.find("link[@rel='canonical']").get("href"), DOMAIN + route)
+                    published.append(DOMAIN + route)
+        entries = ET.parse(candidate / "sitemap.xml").findall(".//{*}loc")
+        self.assertCountEqual([entry.text for entry in entries], published)
+
     def test_landmarks_labels_and_working_entry_points(self):
         for route, (key, index, root) in self.pages.items():
             with self.subTest(route=route):

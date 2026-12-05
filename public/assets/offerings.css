@@ -1,0 +1,134 @@
+.scope-catalogue,
+.project-examples,
+.scope-related {
+  padding-bottom: clamp(3rem, 6vw, 6rem);
+}
+
+.scope-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.8rem;
+  padding-block: .8rem;
+  border-block: 1px solid var(--line);
+}
+
+.scope-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 650;
+}
+
+.scope-group {
+  padding-block: clamp(2.4rem, 4vw, 4.6rem) 1rem;
+}
+
+.scope-group > p,
+.scope-option p,
+.example-text p,
+.example-origin {
+  margin-top: .85rem;
+}
+
+.scope-options {
+  margin-top: 1.45rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: clamp(1.25rem, 3vw, 3.5rem);
+}
+
+.scope-option {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  border-top: 3px solid var(--ink);
+  padding-block: 1rem .4rem;
+}
+
+.scope-option h3 {
+  font-size: clamp(1.65rem, 2.6vw, 2.6rem);
+}
+
+.scope-option .scope-check,
+.example-origin {
+  color: var(--sub);
+}
+
+.scope-option .textlink {
+  margin-top: auto;
+  padding-top: .85rem;
+}
+
+.scope-related {
+  padding-top: .75rem;
+}
+
+.scope-related ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  column-gap: clamp(1rem, 3vw, 3rem);
+}
+
+.scope-related li {
+  border-top: 1px solid var(--line);
+}
+
+.scope-related .textlink {
+  min-height: 44px;
+}
+
+.project-examples .page-intro {
+  padding-bottom: 0;
+}
+
+.example-origin {
+  margin-bottom: clamp(1.7rem, 4vw, 4.5rem);
+}
+
+.example-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.3rem, 4vw, 4.5rem);
+  border-top: 1px solid var(--line);
+  padding-block: clamp(1.5rem, 3.3vw, 3.5rem);
+}
+
+.example-story .photo {
+  aspect-ratio: 3 / 2;
+}
+
+.example-story h2,
+.scope-related h2 {
+  font-size: clamp(2.25rem, 3.6vw, 4rem);
+  text-wrap: balance;
+}
+
+.example-text dl {
+  margin: 1.15rem 0 0;
+}
+
+.example-text dt {
+  font-weight: 700;
+}
+
+.example-text dd {
+  margin: .22rem 0 .95rem;
+  line-height: 1.58;
+}
+
+.example-actions {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.3rem;
+}
+
+@media (max-width: 48rem) {
+  .example-story,
+  .scope-related ul {
+    grid-template-columns: 1fr;
+  }
+}

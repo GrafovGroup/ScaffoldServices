@@ -1,0 +1,31 @@
+# Ontario and Canadian enquiry markets
+
+**Reviewed 5 December 2026.** Ontario is the owner’s priority. The city directory is a way to request and scope a commercial scaffold rental. The operator confirms crew, equipment, transport and dates for each site before quoting.
+
+## Markets included
+
+The two area guides contain **96 distinct selectable project locations**, including **45 in Ontario**. The Canadian guide links directly to the Ontario guide and groups other locations by province or territory. The Ontario guide groups locations by travel region and gives contractors and property managers preparation guidance. The free-text entry accepts other Canadian cities and postal codes.
+
+- **Metropolitan coverage.** Include the named population centres of all 41 census metropolitan areas (CMAs) in the 2021 Standard Geographical Classification. Multi-centre CMAs include both Ottawa and Gatineau, Belleville and Quinte West, the Kitchener–Cambridge–Waterloo cities, St. Catharines and Niagara Falls, and Abbotsford and Mission. The January 2026 subprovincial estimates release reports 41 CMAs using those boundaries. [Statistics Canada CMA classification](https://www23.statcan.gc.ca/imdb/p3VD.pl?CLV=1&CPV=A&CST=01012021&CVD=1348194&Function=getVD&MLV=3&TVD=1348193) · [2025 population estimates release](https://www150.statcan.gc.ca/n1/daily-quotidien/260114/dq260114a-eng.htm)
+- **Large municipalities within metros.** Include all 68 census subdivisions with at least 100,000 residents in Statistics Canada’s July 1, 2025 estimates. This adds places such as Mississauga, Laval, Surrey, the Township of Langley and the Cape Breton Regional Municipality. Verified by filtering Table 17-10-0155-01 to year 2025, subdivision identifiers beginning with `2021A0005`, and `VALUE >= 100000`. Name matching allows localized display names, including Grand Sudbury and Québec. These entries overlap the CMA list. [Statistics Canada municipal estimates](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710015501)
+- **Regional access.** Include each provincial or territorial capital and selected additional regional centres. Charlottetown, Whitehorse, Yellowknife and Iqaluit provide entry points outside the CMA list. Ontario additions such as North Bay, Sault Ste. Marie, Sarnia and Cornwall make regional enquiries easier to place. [Government of Canada capital-city references](https://natural-resources.canada.ca/maps-tools-publications/maps/geographical-names-canada/origin-names-canadas-provincial-territorial-capitals)
+
+## Operational and search status
+
+| Region | Enquiry content | Operating evidence | Indexing status |
+| --- | --- | --- | --- |
+| Ontario | Bilingual Ontario guide, seven geographical groups, site-planning guidance and four municipal resources | Owner-selected priority. Crew locations, dispatch radius and site availability require operator confirmation. | Private preview with noindex. |
+| Other nine provinces and three territories | Localized city entry points, Canada-wide city/postal-code form and project-specific quote flow | Owner-authorized national enquiries. Delivery and installation depend on site review. | Private preview with noindex. |
+
+The preview uses a national hub and a dedicated Ontario planning hub. Individual city names are ordinary crawlable HTML within those guides. The location buttons start a quote in the visitor’s language. Keep arbitrary addresses and form entries out of URLs. City selection does not create a city-specific landing page or location parameter for indexing.
+
+For an authorized release, verify domain control, live form delivery, final HTTPS routes, indexability, sitemap and canonical URLs. Individual local pages can be added when specific operational evidence and distinct, useful local content exist. The maintained market directory is in [geography.py](../geography.py).
+
+## Ontario planning sources
+
+Consulted the relevant city guidance on 5 December 2026. The Ontario page describes information a buyer can supply about access and directs them to the relevant municipal process. No fees, permit timelines, approvals or universal legal obligations are promised.
+
+- Toronto gives examples involving movement or storage beyond a property line and occupation of public space. [Street Occupation Permit](https://www.toronto.ca/services-payments/building-construction/infrastructure-city-construction/construction-standards-permits/construction-permits/street-occupation-permit/)
+- Ottawa identifies deliveries, unloading and other construction uses in the municipal right of way. [English guidance](https://ottawa.ca/en/planning-development-and-construction/construction-right-way/temporary-construction-related-encroachments) · [Guide en français](https://ottawa.ca/fr/urbanisme-amenagement-et-construction/construction-sur-lemprise/empietements-temporaires-relies-la-construction)
+- Hamilton distinguishes short-term lane or sidewalk use and full road closures. [Temporary Road Use Permits](https://www.hamilton.ca/home-neighbourhood/getting-around/driving-traffic/temporary-road-use-permits)
+- London gives equipment storage and road occupancy as examples in its right-of-way guidance. [Work Approval Permits](https://london.ca/living-london/building-renovating/work-approval-permits)

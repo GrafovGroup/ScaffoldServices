@@ -22,13 +22,14 @@ import time
 from urllib.parse import urlsplit
 import uuid
 import warnings
+from offerings import OFFERINGS
 
 MAX_FILE = 5 * 1024 * 1024
 MAX_FILES = 3
 MAX_BODY = MAX_FILES * MAX_FILE + 128 * 1024
 MAX_PIXELS = 52_000_000  # Includes typical 48 MP phone photos.
 FIELDS = {"name": 120, "email": 254, "phone": 40, "company": 160, "location": 140,
-          "scope": 4000, "access": 1500, "service": 12, "target_date": 10, "duration": 100,
+          "scope": 4000, "access": 1500, "service": 12, "package": 60, "target_date": 10, "duration": 100,
           "height": 16, "height_unit": 2, "preferred_language": 2, "locale": 2,
           "request_id": 36, "website": 128}
 MESSAGES = {
@@ -112,6 +113,12 @@ def validated_parts(content_type, body):
                          ("height_unit", {"", "ft", "m"}), ("locale", {"en", "fr"})):
         if fields[key] not in choices:
             errors[key] = "choice"
+    if fields["package"]:
+        item = OFFERINGS.get(fields["package"])
+        if item is None or fields["service"] not in ("", item["service"]):
+            errors["package"] = "choice"
+        else:
+            fields["service"] = item["service"]
     if fields["target_date"]:
         try:
             date.fromisoformat(fields["target_date"])

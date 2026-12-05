@@ -747,3 +747,92 @@ footer nav {
     display:none;
   }
 }
+
+.market-nav {
+  border-block: 1px solid var(--line);
+  background: #eae9e3;
+}
+.market-nav .frame, .service-resources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem 1.75rem;
+  padding-block: .8rem;
+}
+.market-nav strong {
+  font-family: var(--heading);
+  font-size: 1.55rem;
+  font-weight: 600;
+  margin-right: auto;
+}
+.catalogue-entry, .service-resources {
+  border-top: 1px solid var(--line);
+  max-width: none;
+  margin-top: 1.6rem;
+  padding-top: .65rem;
+}
+.example-feature {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: clamp(1.7rem, 5vw, 5.5rem);
+  padding-block: clamp(2.7rem, 5vw, 6rem);
+}
+.example-feature .photo { aspect-ratio: 3 / 2; }
+.example-feature h2 { max-width: 16ch; margin-block: .6rem 1rem; }
+.example-feature .textlink { margin-top: .7rem; }
+.geo-intro {
+  display: grid;
+  grid-template-columns: 1.25fr minmax(18rem, .75fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 6.5rem);
+  padding-block: clamp(2rem, 4vw, 5rem);
+}
+.geo-intro .page-intro { padding: 0; }
+.geo-location {
+  border-top: 4px solid var(--orange);
+  background: #eae9e3;
+  padding: clamp(1.25rem, 2.5vw, 2.5rem);
+}
+.geo-location h2, .geo-region h3, .geo-reference h3 {
+  font-size: clamp(1.6rem, 2.25vw, 2.4rem);
+  margin-bottom: .5rem;
+}
+.geo-location .area-form { margin-top: 1.1rem; }
+.geo-section { padding-block: clamp(2rem, 4vw, 4.4rem); border-top: 1px solid var(--line); }
+.geo-section > h2 { font-size: clamp(2.2rem, 3.5vw, 3.8rem); }
+.geo-section > p { margin-block: .75rem 1.2rem; }
+.geo-region-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.5rem clamp(1.25rem, 3.3vw, 3.5rem);
+  margin-block: 1.45rem;
+}
+.geo-region, .geo-reference { border-top: 2px solid var(--ink); padding-top: .9rem; }
+.geo-region p, .geo-reference p { color: var(--sub); }
+.geo-cities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem .95rem;
+  list-style: none;
+  padding: 0;
+  margin: .65rem 0 0;
+}
+.geo-cities a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1rem;
+  text-decoration-color: #8e9692;
+}
+.geo-cities a:hover { text-decoration-color: var(--rust); color: var(--rust); }
+.geo-reference a { margin-top: .5rem; }
+footer nav { justify-content: flex-end; }
+@media (max-width: 48rem) {
+  .market-nav strong { flex-basis: 100%; }
+  .geo-intro, .example-feature { grid-template-columns: 1fr; }
+  .geo-region-grid { grid-template-columns: 1fr; }
+  footer nav { justify-content: flex-start; }
+}
+
+.geo-illustrated .photo { aspect-ratio: 2 / 1; margin-bottom: 1.2rem; }

@@ -14,14 +14,17 @@ ROUTES = {
     "interior": ("/services/interior-access-scaffolding/", "/fr/services/echafaudage-interieur/"),
     "buyers": ("/contractors-property-managers/", "/fr/entrepreneurs-gestionnaires/"),
     "area": ("/service-area/", "/fr/territoire-desservi/"),
+    "ontario": ("/service-area/ontario/", "/fr/territoire-desservi/ontario/"),
+    "catalogue": ("/services/access-packages/", "/fr/services/forfaits-acces/"),
+    "examples": ("/project-examples/", "/fr/exemples-de-projets/"),
     "about": ("/about/", "/fr/a-propos/"),
     "quote": ("/quote/", "/fr/soumission/"),
     "privacy": ("/privacy/", "/fr/confidentialite/"),
     "404": ("/404/", "/fr/404/")
 }
 PAGES = {
-    "home": (("Commercial scaffold rental with installation", "Location d’échafaudages commerciaux avec montage"),
-             ("Scaffold rental, delivery, installation and removal for storefront repairs and interior maintenance. Send site details and photos for a written quote.", "Location, livraison, montage et démontage d’échafaudages pour devantures et travaux intérieurs. Transmettez les détails et les photos de votre chantier.")),
+    "home": (("Commercial scaffold rental enquiries in Ontario and Canada", "Location d’échafaudages en Ontario et au Canada"),
+             ("Planning scaffold access for a storefront or commercial interior? Explore Ontario project planning, compare installed rental packages and check availability by city across Canada.", "Préparez un projet d’échafaudage pour une devanture ou un intérieur commercial. Consultez le guide ontarien, comparez les options de location avec montage et vérifiez la disponibilité par ville au Canada.")),
     "services": (("Scaffolding services", "Services d’échafaudage"),
                  ("Compare exterior and interior scaffold access by work area, delivery route and what needs to stay open.", "Comparez les services pour l’extérieur et l’intérieur selon le lieu des travaux, le trajet de livraison et les accès à maintenir.")),
     "exterior": (("Storefront & façade scaffolding", "Échafaudages pour devantures et façades"),
@@ -30,8 +33,14 @@ PAGES = {
                  ("Plan interior scaffold access for maintenance above lobbies, atriums and stairwells, from the unloading route to the work area.", "Planifiez l’accès en hauteur dans un hall, un atrium ou une cage d’escalier, du point de déchargement à la zone de travail.")),
     "buyers": (("Contractors & property managers", "Entrepreneurs et gestionnaires immobiliers"),
                ("Estimating and coordination checklists for commercial trades and property managers planning scaffold access.", "Préparez les renseignements nécessaires à l’estimation et à la coordination de travaux en hauteur dans un immeuble commercial.")),
-    "area": (("Check service availability", "Vérifier la disponibilité du service"),
-             ("Send your Canadian city or postal code to check whether delivery and a scaffold crew are available for your site.", "Indiquez votre ville ou votre code postal au Canada pour vérifier les possibilités de livraison et de montage à votre chantier.")),
+    "area": (("Scaffolding enquiries by Canadian city", "Demandes d’échafaudage par ville au Canada"),
+             ("Start with Ontario or find your city by province or territory. Check scaffold rental, delivery and crew availability for a commercial project.", "Commencez par l’Ontario ou cherchez votre ville par province ou territoire. Vérifiez la disponibilité du matériel, de la livraison et de l’équipe pour un chantier commercial.")),
+    "ontario": (("Scaffold rental planning in Ontario", "Planifier une location d’échafaudage en Ontario"),
+                ("Prepare a commercial scaffold enquiry in Ontario, from Toronto and Ottawa to Windsor, Sudbury and Thunder Bay. Select your city and plan access around the site.", "Préparez une demande pour un échafaudage commercial en Ontario, de Toronto et Ottawa à Windsor, Sudbury et Thunder Bay. Choisissez votre ville et précisez les accès au chantier.")),
+    "catalogue": (("Scaffold access packages and rental equipment", "Forfaits d’accès et matériel d’échafaudage"),
+                  ("Compare installed scaffold options for glazing bays, masonry, signage, stairwells and atriums. Carry your requested work platform or access package into a quote.", "Comparez les options avec montage pour vitrines, maçonnerie, enseignes, cages d’escalier et atriums. Ajoutez la plateforme ou le forfait voulu à votre demande de soumission.")),
+    "examples": (("Commercial scaffolding project examples", "Exemples de projets d’échafaudage commercial"),
+                 ("Explore three illustrated scaffold scenarios for storefront glazing, masonry repointing and atrium lighting, with details to include when requesting access.", "Découvrez trois scénarios illustrés en vitrerie, en rejointoiement et en éclairage d’atrium, ainsi que les renseignements utiles pour demander un accès.")),
     "about": (("About Scaffold Services", "À propos de Scaffold Services"),
               ("See how Scaffold Services reviews the scope, coordinates the rental and agrees a delivery and removal schedule with you.", "Découvrez comment nous étudions les besoins, coordonnons la location et convenons avec vous des dates de livraison et de démontage.")),
     "quote": (("Request a scaffold quote", "Demander une soumission"),
@@ -41,6 +50,9 @@ PAGES = {
     "404": (("Page not found", "Page introuvable"), ("Find scaffold services or start a quote.", "Consultez nos services d’échafaudage ou demandez une soumission."))
 }
 MEDIA = {
+    "glazing-bay": (("A single scaffold bay in front of a high storefront window, beside a separate glass entrance.", "Une travée d’échafaudage devant une vitrine en hauteur, à côté d’une entrée vitrée distincte."), ("Storefront glazing access", "Accès au vitrage d’une devanture")),
+    "masonry-access": (("A scaffold platform follows a brick wall with arched windows and a section of fresh mortar.", "Une plateforme d’échafaudage longe un mur en brique percé de fenêtres cintrées, avec une section de joints refaits."), ("Brick repointing access", "Accès pour le rejointoiement")),
+    "atrium-lighting": (("A scaffold tower beneath globe pendant lights beside an open corridor in a commercial atrium.", "Une tour d’échafaudage sous des luminaires suspendus en forme de globe, près d’un corridor ouvert dans un atrium commercial."), ("Atrium lighting access", "Accès aux luminaires d’un atrium")),
     "storefront": (("Steel scaffold along a two-storey brick storefront, with the ground-floor entrance in view.", "Échafaudage en acier devant un commerce en brique de deux étages, avec vue sur l’entrée."), ("Storefront access", "Accès à une devanture")),
     "facade": (("Scaffold platforms run along the stone façade of a low-rise commercial building.", "Plateformes d’échafaudage le long de la façade en pierre d’un petit immeuble commercial."), ("Low-rise façade access", "Accès à une façade de faible hauteur")),
     "interior": (("An access scaffold stands on the lobby floor beside an interior staircase.", "Échafaudage dans un hall, à côté d’un escalier intérieur."), ("Interior access", "Accès intérieur"))

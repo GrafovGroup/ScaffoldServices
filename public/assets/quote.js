@@ -13,14 +13,21 @@
   const locationKey = "scaffold.quote.location";
   const photos = [];
   const fieldNames = ["name", "email", "phone", "company", "location", "scope", "access",
-    "service", "preferred_language", "target_date", "duration", "height", "height_unit"];
+    "service", "package", "preferred_language", "target_date", "duration", "height", "height_unit"];
   let requestId = crypto.randomUUID();
   let busy = false;
   let acceptedReference = "";
 
   // Transfer the text once within this tab when the visitor selects the other language.
-  const service = new URLSearchParams(location.search).get("service");
+  const params = new URLSearchParams(location.search);
+  const service = params.get("service");
   if (["exterior", "interior"].includes(service)) input("service").value = service;
+  const packages = input("package");
+  const requestedPackage = Array.from(packages.options).find(option => option.value && option.value === params.get("package"));
+  if (requestedPackage && (!input("service").value || input("service").value === requestedPackage.dataset.service)) {
+    packages.value = requestedPackage.value;
+    input("service").value = requestedPackage.dataset.service;
+  }
   try {
     const saved = sessionStorage.getItem(draftKey);
     sessionStorage.removeItem(draftKey);
@@ -39,6 +46,21 @@
     sessionStorage.removeItem(locationKey);
     if (area) input("location").value = area;
   } catch { /* All fields also accept manual entry. */ }
+
+  function filterPackages() {
+    const selectedService = input("service").value;
+    for (const option of packages.options) {
+      const unavailable = Boolean(option.value && selectedService && option.dataset.service !== selectedService);
+      if (unavailable && option.selected) packages.value = "";
+      option.hidden = option.disabled = unavailable;
+    }
+  }
+  filterPackages();
+  input("service").addEventListener("change", filterPackages);
+  packages.addEventListener("change", () => {
+    if (packages.value) input("service").value = packages.selectedOptions[0].dataset.service;
+    filterPackages();
+  });
 
   function focusAlert(message) {
     alertBox.textContent = message;
