@@ -5,6 +5,9 @@ BARRIE_BYLAW = "https://www.barrie.ca/Right-of-Way-Bylaw.pdf"
 KINGSTON_PERMITS = "https://www.cityofkingston.ca/applications-licences-and-permits/right-of-way-permits/"
 PETERBOROUGH_PERMITS = "https://www.peterborough.ca/council-city-hall/applications-licences-and-permits/"
 BELLEVILLE_PERMITS = "https://www.belleville.ca/walk-ride-and-drive/road-permits/"
+CORNWALL_STREETS_BYLAW = "https://www.cornwall.ca/media/zazkvti2/056-03-streets.pdf"
+QUINTE_WEST_PERMITS = "https://quintewest.ca/roads-sidewalks-trails/signs-permits/"
+KAWARTHA_LAKES_PERMITS = "https://www.kawarthalakes.ca/government-administration/applications-licences-and-permits/"
 
 
 CENTRAL_EAST_GUIDES = {
@@ -226,6 +229,138 @@ CENTRAL_EAST_GUIDES = {
                 "Belleville cite les travaux d’entretien d’immeubles réalisés depuis un trottoir parmi les exemples d’occupation de la voie publique. Son guide donne accès à la demande de permis si l’installation prévue doit occuper le trottoir pour atteindre une façade privée.",
             ),
             "url": (BELLEVILLE_PERMITS, BELLEVILLE_PERMITS),
+        },
+    },
+    "cornwall": {
+        "city": "Cornwall",
+        "title": ("Commercial scaffolding in Cornwall", "Échafaudages commerciaux à Cornwall"),
+        "description": (
+            "Plan scaffold access for Pitt Street brickwork or a high window blind in a Le Village weaving studio. Request a Cornwall quote with your site details.",
+            "Prévoyez l’accès à un mur de briques rue Pitt ou au store d’une fenêtre haute dans un atelier du Village. Demandez une soumission à Cornwall.",
+        ),
+        "intro": (
+            "A Cornwall repair may be easy to see from the street yet hard to reach from below. If a metal stair crosses the wall or a loom occupies the space beneath a window, take a side view as well as a photo of the repair itself.",
+            "À Cornwall, un élément bien visible depuis la rue peut être difficile à atteindre depuis le sol. Si un escalier métallique longe le mur ou qu’un métier à tisser occupe l’espace sous la fenêtre, joignez une vue de profil à la photo de la réparation.",
+        ),
+        "asset": "masonry-access",
+        "examples": (
+            {
+                "title": ("Brick joints behind a Pitt Street stair", "Rejointoiement derrière un escalier de la rue Pitt"),
+                "body": (
+                    "A mason is pricing two patches on the rear wall of a downtown shop. One is beside the metal stair landing and the other is behind the rising flight. Mark both patches on a photo from the yard and show the gap between the stair and the wall at each patch.",
+                    "Un maçon prépare un prix pour deux sections du mur arrière d’une boutique du centre-ville. L’une est à côté du palier de l’escalier métallique et l’autre derrière la volée de marches. Indiquez les deux sections sur une photo prise de la cour et montrez l’écart entre l’escalier et le mur à chaque endroit.",
+                ),
+                "package": "masonry-repointing",
+            },
+            {
+                "title": ("A high window blind in a Le Village weaving studio", "Le store d’une fenêtre haute dans un atelier de tissage du Village"),
+                "body": (
+                    "A blind installer needs to reach the winding mechanism at one end of a high window on Montreal Road. A floor loom stands below it and will stay in place until the current piece comes off. Show which end of the blind needs attention and when the weaver can release the floor space.",
+                    "Un installateur de stores doit accéder au mécanisme d’enroulement à une extrémité d’une fenêtre haute du chemin Montréal. Un métier à tisser occupe l’espace en dessous et y restera jusqu’à ce que la pièce en cours en soit retirée. Indiquez l’extrémité à atteindre et le moment où l’atelier pourra libérer le plancher.",
+                ),
+                "package": "interior-tower",
+            },
+        ),
+        "checklist": (
+            ("Mark the precise repair points on a wall or window photo.", "Marquez les points d’intervention sur une photo du mur ou de la fenêtre."),
+            ("Show the clearance beside the stair, loom or other fixed obstruction.", "Montrez le dégagement entre la zone de travail et l’escalier, le métier à tisser ou tout autre obstacle."),
+            ("Give separate access dates if some positions can be reached sooner than others.", "Précisez les dates d’accès à chaque emplacement si certains peuvent être libérés plus tôt que d’autres."),
+        ),
+        "resource": {
+            "title": ("Cornwall Streets By-law (PDF)", "Règlement de Cornwall sur les rues (PDF en anglais)"),
+            "body": (
+                "Cornwall’s Streets By-law addresses obstructions projecting into a public street. If the proposed setup would reach the sidewalk, show where the property line falls on the layout.",
+                "Si le matériel doit empiéter sur une rue ou un trottoir public, indiquez la limite de propriété sur votre plan et consultez le règlement municipal 056-2003 sur les rues.",
+            ),
+            "url": (CORNWALL_STREETS_BYLAW, CORNWALL_STREETS_BYLAW),
+        },
+    },
+    "quinte-west": {
+        "city": "Quinte West",
+        "title": ("Commercial scaffolding in Quinte West", "Échafaudages commerciaux à Quinte West"),
+        "description": (
+            "Prepare a scaffold quote for a Trenton hangar sign or an outfitter’s wall map near the Frankford lock. See what to measure for each Quinte West site.",
+            "Préparez une demande pour une enseigne de hangar à Trenton ou une carte murale près de l’écluse de Frankford. Voyez quoi mesurer à Quinte West.",
+        ),
+        "intro": (
+            "Include Trenton or Frankford with the street address when you request a Quinte West rental. A photo of the equipment route can save a second measurement, especially when a hangar door slides across the work area or a display panel has to turn in a passage.",
+            "Pour une location à Quinte West, précisez si le chantier se trouve à Trenton ou à Frankford lorsque vous donnez son adresse. Une photo du trajet du matériel peut éviter une autre prise de mesures, surtout si une porte de hangar coulisse devant le chantier ou qu’un panneau doit franchir un coude dans un passage.",
+        ),
+        "asset": "facade",
+        "examples": (
+            {
+                "title": ("Hangar fascia lettering in Trenton", "Lettrage sur le bandeau d’un hangar à Trenton"),
+                "body": (
+                    "A sign painter is renewing lettering on the low office wing of a hangar. When the main hangar door slides open, it parks against part of that wing. Show both door positions and mark when the operator needs to move aircraft through the opening.",
+                    "Un peintre en lettres refait le lettrage sur l’aile basse d’un hangar qui abrite les bureaux. En position ouverte, la porte coulissante du hangar recouvre une partie de cette aile. Montrez les deux positions de la porte et précisez quand l’exploitant doit y faire passer des avions.",
+                ),
+                "package": "sign-band",
+            },
+            {
+                "title": ("A route map near the Frankford lock", "Une carte des parcours près de l’écluse de Frankford"),
+                "body": (
+                    "A paddling outfitter is replacing a rigid route map mounted high on the wall of its briefing room near Lock 6. One end of the map fits under a sloping ceiling. Give both mounting heights and the panel dimensions, then trace its route from the unloading door around the turn into the room.",
+                    "Une entreprise de location de canots remplace une carte rigide des parcours fixée en hauteur dans sa salle d’accueil, près de l’écluse 6. Une extrémité de la carte se trouve sous un plafond en pente. Précisez les deux hauteurs de fixation et les dimensions du panneau, puis indiquez son trajet depuis la porte de livraison, y compris le virage à l’entrée de la salle.",
+                ),
+                "package": "interior-tower",
+            },
+        ),
+        "checklist": (
+            ("Name the community and identify the door where components can be unloaded.", "Précisez la localité et indiquez à quelle porte le matériel pourra être déchargé."),
+            ("Show the hangar door’s full travel or the clearance around both ends of the map.", "Montrez toute la course de la porte du hangar ou le dégagement aux deux extrémités de la carte."),
+            ("List the times the operator needs the hangar opening or the briefing room.", "Indiquez quand l’exploitant aura besoin du passage au hangar ou de la salle d’accueil."),
+        ),
+        "resource": {
+            "title": ("Quinte West public works permits", "Permis de travaux publics de Quinte West (en anglais)"),
+            "body": (
+                "Quinte West’s public works guide covers occupation or closure of municipal streets, sidewalks and boulevards. It links to the right-of-way work and street block applications.",
+                "Le guide des travaux publics de Quinte West traite de l’occupation et de la fermeture des rues, des trottoirs et des bordures de rue. Il donne accès aux demandes pour les travaux dans l’emprise et pour la fermeture d’une rue.",
+            ),
+            "url": (QUINTE_WEST_PERMITS, QUINTE_WEST_PERMITS),
+        },
+    },
+    "kawartha-lakes": {
+        "city": "Kawartha Lakes",
+        "title": ("Commercial scaffolding in Kawartha Lakes", "Échafaudages commerciaux à Kawartha Lakes"),
+        "description": (
+            "Plan scaffold access for an outfitter’s upper storefront glass in Bobcaygeon or acoustic drapes at a Lindsay dance school. Request a Kawartha Lakes quote.",
+            "Prévoyez l’accès à une vitrine de commerce à Bobcaygeon ou aux rideaux acoustiques d’une école de danse à Lindsay. Demandez une soumission à Kawartha Lakes.",
+        ),
+        "intro": (
+            "For a Kawartha Lakes quote, give the community and the hours when the work area is free. A Bobcaygeon outfitter may need both front doors for canoe pickups, while a Lindsay dance school may have a whole afternoon between classes.",
+            "Pour une soumission à Kawartha Lakes, précisez la localité et les heures où l’espace est libre. Un loueur de canots à Bobcaygeon peut avoir besoin des deux battants de sa porte pour remettre les embarcations. Une école de danse à Lindsay peut disposer d’un après-midi entier entre deux cours.",
+        ),
+        "asset": "glazing-bay",
+        "examples": (
+            {
+                "title": ("A fogged pane at a Bolton Street canoe outfitter", "Une vitre embuée chez un loueur de canots de la rue Bolton"),
+                "body": (
+                    "A glazier is replacing one fogged unit in a row of upper panes above a Bobcaygeon shop. Beside the affected bay, staff carry rental canoes out through double doors and turn them along the storefront. Mark the pane and the turning space on a photo, then list the booked pickup times.",
+                    "Un vitrier remplace un vitrage isolant embué dans la rangée du haut d’une devanture à Bobcaygeon. Juste à côté, le personnel sort les canots de location par une porte double, puis les fait pivoter le long de la vitrine. Sur une photo, indiquez la vitre et l’espace nécessaire à la manœuvre. Précisez à quelles heures les clients viennent chercher leurs canots.",
+                ),
+                "package": "glazing-bay",
+            },
+            {
+                "title": ("An acoustic drape above dance mirrors in Lindsay", "Un rideau acoustique au-dessus des miroirs d’une école de danse à Lindsay"),
+                "body": (
+                    "An installer is replacing the end bracket of an acoustic drape in a Kent Street West dance school. A ballet barre runs along the mirrored wall below. Give the height of the bracket, the length of the hanging drape and the distance the barre projects from the wall so the estimator can locate the work from the studio floor.",
+                    "Dans une école de danse de la rue Kent Ouest, un installateur doit remplacer le support à l’extrémité d’un rideau acoustique. Une barre de ballet longe les miroirs juste en dessous. Précisez la hauteur du support, la longueur du rideau suspendu et la distance entre la barre et les miroirs pour situer le travail depuis le plancher du studio.",
+                ),
+                "package": "interior-tower",
+            },
+        ),
+        "checklist": (
+            ("Name the community and mark the upper pane or curtain bracket on a photo.", "Nommez la localité et indiquez la vitre du haut ou le support du rideau sur une photo."),
+            ("Show the canoe’s path through the doors or measure how far the ballet barre projects from the mirrors.", "Tracez le trajet du canot à la sortie ou mesurez la distance entre la barre de ballet et les miroirs."),
+            ("Include booked pickup times or the last and next dance classes around the proposed work.", "Précisez les heures réservées pour récupérer les canots ou les heures des cours qui précèdent et suivent les travaux."),
+        ),
+        "resource": {
+            "title": ("Kawartha Lakes road permits", "Permis de voirie de Kawartha Lakes (en anglais)"),
+            "body": (
+                "The City’s permit directory lists the Work in Right-of-Way Permit under road permits for contractors occupying the municipal road allowance. Identify the street and community on any permit reference you share with your quote request.",
+                "Dans son répertoire des permis de voirie, la Ville indique quel permis concerne les entrepreneurs qui occupent l’emprise routière municipale. Si vous joignez une référence de permis à votre demande de soumission, précisez la rue et la localité visées.",
+            ),
+            "url": (KAWARTHA_LAKES_PERMITS, KAWARTHA_LAKES_PERMITS),
         },
     },
 }

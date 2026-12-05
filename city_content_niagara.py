@@ -6,6 +6,7 @@ NIAGARA_ROAD_PERMITS = (
     "planning-and-development/permits/regional-road-permits/"
 )
 NIAGARA_PERMITS = "https://niagarafalls.ca/roads-parking-and-transportation/road-permits/road-occupancy-permits/"
+WELLAND_PERMITS = "https://www.welland.ca/for-wellanders/permits-and-licences/road-occupancy-permits/"
 
 NIAGARA_GUIDES = {
     "st-catharines": {
@@ -104,6 +105,50 @@ NIAGARA_GUIDES = {
                 "Le guide municipal aide à déterminer qui gère la voie bordant l’immeuble. Il donne accès au répertoire des rues et renvoie à la Région de Niagara ou à la Commission des parcs du Niagara pour les voies relevant de leur compétence.",
             ),
             "url": (NIAGARA_PERMITS, NIAGARA_PERMITS),
+        },
+    },
+    "welland": {
+        "city": "Welland",
+        "title": ("Commercial scaffolding in Welland", "Échafaudages commerciaux à Welland"),
+        "description": (
+            "Plan scaffold access for a downtown Welland mural survey or a boat rack beside the recreational canal. See what details to send for a quote.",
+            "Prévoyez l’accès par échafaudage à une murale du centre-ville de Welland ou à un râtelier à bateaux près du canal récréatif, puis demandez une soumission.",
+        ),
+        "intro": (
+            "A mural on a side wall and a boat rack in a narrow workshop both call for a view along the work area. Show where the work starts, where it ends and how your trade will reach it.",
+            "Qu’il s’agisse d’une murale sur un mur latéral ou d’un râtelier à bateaux dans un atelier étroit, une photo prise dans le sens de la longueur aide à situer les travaux. Indiquez les deux extrémités et la voie d’accès.",
+        ),
+        "asset": "facade",
+        "examples": (
+            {
+                "title": ("A mural survey near East Main Street", "Examen d’une murale près de la rue East Main"),
+                "body": (
+                    "A downtown shop owner wants a conservator to examine peeling paint along the top of a privately commissioned mural. The mural spans a level courtyard and a section above two steps. Mark that change in level on a wide photo and show which parts need close inspection.",
+                    "Le propriétaire d’une boutique du centre-ville souhaite faire examiner par une restauratrice la peinture qui s’écaille dans le haut d’une murale qu’il a commandée. La murale longe une cour de plain-pied, puis surplombe deux marches. Sur une photo d’ensemble, indiquez ce dénivelé et les parties à examiner de près.",
+                ),
+                "package": "facade-platforms",
+            },
+            {
+                "title": ("An upper boat rack near the recreational canal", "Un râtelier en hauteur près du canal récréatif"),
+                "body": (
+                    "A rowing outfitter needs a fabricator to measure the upper brackets on a rack for racing shells. The rack can be emptied, but long boats still pass through the same door for repairs. Give the height of the brackets and the hours when the boat-handling aisle can be cleared.",
+                    "Un fournisseur de matériel d’aviron fait mesurer les supports supérieurs d’un râtelier pour des embarcations de course. Le râtelier peut être vidé, mais les bateaux à réparer passent toujours par la même porte. Précisez la hauteur des supports et les heures où l’allée de manutention pourra être libérée.",
+                ),
+                "package": "interior-tower",
+            },
+        ),
+        "checklist": (
+            ("Mark the whole work area on a photo, including changes in floor or ground level.", "Sur une photo, délimitez toute la zone visée et indiquez les dénivellations du sol ou du plancher."),
+            ("Give the highest point to inspect or measure, using the surface directly below it.", "Donnez la hauteur du point à examiner ou à mesurer à partir de la surface située directement en dessous."),
+            ("Identify the courtyard gate or workshop aisle that other users still need.", "Indiquez le portail de la cour ou l’allée de l’atelier qui doit rester accessible aux autres usagers."),
+        ),
+        "resource": {
+            "title": ("Welland road occupancy permits", "Permis d’occupation de la voie publique à Welland (en anglais)"),
+            "body": (
+                "Welland’s guide covers placing construction materials within the City’s right-of-way. It also explains that Niagara Region may be involved, depending on the road.",
+                "Le guide de Welland traite du dépôt de matériaux de construction sur l’emprise municipale. Il précise aussi qu’un permis de la région de Niagara peut être nécessaire selon la route.",
+            ),
+            "url": (WELLAND_PERMITS, WELLAND_PERMITS),
         },
     },
 }

@@ -16,6 +16,7 @@ const singleCities = [
   "Guelph", "Cambridge", "St. Catharines", "Niagara Falls", "Greater Sudbury", "Thunder Bay",
   "Milton", "Pickering", "Ajax", "Whitby", "Brantford", "Peterborough",
   "Newmarket", "Clarington", "Belleville", "Chatham-Kent", "Sarnia", "Sault Ste. Marie",
+  "Welland", "North Bay", "Cornwall", "Woodstock", "Quinte West", "Kawartha Lakes",
 ];
 
 function citySlug(name) {
@@ -246,10 +247,10 @@ async function run() {
 
     // Reject an oversized photo, then simulate a transport failure and retry the same draft.
     await fr.goto(url + "/fr/territoire-desservi/ontario/");
-    await fr.locator('a[data-quote-city="North Bay, ON"]').tap();
+    await fr.locator('a[data-quote-city="Timmins, ON"]').tap();
     await fr.locator("#q-submit:enabled").waitFor();
     assert.equal(fr.url(), url + "/fr/soumission/");
-    assert.equal(await fr.locator("#q-location").inputValue(), "North Bay, ON");
+    assert.equal(await fr.locator("#q-location").inputValue(), "Timmins, ON");
     await fr.locator("#q-package").selectOption("interior-tower");
     assert.equal(await fr.locator("#q-service").inputValue(), "interior");
     await fr.locator("#q-service").selectOption("exterior");
@@ -279,6 +280,7 @@ async function run() {
       await submitCityExample(browser, url, "Greater Sudbury", "SyntheticProjectLocation, Grand Sudbury"),
       await submitCityExample(browser, url, "Whitby", "SyntheticProjectLocation, Whitby"),
       await submitCityExample(browser, url, "Sault Ste. Marie"),
+      await submitCityExample(browser, url, "Quinte West"),
     ];
     const query = "import sys, json, sqlite3; db=sqlite3.connect(sys.argv[1]); print(json.dumps([(json.loads(d), n) for d,n in db.execute('SELECT e.details, count(a.filename) FROM enquiries e LEFT JOIN attachments a ON a.reference=e.reference GROUP BY e.request_id ORDER BY e.accepted_utc')]))";
     const result = spawnSync(python, ["-B", "-c", query, receiver], { encoding: "utf8" });
@@ -294,7 +296,7 @@ async function run() {
     assert.equal(rows[1][0].height, "");
     assert.equal(rows[1][0].package, "atrium-lighting");
     assert.equal(rows[1][0].service, "interior");
-    assert.equal(rows[2][0].location, "North Bay, ON");
+    assert.equal(rows[2][0].location, "Timmins, ON");
     assert.equal(rows[2][0].package, "stairwell-painting");
     for (const [index, example] of cityExamples.entries()) {
       const [saved] = rows[index + 3];

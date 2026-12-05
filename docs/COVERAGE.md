@@ -55,6 +55,12 @@ Both hubs link to the following city guides. Each guide includes two explicitly 
 | Chatham-Kent | A custom fascia panel in Blenheim and replacement glazing in a Wallaceburg workshop | `/service-area/ontario/chatham-kent/` | `/fr/territoire-desservi/ontario/chatham-kent/` |
 | Sarnia | A bricked-in loading door in Mitton Village and an indoor flag pulley near the waterfront | `/service-area/ontario/sarnia/` | `/fr/territoire-desservi/ontario/sarnia/` |
 | Sault Ste. Marie | Letter tracks on a Queen Street East marquee and a camera above a Steelton batting cage | `/service-area/ontario/sault-ste-marie/` | `/fr/territoire-desservi/ontario/sault-ste-marie/` |
+| Welland | A mural near East Main Street and an upper rowing-shell rack near the recreational canal | `/service-area/ontario/welland/` | `/fr/territoire-desservi/ontario/welland/` |
+| North Bay | Mortar around a Main Street West date stone and a blue-screen touch-up in a film studio | `/service-area/ontario/north-bay/` | `/fr/territoire-desservi/ontario/north-bay/` |
+| Cornwall | Brick joints behind a Pitt Street stair and a window blind above a Le Village weaving loom | `/service-area/ontario/cornwall/` | `/fr/territoire-desservi/ontario/cornwall/` |
+| Woodstock | A cornice block on Dundas Street and a convex mirror in a Commerce Way showroom | `/service-area/ontario/woodstock/` | `/fr/territoire-desservi/ontario/woodstock/` |
+| Quinte West | Hangar fascia lettering in Trenton and an outfitter’s route map near Frankford Lock 6 | `/service-area/ontario/quinte-west/` | `/fr/territoire-desservi/ontario/quinte-west/` |
+| Kawartha Lakes | Upper storefront glazing at a Bobcaygeon canoe outfitter and an acoustic drape at a Lindsay dance school | `/service-area/ontario/kawartha-lakes/` | `/fr/territoire-desservi/ontario/kawartha-lakes/` |
 
 City guide quote links carry a public city slug such as `#city=hamilton`. An example-specific link also selects its scaffold service and package. The location field stays editable. Addresses and other text entered by visitors stay out of URLs. Other named locations in the directories open the existing localized quote form directly.
 
@@ -102,3 +108,9 @@ Consulted the relevant city guidance on 5 December 2026. The Ontario page descri
 - Chatham-Kent identifies the public works permit for private projects that encroach on municipal property. [Public works permits](https://www.chatham-kent.ca/apply/permits/Pages/Public-Works-Permits.aspx)
 - Sarnia explains road occupancy and temporary use of public space alongside a private construction site. [Road occupancy permit application](https://www.sarnia.ca/engineering/road-occupancy-permit-application/)
 - Sault Ste. Marie sets out the details for an application to occupy the road, including the start date and duration. [Road occupancy bylaw (PDF)](https://saultstemarie.ca/wp-content/uploads/2024/09/2020-70-Road-Cuts.pdf)
+- Welland covers staging construction materials in the municipal right-of-way and identifies when Niagara Region may also be involved. [Road occupancy permits](https://www.welland.ca/for-wellanders/permits-and-licences/road-occupancy-permits/)
+- North Bay distinguishes street or sidewalk obstructions from temporary closures and links to both applications. [Road and sidewalk permits](https://northbay.ca/city-services/streets-sidewalks/road-sidewalk-permits/)
+- Cornwall provides its Streets By-law for work affecting public streets and sidewalks. The French guide identifies the document’s language. [Streets By-law (PDF in English)](https://www.cornwall.ca/media/zazkvti2/056-03-streets.pdf)
+- Woodstock lists façade and sign work in its guidance on temporary occupation of city property. [Road closures and permits](https://www.cityofwoodstock.ca/parking-roads-transit/road-closures/)
+- Quinte West lists permits for occupying municipal streets and sidewalks, including right-of-way work and street closures. The indexed guide confirms both applications. The city’s Cloudflare protection blocked the automated browser check. [Public works permits](https://quintewest.ca/roads-sidewalks-trails/signs-permits/)
+- Kawartha Lakes lists its Work in Right-of-Way Permit under road permits in the municipal directory. [Applications, licences and permits](https://www.kawarthalakes.ca/government-administration/applications-licences-and-permits/)

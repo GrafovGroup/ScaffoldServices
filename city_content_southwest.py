@@ -13,6 +13,7 @@ WINDSOR_PERMIT = "https://www.citywindsor.ca/residents/building/building-permits
 BRANTFORD_PERMIT = "https://www.brantford.ca/living-here/my-property/right-of-way-activity/"
 CHATHAM_KENT_PERMIT = "https://www.chatham-kent.ca/apply/permits/Pages/Public-Works-Permits.aspx"
 SARNIA_PERMIT = "https://www.sarnia.ca/engineering/road-occupancy-permit-application/"
+WOODSTOCK_PERMIT = "https://www.cityofwoodstock.ca/parking-roads-transit/road-closures/"
 
 
 GUELPH_PERMIT = "https://guelph.ca/business/licences-and-permits/street-occupancy-permits/"
@@ -385,6 +386,50 @@ SOUTHWEST_GUIDES = {
                 "Le guide de Sarnia distingue l’occupation de la voie publique de l’utilisation temporaire d’un trottoir ou d’une place de stationnement pour les besoins d’un chantier voisin. Consultez le formulaire qui correspond à l’espace que vous prévoyez occuper.",
             ),
             "url": (SARNIA_PERMIT, SARNIA_PERMIT),
+        },
+    },
+    "woodstock": {
+        "city": "Woodstock",
+        "title": ("Commercial scaffolding in Woodstock, Ontario", "Échafaudages commerciaux à Woodstock, en Ontario"),
+        "description": (
+            "Plan scaffold access for a Dundas Street cornice repair or a showroom mirror on Commerce Way. Request a quote for your Woodstock, Ontario site.",
+            "Prévoyez l’accès à une corniche de la rue Dundas ou au miroir d’une salle d’exposition sur Commerce Way. Demandez une soumission à Woodstock, en Ontario.",
+        ),
+        "intro": (
+            "A carpenter pricing a cornice repair needs to see an intact section as well as the damage. For a Woodstock scaffold quote, show both on one photo and mark what sits directly below each spot.",
+            "Pour chiffrer la réparation d’une corniche, le menuisier a besoin de voir une section intacte et la partie abîmée. Pour votre demande d’échafaudage à Woodstock, montrez les deux sur une photo et indiquez ce qui se trouve sous chacune.",
+        ),
+        "asset": "facade",
+        "examples": (
+            {
+                "title": ("Matching a missing cornice block on Dundas Street", "Un motif à reproduire sur une corniche de la rue Dundas"),
+                "body": (
+                    "A carpenter is replacing a row of small wooden blocks under a shop cornice. The last intact block is over the doorway, several metres from the gap. Mark the block to be copied and the ends of the gap so the quote covers access for both the tracing and the repair.",
+                    "Un menuisier doit refaire une rangée de petits blocs de bois sous la corniche d’une boutique. Le dernier bloc intact se trouve au-dessus de la porte, à plusieurs mètres de la partie manquante. Indiquez le bloc à reproduire et les deux extrémités de la réparation pour prévoir l’accès nécessaire au relevé du profil et à la pose.",
+                ),
+                "package": "facade-platforms",
+            },
+            {
+                "title": ("A convex mirror in a Commerce Way showroom", "Un miroir convexe dans une salle d’exposition sur Commerce Way"),
+                "body": (
+                    "A showroom manager wants a contractor to replace the ceiling bracket for a mirror above the parts counter. From the aisle the mirror looks easy to reach, but the bracket is directly over a fixed cabinet. On a side photo, label the depth of the cabinet and the height of the bracket above the floor.",
+                    "Un responsable de salle d’exposition fait remplacer la fixation au plafond d’un miroir au-dessus du comptoir des pièces. Depuis l’allée, le miroir paraît facile d’accès, mais la fixation se trouve à l’aplomb d’une armoire fixe. Sur une vue de côté, notez la profondeur de l’armoire et la hauteur de la fixation.",
+                ),
+                "package": "interior-tower",
+            },
+        ),
+        "checklist": (
+            ("Give the distance between the cornice sample and the repair, or the depth of the cabinet under the mirror.", "Indiquez la distance entre le motif intact et la réparation, ou la profondeur de l’armoire sous le miroir."),
+            ("Show which doorway or counter customers will use while the trade is working.", "Montrez quelle entrée ou quel comptoir restera accessible à la clientèle pendant les travaux."),
+            ("If the woodwork must be copied off site, list the measuring visit and the return visit separately.", "Si les pièces de bois doivent être reproduites en atelier, précisez les dates du relevé et de la pose."),
+        ),
+        "resource": {
+            "title": ("Woodstock road occupancy and access permits", "Permis d’occupation de la voie publique et d’accès à Woodstock (en anglais)"),
+            "body": (
+                "Woodstock’s road closures page links to the road occupancy and access application for work that uses City property. The City lists façade and sign work as examples. Mark the boundary between the storefront and the sidewalk on your sketch.",
+                "La page sur les fermetures de rues donne accès au formulaire à remplir pour occuper le domaine municipal. La Ville cite notamment les réfections de façades et la pose d’enseignes. Indiquez sur votre croquis la limite entre la devanture et le trottoir.",
+            ),
+            "url": (WOODSTOCK_PERMIT, WOODSTOCK_PERMIT),
         },
     },
 }

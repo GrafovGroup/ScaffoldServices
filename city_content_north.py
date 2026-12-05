@@ -7,6 +7,7 @@ SUDBURY_PERMITS = (
 )
 THUNDER_BAY_CLOSURES = "https://www.thunderbay.ca/growth/build-thunder-bay-your-one-stop-development-shop"
 SAULT_STE_MARIE_ROAD_BYLAW = "https://saultstemarie.ca/wp-content/uploads/2024/09/2020-70-Road-Cuts.pdf"
+NORTH_BAY_PERMITS = "https://northbay.ca/city-services/streets-sidewalks/road-sidewalk-permits/"
 
 NORTHERN_GUIDES = {
     "greater-sudbury": {
@@ -142,6 +143,50 @@ NORTHERN_GUIDES = {
                 "Le règlement municipal décrit les renseignements à fournir sur l’occupation prévue de la voie publique, dont la date de début et la durée. Si le chantier déborde sur l’emprise publique, indiquez l’espace qui serait occupé et pour combien de temps.",
             ),
             "url": (SAULT_STE_MARIE_ROAD_BYLAW, SAULT_STE_MARIE_ROAD_BYLAW),
+        },
+    },
+    "north-bay": {
+        "city": "North Bay",
+        "title": ("Commercial scaffolding in North Bay", "Échafaudages commerciaux à North Bay"),
+        "description": (
+            "Explore scaffold access for a carved stone on Main Street West or a film-studio paint repair in North Bay. Prepare a quote around your site and dates.",
+            "Prévoyez un échafaudage pour une pierre sculptée de la rue Main Ouest ou une retouche de peinture dans un studio de tournage à North Bay. Demandez une soumission.",
+        ),
+        "intro": (
+            "On a North Bay storefront or film set, a projecting entrance or a curved backdrop can keep the crew back from the work. Include a side view and a measurement from the nearest usable floor space to the surface your trade needs to reach.",
+            "Devant un commerce ou dans un studio de North Bay, une entrée en saillie ou un décor incurvé peut éloigner l’équipe de son point de travail. Joignez une vue de côté et mesurez la distance entre l’espace dégagé au sol et la surface à atteindre.",
+        ),
+        "asset": "masonry-access",
+        "examples": (
+            {
+                "title": ("Mortar around a date stone on Main Street West", "Joints autour d’une pierre millésimée sur la rue Main Ouest"),
+                "body": (
+                    "A mason plans to repoint the joints around a carved date stone above a shop entrance. The doorway projects beyond the wall, and the next shop shares its front step. Send the dimensions of the stone, a side view of the doorway and the neighbouring tenant’s opening hours.",
+                    "Un maçon doit refaire les joints autour d’une pierre portant une année gravée, au-dessus de l’entrée d’un commerce. L’entrée est en saillie et la marche dessert aussi la boutique voisine. Fournissez les dimensions de la pierre, une vue latérale de l’entrée et les heures d’ouverture de la boutique voisine.",
+                ),
+                "package": "masonry-repointing",
+            },
+            {
+                "title": ("A blue-screen touch-up in a North Bay film studio", "Retouche d’un fond bleu dans un studio de tournage à North Bay"),
+                "body": (
+                    "A scenic painter needs to touch up a high patch on a studio’s blue wall before the next shoot. The wall curves into the floor, leaving the flat working surface set back from the patch. A section sketch can show that distance, the patch height and the floor space the set crew can clear.",
+                    "Avant le prochain tournage, un peintre-décorateur doit retoucher une zone en hauteur sur le fond bleu d’un studio. Le raccord arrondi entre le mur et le plancher éloigne la surface plane de la zone à peindre. Un croquis en coupe peut montrer cette distance, la hauteur de la retouche et l’espace que l’équipe de plateau peut dégager au sol.",
+                ),
+                "package": "interior-tower",
+            },
+        ),
+        "checklist": (
+            ("Show the work height and the distance back to an unobstructed, level surface.", "Indiquez la hauteur des travaux et la distance jusqu’à une surface plane et dégagée."),
+            ("Mark the carved area or paint repair on a close-up and an overall photo.", "Situez la pierre sculptée ou la retouche de peinture sur une photo de près et une vue d’ensemble."),
+            ("Give the next shop opening or studio call time that sets the removal deadline.", "Précisez l’heure de réouverture du commerce ou de convocation de l’équipe de tournage avant laquelle le matériel doit être enlevé."),
+        ),
+        "resource": {
+            "title": ("North Bay road and sidewalk permits", "Permis de voirie et de trottoir à North Bay (en anglais)"),
+            "body": (
+                "North Bay’s permit guide distinguishes work that obstructs a sidewalk or parking space from a temporary closure. It links to both the street work and construction closure applications.",
+                "Le guide de North Bay distingue les travaux qui entravent un trottoir ou une place de stationnement des fermetures temporaires. On y trouve les formulaires de demande pour les travaux de voirie et pour les fermetures liées à un chantier.",
+            ),
+            "url": (NORTH_BAY_PERMITS, NORTH_BAY_PERMITS),
         },
     },
 }
