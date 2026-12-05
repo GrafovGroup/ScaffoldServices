@@ -17,7 +17,7 @@ The two area guides contain **96 distinct selectable project locations**, includ
 | Ontario | Bilingual Ontario guide, seven geographical groups, site-planning guidance and four municipal resources | Owner-selected priority. Crew locations, dispatch radius and site availability require operator confirmation. | Private preview with noindex. |
 | Other nine provinces and three territories | Localized city entry points, Canada-wide city/postal-code form and project-specific quote flow | Owner-authorized national enquiries. Delivery and installation depend on site review. | Private preview with noindex. |
 
-Both hubs link to the following city guides. Each guide includes two explicitly fictional project scenarios, details to gather for an estimate, and the relevant municipal planning resource.
+Both hubs link all 45 listed Ontario municipalities to the 44 bilingual guides below. Each guide includes two explicitly fictional project scenarios, details to gather for an estimate, and the relevant municipal planning resource.
 
 | Ontario city | Project examples | English route | French route |
 | --- | --- | --- | --- |
@@ -61,8 +61,12 @@ Both hubs link to the following city guides. Each guide includes two explicitly 
 | Woodstock | A cornice block on Dundas Street and a convex mirror in a Commerce Way showroom | `/service-area/ontario/woodstock/` | `/fr/territoire-desservi/ontario/woodstock/` |
 | Quinte West | Hangar fascia lettering in Trenton and an outfitter’s route map near Frankford Lock 6 | `/service-area/ontario/quinte-west/` | `/fr/territoire-desservi/ontario/quinte-west/` |
 | Kawartha Lakes | Upper storefront glazing at a Bobcaygeon canoe outfitter and an acoustic drape at a Lindsay dance school | `/service-area/ontario/kawartha-lakes/` | `/fr/territoire-desservi/ontario/kawartha-lakes/` |
+| Orillia | An upper row of storefront prism glass on Mississaga Street and a painted frieze in a Peter Street studio | `/service-area/ontario/orillia/` | `/fr/territoire-desservi/ontario/orillia/` |
+| Stratford | New awning fabric on Downie Street and a wooden keystone for a theatre set | `/service-area/ontario/stratford/` | `/fr/territoire-desservi/ontario/stratford/` |
+| Brockville | Stone-cleaning trials on King Street and a ceiling patch in a waterfront dive shop’s drying room | `/service-area/ontario/brockville/` | `/fr/territoire-desservi/ontario/brockville/` |
+| Timmins | A rotating barber pole on Third Avenue and a goalie jersey display at a South Porcupine skate counter | `/service-area/ontario/timmins/` | `/fr/territoire-desservi/ontario/timmins/` |
 
-City guide quote links carry a public city slug such as `#city=hamilton`. An example-specific link also selects its scaffold service and package. The location field stays editable. Addresses and other text entered by visitors stay out of URLs. Other named locations in the directories open the existing localized quote form directly.
+City guide quote links carry a public city slug such as `#city=hamilton`. An example-specific link also selects its scaffold service and package. The location field stays editable. Addresses and other text entered by visitors stay out of URLs. Cities outside Ontario link directly to the localized quote form.
 
 Kitchener and Waterloo share one guide per language. Choosing either city in a directory carries that municipality into the guide’s quote links and language switch. On a direct visit, the general quote starts with “Kitchener–Waterloo, ON” and each project example starts with its own municipality.
 
@@ -114,3 +118,7 @@ Consulted the relevant city guidance on 5 December 2026. The Ontario page descri
 - Woodstock lists façade and sign work in its guidance on temporary occupation of city property. [Road closures and permits](https://www.cityofwoodstock.ca/parking-roads-transit/road-closures/)
 - Quinte West lists permits for occupying municipal streets and sidewalks, including right-of-way work and street closures. The indexed guide confirms both applications. The city’s Cloudflare protection blocked the automated browser check. [Public works permits](https://quintewest.ca/roads-sidewalks-trails/signs-permits/)
 - Kawartha Lakes lists its Work in Right-of-Way Permit under road permits in the municipal directory. [Applications, licences and permits](https://www.kawarthalakes.ca/government-administration/applications-licences-and-permits/)
+- Orillia’s permit directory links to the road occupancy application and gives the submission contact. [Applications, licences and permits](https://www.orillia.ca/my-government/city-administration/applications-licences-and-permits)
+- Stratford’s Engineering page links to the street permit application for work that occupies a street or sidewalk. [Engineering and street permit requests](https://www.stratford.ca/live-here/infrastructure-services/engineering/)
+- Brockville’s street bylaw addresses scaffolding on municipal land in section 3.5 and describes the sketch to include. [Care and Use of Streets By-law (PDF)](https://brockville.com/wp-content/uploads/2023/03/Care_and_Use_of_Streets_024-2022.pdf)
+- Timmins gives building maintenance from a sidewalk as an example of street occupancy and links to the Public Works application. [Street occupancy permits](https://www.timmins.ca/doing_business/street_occupancy_permits)

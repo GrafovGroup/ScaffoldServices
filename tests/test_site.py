@@ -33,7 +33,8 @@ SINGLE_CITY_GUIDES = ("Toronto", "Mississauga", "Hamilton", "Ottawa", "Brampton"
                       "St. Catharines", "Niagara Falls", "Greater Sudbury", "Thunder Bay",
                       "Milton", "Pickering", "Ajax", "Whitby", "Brantford", "Peterborough",
                       "Newmarket", "Clarington", "Belleville", "Chatham-Kent", "Sarnia", "Sault Ste. Marie",
-                      "Welland", "North Bay", "Cornwall", "Woodstock", "Quinte West", "Kawartha Lakes")
+                      "Welland", "North Bay", "Cornwall", "Woodstock", "Quinte West", "Kawartha Lakes",
+                      "Orillia", "Stratford", "Brockville", "Timmins")
 GUIDE_CITIES = {city_slug(name): (name,) for name in SINGLE_CITY_GUIDES}
 GUIDE_CITIES["kitchener-waterloo"] = ("Kitchener", "Waterloo")
 MUNICIPALITIES = {name: slug for slug, names in GUIDE_CITIES.items() for name in names}
@@ -275,8 +276,7 @@ class BilingualSite(unittest.TestCase):
                         self.assertTrue(link.text.strip())
                         city = link.get("data-quote-city")
                         locations.add(city)
-                        if key == "ontario":
-                            self.assertTrue(city.endswith(", ON"), city)
+                        self.assertFalse(city.endswith(", ON"), city)
                     # Both hubs link to each guide and keep the selected municipality.
                     for name, slug in MUNICIPALITIES.items():
                         label = city_label(name, index)
@@ -288,13 +288,11 @@ class BilingualSite(unittest.TestCase):
                         self.assertFalse(any(link.get("data-quote-city") == f"{label}, ON"
                                              for link in links), name)
                         locations.add(f"{label}, ON")
-                    direct_locations = {a.get("data-quote-city") for a in links}
                     if key == "ontario":
-                        self.assertIn("Timmins, ON", direct_locations)
-                        city_count = len(direct_locations) + len(MUNICIPALITIES)
-                        self.assertGreaterEqual(city_count, 45)
-                    else:
-                        self.assertFalse(any(city.endswith(", ON") for city in direct_locations))
+                        self.assertFalse(links, "Every listed Ontario city should open its guide.")
+                        city_links = main.findall(".//ul[@class='geo-cities']/li/a")
+                        self.assertCountEqual([a.text for a in city_links],
+                                              [city_label(name, index) for name in MUNICIPALITIES])
                     other = "area" if key == "ontario" else "ontario"
                     self.assertIsNotNone(main.find(f".//a[@href='{ROUTES[other][index]}']"))
                 self.assertGreaterEqual(len(locations), 96)

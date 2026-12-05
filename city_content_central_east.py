@@ -8,6 +8,8 @@ BELLEVILLE_PERMITS = "https://www.belleville.ca/walk-ride-and-drive/road-permits
 CORNWALL_STREETS_BYLAW = "https://www.cornwall.ca/media/zazkvti2/056-03-streets.pdf"
 QUINTE_WEST_PERMITS = "https://quintewest.ca/roads-sidewalks-trails/signs-permits/"
 KAWARTHA_LAKES_PERMITS = "https://www.kawarthalakes.ca/government-administration/applications-licences-and-permits/"
+ORILLIA_PERMITS = "https://www.orillia.ca/my-government/city-administration/applications-licences-and-permits"
+BROCKVILLE_STREETS_BYLAW = "https://brockville.com/wp-content/uploads/2023/03/Care_and_Use_of_Streets_024-2022.pdf"
 
 
 CENTRAL_EAST_GUIDES = {
@@ -361,6 +363,94 @@ CENTRAL_EAST_GUIDES = {
                 "Dans son répertoire des permis de voirie, la Ville indique quel permis concerne les entrepreneurs qui occupent l’emprise routière municipale. Si vous joignez une référence de permis à votre demande de soumission, précisez la rue et la localité visées.",
             ),
             "url": (KAWARTHA_LAKES_PERMITS, KAWARTHA_LAKES_PERMITS),
+        },
+    },
+    "orillia": {
+        "city": "Orillia",
+        "title": ("Commercial scaffolding in Orillia", "Échafaudages commerciaux à Orillia"),
+        "description": (
+            "Plan scaffold access to measure prism glass on Mississaga Street or photograph a painted frieze on Peter Street. Request a quote for your Orillia site.",
+            "Prévoyez l’accès à des carreaux de verre prismatique rue Mississaga ou à une frise à photographier rue Peter. Demandez une soumission à Orillia.",
+        ),
+        "intro": (
+            "A short inspection can be a project in its own right. For an Orillia quote, identify the panes a glazier needs to measure or the point from which a conservator needs to photograph a frieze. Include the hours the frontage or studio is available for that visit.",
+            "Une courte visite de relevé peut justifier à elle seule une location. Pour une soumission à Orillia, repérez les carreaux à mesurer ou le point d’où une restauratrice doit photographier une frise. Précisez quand la devanture ou l’atelier sera accessible pour cette visite.",
+        ),
+        "asset": "glazing-bay",
+        "examples": (
+            {
+                "title": ("Measuring prism glass on Mississaga Street", "Relevé de carreaux de verre prismatique rue Mississaga"),
+                "body": (
+                    "Several prism-glass panes in the top row of a shop window are cracked. Before sourcing replacements, the glazier wants to measure each opening and record the direction of the raised ribs. Circle the affected panes on a street photo and show where the upper row starts relative to the shop door.",
+                    "Plusieurs carreaux de verre prismatique sont fendus dans la rangée supérieure d’une vitrine. Avant de chercher les pièces de remplacement, le vitrier veut mesurer chaque ouverture et relever le sens des reliefs du verre. Encerclez les carreaux touchés sur une photo prise de la rue et indiquez où commence la rangée par rapport à la porte du commerce.",
+                ),
+                "package": "glazing-bay",
+            },
+            {
+                "title": ("Photographing a painted frieze on Peter Street", "Relevé photographique d’une frise peinte sur la rue Peter"),
+                "body": (
+                    "Before a studio renovates its main room, a conservator wants a straight-on photograph of a painted motif near the ceiling. The quote needs the intended camera height and the distance back from the wall, as well as the space available on the floor after the worktables move.",
+                    "Avant la rénovation de la salle principale d’un atelier, une restauratrice souhaite photographier de face un motif peint près du plafond. Pour préparer la soumission, indiquez la hauteur voulue de l’appareil, le recul nécessaire par rapport au mur et l’espace disponible au sol une fois les tables déplacées.",
+                ),
+                "package": "interior-tower",
+            },
+        ),
+        "checklist": (
+            ("Mark each damaged pane or the motif to be photographed on an overall view.", "Repérez chaque carreau abîmé ou le motif à photographier sur une vue d’ensemble."),
+            ("Give the height of the upper row or the desired camera height and distance to the frieze.", "Indiquez la hauteur de la rangée du haut ou la hauteur voulue de l’appareil et sa distance par rapport à la frise."),
+            ("Specify the time available for the initial measuring or photography visit.", "Précisez le temps disponible pour la visite initiale de mesurage ou la prise de photos."),
+        ),
+        "resource": {
+            "title": ("Orillia road occupancy permits", "Permis d’occupation de la voie publique à Orillia (en anglais)"),
+            "body": (
+                "If the proposed setup would occupy the public right-of-way, Orillia’s permit directory links to the road occupancy application and identifies where to send it. Mark the part of the sidewalk or street involved on your site sketch.",
+                "Si l’installation prévue doit occuper l’emprise publique, le répertoire d’Orillia donne accès au formulaire de demande et indique où l’envoyer. Situez sur votre croquis la partie du trottoir ou de la rue qui serait occupée.",
+            ),
+            "url": (ORILLIA_PERMITS, ORILLIA_PERMITS),
+        },
+    },
+    "brockville": {
+        "city": "Brockville",
+        "title": ("Commercial scaffolding in Brockville", "Échafaudages commerciaux à Brockville"),
+        "description": (
+            "Prepare a Brockville scaffold quote for stone-cleaning trials on King Street or a ceiling repair in a waterfront dive shop’s drying room.",
+            "Préparez une soumission à Brockville pour des essais de nettoyage de la pierre rue King ou la réparation du plafond d’une boutique de plongée.",
+        ),
+        "intro": (
+            "For a Brockville rental, tell us what needs to happen before the work can begin. An owner may want to approve a stone-cleaning sample first, while a dive shop may be able to clear its drying room only after the last rental gear is collected.",
+            "Pour une location à Brockville, précisez ce qui détermine le début des travaux. Un propriétaire peut vouloir approuver un essai de nettoyage sur la pierre, tandis qu’une boutique de plongée devra peut-être attendre le retrait du dernier équipement de location pour libérer son séchoir.",
+        ),
+        "asset": "facade",
+        "examples": (
+            {
+                "title": ("Two stone-cleaning trials on King Street", "Deux essais de nettoyage sur une façade en pierre de la rue King"),
+                "body": (
+                    "A stone conservator is comparing a weathered band of masonry with a sheltered section under a ledge farther along the façade. Mark both trial areas, their spacing and the full length under consideration. Specify whether the owner wants a price for the trials alone or also for a return after approval.",
+                    "Une restauratrice de pierre compare un bandeau de maçonnerie exposé aux intempéries à une section abritée sous une corniche plus loin sur la façade. Marquez les deux zones d’essai, la distance entre elles et la longueur totale envisagée. Précisez si le prix doit couvrir les essais seuls ou aussi une deuxième intervention après approbation.",
+                ),
+                "package": "facade-platforms",
+            },
+            {
+                "title": ("A ceiling repair in a waterfront dive shop", "Réparation du plafond d’une boutique de plongée près du fleuve"),
+                "body": (
+                    "A finisher is repairing a small area of ceiling above the wetsuit rails in a dive outfitter’s drying room. The empty rails project much less than the hanging suits. Show the room after the gear is removed, mark the ceiling patch and give the time the first returning divers need the racks again.",
+                    "Un entrepreneur en finition doit réparer une partie du plafond du séchoir d’une boutique de plongée. Les barres de suspension prennent bien moins de place à vide que les combinaisons qui y sèchent. Montrez la pièce une fois le matériel retiré, indiquez la partie du plafond à réparer et précisez à quelle heure les premiers plongeurs auront de nouveau besoin des barres.",
+                ),
+                "package": "interior-tower",
+            },
+        ),
+        "checklist": (
+            ("Mark the sample areas or ceiling patch and give their heights above the surface below.", "Situez les zones d’essai ou la partie du plafond à réparer et précisez leur hauteur par rapport au sol."),
+            ("Show any projecting ledge or fixed drying rail that affects the available space.", "Montrez les corniches en saillie ou les barres de séchage fixes qui réduisent l’espace libre."),
+            ("Separate the dates for sampling and follow-up work, or give the interval between equipment returns.", "Distinguez les dates des essais de celles des travaux suivants ou précisez le temps disponible entre les retours d’équipement."),
+        ),
+        "resource": {
+            "title": ("Brockville Care and Use of Streets By-law (PDF)", "Règlement de Brockville sur l’utilisation des rues (PDF en anglais)"),
+            "body": (
+                "Section 3.5 of Brockville’s streets bylaw covers scaffolding on streets and other city land. It calls for a sketch of the proposed placement, so identify the building face, public walkway and scaffold footprint.",
+                "L’article 3.5 du règlement de Brockville sur les rues traite des échafaudages installés dans une rue ou sur un autre terrain municipal. Il prévoit un croquis de l’installation proposée. Indiquez la façade, le passage piétonnier et l’espace qu’occuperait l’échafaudage au sol.",
+            ),
+            "url": (BROCKVILLE_STREETS_BYLAW, BROCKVILLE_STREETS_BYLAW),
         },
     },
 }

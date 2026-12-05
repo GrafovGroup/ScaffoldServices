@@ -8,6 +8,7 @@ SUDBURY_PERMITS = (
 THUNDER_BAY_CLOSURES = "https://www.thunderbay.ca/growth/build-thunder-bay-your-one-stop-development-shop"
 SAULT_STE_MARIE_ROAD_BYLAW = "https://saultstemarie.ca/wp-content/uploads/2024/09/2020-70-Road-Cuts.pdf"
 NORTH_BAY_PERMITS = "https://northbay.ca/city-services/streets-sidewalks/road-sidewalk-permits/"
+TIMMINS_PERMIT = "https://www.timmins.ca/doing_business/street_occupancy_permits"
 
 NORTHERN_GUIDES = {
     "greater-sudbury": {
@@ -187,6 +188,50 @@ NORTHERN_GUIDES = {
                 "Le guide de North Bay distingue les travaux qui entravent un trottoir ou une place de stationnement des fermetures temporaires. On y trouve les formulaires de demande pour les travaux de voirie et pour les fermetures liées à un chantier.",
             ),
             "url": (NORTH_BAY_PERMITS, NORTH_BAY_PERMITS),
+        },
+    },
+    "timmins": {
+        "city": "Timmins",
+        "title": ("Commercial scaffolding in Timmins", "Échafaudages commerciaux à Timmins"),
+        "description": (
+            "Plan scaffold access for a rotating barber pole on Third Avenue or a hockey jersey display in South Porcupine. Request a Timmins quote for your site.",
+            "Prévoyez un accès à l’enseigne d’un barbier du centre-ville ou à une vitrine de hockey à South Porcupine. Demandez une soumission à Timmins.",
+        ),
+        "intro": (
+            "For a Timmins scaffold rental, show the part your trade needs to remove and the space it takes up when it moves. A barber pole may need room above its bracket, while the glass door on a wall display can swing out over a counter.",
+            "Pour une location d’échafaudage à Timmins, montrez la pièce à retirer et le dégagement nécessaire. Le cylindre d’une enseigne de barbier peut avoir besoin d’espace au-dessus du support. La porte vitrée d’une vitrine murale peut s’ouvrir au-dessus d’un comptoir.",
+        ),
+        "asset": "storefront",
+        "examples": (
+            {
+                "title": ("A rotating barber pole on Third Avenue", "L’enseigne tournante d’un barbier du centre-ville"),
+                "body": (
+                    "A sign technician needs to lift the striped cylinder out of its wall bracket at a downtown barbershop. The shop cornice sits just above the cap of the pole. A side photo with the gap marked lets the technician explain how much space the job needs. Include the hours when customers use the doorway below.",
+                    "Sur Third Avenue, un technicien en enseignes doit soulever le cylindre rayé pour le sortir de son support mural. La corniche de la devanture se trouve juste au-dessus du capuchon. Sur une photo de côté, indiquez le dégagement entre les deux. Précisez aussi les heures où la clientèle emprunte la porte en dessous.",
+                ),
+                "package": "sign-band",
+            },
+            {
+                "title": ("A goalie jersey above a South Porcupine skate counter", "Un maillot de gardien au-dessus d’un comptoir d’affûtage à South Porcupine"),
+                "body": (
+                    "A skate shop on Bruce Avenue is having a framer replace the backing in a high display case. The hinged glass front opens over a fixed skate-sharpening counter. Show which side has the hinges, the width of the glass door and when the counter is free between team pickups.",
+                    "Dans un magasin de patins de l’avenue Bruce, un encadreur doit remplacer le fond d’une vitrine murale installée en hauteur. Sa porte vitrée s’ouvre au-dessus du comptoir d’affûtage fixe. Montrez de quel côté se trouvent les charnières, mesurez la largeur de la porte et précisez quand le comptoir se libère entre les collectes de patins des équipes.",
+                ),
+                "package": "interior-tower",
+            },
+        ),
+        "checklist": (
+            ("Identify the storefront and the door where scaffold components can arrive.", "Indiquez la devanture visée et la porte par laquelle le matériel d’échafaudage peut entrer."),
+            ("Mark the gap above the pole or the space needed to open the display case.", "Montrez le dégagement au-dessus de l’enseigne ou l’espace nécessaire pour ouvrir la vitrine."),
+            ("Give the shop’s first booked haircut or skate pickup after the work.", "Précisez l’heure du premier rendez-vous de coiffure ou de la première collecte de patins après les travaux."),
+        ),
+        "resource": {
+            "title": ("Timmins street occupancy permits", "Permis d’occupation de la voie publique à Timmins (en anglais)"),
+            "body": (
+                "The City’s permit guide specifically covers building maintenance carried out from a sidewalk. If the sign work would use municipal space, identify that stretch of sidewalk in the quote request. The guide links to the Public Works application.",
+                "Le guide municipal traite expressément de l’entretien d’un bâtiment depuis le trottoir. Si les travaux d’enseigne empiètent sur le domaine public, indiquez la portion du trottoir visée dans votre demande de soumission. Le guide donne accès au formulaire des travaux publics.",
+            ),
+            "url": (TIMMINS_PERMIT, TIMMINS_PERMIT),
         },
     },
 }

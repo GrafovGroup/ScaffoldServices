@@ -14,6 +14,7 @@ BRANTFORD_PERMIT = "https://www.brantford.ca/living-here/my-property/right-of-wa
 CHATHAM_KENT_PERMIT = "https://www.chatham-kent.ca/apply/permits/Pages/Public-Works-Permits.aspx"
 SARNIA_PERMIT = "https://www.sarnia.ca/engineering/road-occupancy-permit-application/"
 WOODSTOCK_PERMIT = "https://www.cityofwoodstock.ca/parking-roads-transit/road-closures/"
+STRATFORD_PERMIT = "https://www.stratford.ca/live-here/infrastructure-services/engineering/"
 
 
 GUELPH_PERMIT = "https://guelph.ca/business/licences-and-permits/street-occupancy-permits/"
@@ -430,6 +431,50 @@ SOUTHWEST_GUIDES = {
                 "La page sur les fermetures de rues donne accès au formulaire à remplir pour occuper le domaine municipal. La Ville cite notamment les réfections de façades et la pose d’enseignes. Indiquez sur votre croquis la limite entre la devanture et le trottoir.",
             ),
             "url": (WOODSTOCK_PERMIT, WOODSTOCK_PERMIT),
+        },
+    },
+    "stratford": {
+        "city": "Stratford",
+        "title": ("Commercial scaffolding in Stratford, Ontario", "Échafaudages commerciaux à Stratford, en Ontario"),
+        "description": (
+            "Request scaffold access for new awning fabric on Downie Street or a stage arch in a Stratford scene shop. See what to measure for your quote.",
+            "Préparez une demande de soumission pour changer la toile d’un auvent rue Downie ou travailler sur une arche dans un atelier de décors à Stratford.",
+        ),
+        "intro": (
+            "When can the installer take down the awning fabric on a busy shopping street? When does a finished set piece have to leave the workshop? For a Stratford scaffold quote, give the hours the crew can use the space and show the route the materials will take.",
+            "À quelle heure peut-on retirer la toile d’un auvent sur une rue commerçante? Quand le décor doit-il quitter l’atelier? Pour une soumission à Stratford, précisez les heures où l’équipe aura accès aux lieux et le trajet prévu pour les matériaux.",
+        ),
+        "asset": "storefront",
+        "examples": (
+            {
+                "title": ("New canvas for two Downie Street awnings", "Des toiles neuves pour deux auvents de la rue Downie"),
+                "body": (
+                    "A shop near Market Square wants to replace the canvas on two retractable awnings, one on either side of its entrance. The installer needs access along both rollers. Measure each roller and the gap over the door, and show where the old fabric can be rolled up clear of the entrance.",
+                    "Un commerce près de Market Square veut remplacer la toile de deux auvents rétractables, un de chaque côté de l’entrée. L’équipe doit pouvoir travailler sur toute la longueur des rouleaux. Mesurez chacun d’eux et l’espace qui les sépare au-dessus de la porte. Indiquez où l’on pourra rouler les anciennes toiles sans encombrer l’entrée.",
+                ),
+                "package": "facade-platforms",
+            },
+            {
+                "title": ("Test-fitting the crown of a stage arch in Stratford", "Un essai d’assemblage au sommet d’une arche de théâtre à Stratford"),
+                "body": (
+                    "A theatre carpenter needs to test-fit a painted wooden keystone on a freestanding arch before the set leaves the scene shop. Mark the arch height and the positions of its rear braces on a floor sketch. Include the pickup time and show the path the two halves of the arch will take to the loading door.",
+                    "Dans un atelier de décors, une menuisière doit vérifier l’ajustement d’une clé de voûte en bois peint au sommet d’une arche autoportante avant son départ. Notez la hauteur de l’arche et la position des étais arrière sur un croquis. Précisez l’heure d’enlèvement et le trajet des deux moitiés de l’arche jusqu’à la porte de chargement.",
+                ),
+                "package": "interior-tower",
+            },
+        ),
+        "checklist": (
+            ("Give the height and length of each awning roller, or the height of the arch at its centre.", "Indiquez la hauteur et la longueur de chaque rouleau d’auvent, ou la hauteur de l’arche en son centre."),
+            ("Mark the shop entrance or the set pickup route on a sketch, with the narrowest clear width.", "Sur un croquis, indiquez l’entrée du commerce ou le trajet de sortie du décor et la largeur libre au point le plus étroit."),
+            ("List the time the shop opens or the set truck arrives and when the scaffold can be removed.", "Précisez l’heure d’ouverture du commerce ou l’heure d’arrivée du camion de décors, ainsi que la plage prévue pour le démontage de l’échafaudage."),
+        ),
+        "resource": {
+            "title": ("Stratford street permit requests", "Demandes de permis d’occupation de la rue à Stratford (en anglais)"),
+            "body": (
+                "Stratford’s Engineering page has a Street Permit Requests section for temporary use of a City sidewalk, boulevard or road without disturbing the ground. If materials or equipment will occupy the sidewalk outside the shop, that section links to the application.",
+                "La section « Street Permit Requests » de la page du service du génie porte sur l’occupation temporaire d’un trottoir, d’une bande de terrain municipale en bordure de rue ou de la chaussée, sans travaux dans le sol. Vous y trouverez le formulaire si des matériaux ou du matériel doivent occuper le trottoir devant le commerce.",
+            ),
+            "url": (STRATFORD_PERMIT, STRATFORD_PERMIT),
         },
     },
 }
