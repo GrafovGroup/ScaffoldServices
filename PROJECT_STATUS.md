@@ -16,6 +16,8 @@
 | Source | GitHub repository GrafovGroup/ScaffoldServices, branch codex/bilingual-preview, based on `36cea3b372b93e8b4b619bffacf5d1d14405bad1`. Run `git rev-parse HEAD` for the exact current checkout revision. | Original prompt blob `7d5c49ddb70477314ba5caca0b048609d18551a4` |
 | Release | Local preview only. No production deployment, DNS/mail changes, search submissions or analytics integrations. | Separate authorization and verified host/domain/delivery settings |
 
+The preview source checkpoint is local commit `4a878cb`. Automatic approval review rejected the push because permission to read the supplied repository did not establish permission to upload the project files and generated media. The remote branch was not created by this build.
+
 ## Implemented
 
 The two homepages, comparison pages, both service detail pages, audience checklists, availability pages, about pages, quote pages and privacy pages are rendered from source. Each language also has a localized 404. The [route map](docs/RESEARCH.md) records nine regular page pairs. The owner-only comparison board includes five editable identity studies and their desktop/mobile applications.
