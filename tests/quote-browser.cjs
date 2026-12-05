@@ -11,25 +11,76 @@ const python = process.env.PYTHON || "python3";
 const chrome = process.env.CHROME_PATH || undefined;
 const picture = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGMQdJkJAAFYAO+yBJVdAAAAAElFTkSuQmCC", "base64");
 
+// Open the actual link in an independent browser context, as when a visitor shares it.
+async function checkFreshQuote(browser, url, city) {
+  const fresh = await browser.newPage();
+  await fresh.goto(url.href);
+  await fresh.locator("#q-submit:enabled").waitFor();
+  assert.equal(await fresh.locator("#q-location").inputValue(), city + ", ON");
+  assert.equal(await fresh.locator("#q-package").inputValue(), url.searchParams.get("package") || "");
+  assert.equal(await fresh.locator("#q-service").inputValue(), url.searchParams.get("service") || "");
+  await fresh.close();
+}
+
+async function guideQuoteUrls(page) {
+  const links = await page.locator("a[href]").evaluateAll(nodes => nodes.map(link => link.href));
+  return links.map(link => new URL(link)).filter(link => ["/quote/", "/fr/soumission/"].includes(link.pathname));
+}
+
+async function checkCombinedGuide(browser, directory, origin, hubPath, quotePath, otherLocale) {
+  const guidePath = hubPath + "kitchener-waterloo/";
+  await directory.goto(origin + guidePath);
+  const direct = await guideQuoteUrls(directory);
+  const general = direct.find(link => !link.search);
+  assert.equal(general.hash, "#city=kitchener-waterloo");
+  await checkFreshQuote(browser, general, "Kitchener–Waterloo");
+  const examples = direct.filter(link => link.searchParams.has("package"));
+  const names = ["Kitchener", "Waterloo"];
+  assert.deepEqual(new Set(examples.map(link => link.hash)), new Set(names.map(name => "#city=" + name.toLowerCase())));
+  for (const link of examples) {
+    const city = names.find(name => link.hash === "#city=" + name.toLowerCase());
+    await checkFreshQuote(browser, link, city);
+  }
+  for (const city of names) {
+    const hash = "#city=" + city.toLowerCase();
+    await directory.goto(origin + hubPath);
+    await directory.locator(`main a[href="${guidePath}${hash}"]`).first().click();
+    assert.equal(directory.url(), origin + guidePath + hash);
+    const chosen = await guideQuoteUrls(directory);
+    // Changing municipality must preserve all the original service and package choices.
+    assert.deepEqual(chosen.map(link => link.search).sort(), direct.map(link => link.search).sort());
+    for (const link of chosen) {
+      assert.equal(link.pathname, quotePath);
+      assert.equal(link.hash, hash);
+    }
+    const alternate = directory.locator(`a[data-locale-switch][hreflang="${otherLocale}"]`);
+    await alternate.click();
+    assert.equal(await directory.locator("html").getAttribute("lang"), otherLocale);
+    assert.equal(new URL(directory.url()).hash, hash);
+    const translated = await guideQuoteUrls(directory);
+    assert.ok(translated.every(link => link.hash === hash));
+    const translatedExample = translated.find(link => link.searchParams.has("package"));
+    assert.ok(translatedExample.searchParams.has("service"));
+    await checkFreshQuote(browser, translatedExample, city);
+  }
+}
+
 async function checkCityLinks(browser, origin) {
   const directory = await browser.newPage();
   for (const locale of ["en", "fr"]) {
     const hubPath = locale === "fr" ? "/fr/territoire-desservi/ontario/" : "/service-area/ontario/";
     const quotePath = locale === "fr" ? "/fr/soumission/" : "/quote/";
-    for (const name of ["Toronto", "Mississauga", "Hamilton", "Ottawa"]) {
+    for (const name of ["Toronto", "Mississauga", "Hamilton", "Ottawa", "Brampton",
+                        "Vaughan", "Markham", "London", "Windsor"]) {
       const slug = name.toLowerCase();
       await directory.goto(origin + hubPath);
       await directory.locator(`main a[href="${hubPath}${slug}/"]`).first().click();
       assert.equal(new URL(directory.url()).pathname, hubPath + slug + "/");
-      // Use the actual link in a fresh browser context, as when a visitor shares a link.
       const href = await directory.locator(`header a[href^="${quotePath}"]`).getAttribute("href");
       assert.equal(href, quotePath + "#city=" + slug);
-      const fresh = await browser.newPage();
-      await fresh.goto(new URL(href, directory.url()).href);
-      await fresh.locator("#q-submit:enabled").waitFor();
-      assert.equal(await fresh.locator("#q-location").inputValue(), name + ", ON");
-      await fresh.close();
+      await checkFreshQuote(browser, new URL(href, directory.url()), name);
     }
+    await checkCombinedGuide(browser, directory, origin, hubPath, quotePath, locale === "fr" ? "en-CA" : "fr-CA");
   }
   await directory.goto(origin + "/quote/#city=arbitrary-location");
   await directory.locator("#q-submit:enabled").waitFor();
@@ -151,10 +202,10 @@ async function run() {
 
     // Reject an oversized photo, then simulate a transport failure and retry the same draft.
     await fr.goto(url + "/fr/territoire-desservi/ontario/");
-    await fr.locator('a[data-quote-city="London, ON"]').tap();
+    await fr.locator('a[data-quote-city="Thunder Bay, ON"]').tap();
     await fr.locator("#q-submit:enabled").waitFor();
     assert.equal(fr.url(), url + "/fr/soumission/");
-    assert.equal(await fr.locator("#q-location").inputValue(), "London, ON");
+    assert.equal(await fr.locator("#q-location").inputValue(), "Thunder Bay, ON");
     await fr.locator("#q-package").selectOption("interior-tower");
     assert.equal(await fr.locator("#q-service").inputValue(), "interior");
     await fr.locator("#q-service").selectOption("exterior");
@@ -194,13 +245,13 @@ async function run() {
     assert.equal(rows[1][0].height, "");
     assert.equal(rows[1][0].package, "atrium-lighting");
     assert.equal(rows[1][0].service, "interior");
-    assert.equal(rows[2][0].location, "London, ON");
+    assert.equal(rows[2][0].location, "Thunder Bay, ON");
     assert.equal(rows[2][0].package, "stairwell-painting");
     assert.equal(rows[3][0].locale, "fr");
     assert.equal(rows[3][0].location, cityExample.location);
     assert.equal(rows[3][0].package, cityExample.selectedPackage);
     assert.equal(rows[3][0].service, cityExample.service);
-    console.log("8 city landing pages and 4 quote submissions passed, including shared city links, bilingual package selection, edited locations and photo retry.");
+    console.log("20 city landing pages and 4 quote submissions passed, including Kitchener and Waterloo selection, shared links, bilingual packages, edited locations and photo retry.");
   } finally {
     if (browser) await browser.close();
     host.kill("SIGINT");

@@ -2,7 +2,7 @@
 from html import escape
 import json
 
-from city_content import CITY_PAGES
+from city_content import CITY_PAGES, GUIDE_BY_MUNICIPALITY
 from offerings import OFFERINGS
 
 
@@ -45,6 +45,7 @@ def render_quote(lang):
     mail = input_field("email", t("Email", "Courriel"), 'type="email" autocomplete="email" maxlength="254"', False)
     phone = input_field("phone", t("Phone", "Téléphone"), 'type="tel" autocomplete="tel" maxlength="40"', False)
     city_locations = {slug: guide["city"] + ", ON" for slug, guide in CITY_PAGES.items()}
+    city_locations.update({name.lower(): name + ", ON" for name in GUIDE_BY_MUNICIPALITY})
     return f"""
 <link rel="stylesheet" href="/assets/quote.css">
 <section class="quote-page" aria-labelledby="quote-heading">

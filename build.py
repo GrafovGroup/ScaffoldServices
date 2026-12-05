@@ -210,8 +210,10 @@ class Page:
             if self.key in SERVICES:
                 graph.append({"@type":"Service","name":self.title(self.key),"provider":{"@id":org["@id"]},"url":canonical})
             if self.key in CITY_PAGES:
+                guide = CITY_PAGES[self.key]
+                cities = [{"@type": "City", "name": name} for name in guide.get("municipalities", (guide["city"],))]
                 graph.append({"@type":"WebPage","name":self.title(self.key),"url":canonical,
-                              "inLanguage":LANGUAGES[self.lang],"about":{"@type":"City","name":CITY_PAGES[self.key]["city"]}})
+                              "inLanguage":LANGUAGES[self.lang],"about":cities if len(cities) > 1 else cities[0]})
             if self.key == "catalogue":
                 graph.append({"@type": "ItemList", "name": self.title("catalogue"), "itemListElement": [
                     {"@type": "ListItem", "position": n, "name": item["name"][self.i], "url": f"{canonical}#{slug}"}

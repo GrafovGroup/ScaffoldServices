@@ -260,6 +260,9 @@ class Receiver:
 
 
 class PreviewServer(ThreadingHTTPServer):
+    # Chromium can open several connections for page assets during navigation.
+    request_queue_size = 64
+
     def __init__(self, port, root, receiver=None):
         self.root = Path(root).resolve()
         self.receiver = receiver

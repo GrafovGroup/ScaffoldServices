@@ -13,9 +13,14 @@ from offerings import OFFERINGS
 from site_data import DOMAIN, LANGUAGES, ROUTES, SERVICES
 
 
-CITY_NAMES = ("Toronto", "Mississauga", "Hamilton", "Ottawa")
-CITY_BY_SLUG = {name.lower(): name for name in CITY_NAMES}
-CITY_FRAGMENTS = {f"city={name.lower()}" for name in CITY_NAMES}
+SINGLE_CITY_GUIDES = ("Toronto", "Mississauga", "Hamilton", "Ottawa", "Brampton",
+                      "Vaughan", "Markham", "London", "Windsor")
+GUIDE_CITIES = {name.lower(): (name,) for name in SINGLE_CITY_GUIDES}
+GUIDE_CITIES["kitchener-waterloo"] = ("Kitchener", "Waterloo")
+MUNICIPALITIES = {name: slug for slug, names in GUIDE_CITIES.items() for name in names}
+CITY_FRAGMENTS = {f"city={slug}" for slug in GUIDE_CITIES} | {
+    f"city={name.lower()}" for name in MUNICIPALITIES
+}
 
 
 class Document(HTMLParser):
@@ -106,6 +111,8 @@ class BilingualSite(unittest.TestCase):
                             continue
                         if url.path in ROUTES["quote"] and url.fragment.startswith("city="):
                             self.assertIn(url.fragment, CITY_FRAGMENTS)
+                        elif url.path in ROUTES["kitchener-waterloo"] and url.fragment.startswith("city="):
+                            self.assertIn(url.fragment, {"city=kitchener", "city=waterloo"})
                         elif url.path in self.pages:
                             if url.fragment:
                                 other = self.pages[url.path][2]
@@ -134,6 +141,9 @@ class BilingualSite(unittest.TestCase):
         urls = ET.parse(self.dist / "sitemap.xml").findall(".//{*}loc")
         expected = {DOMAIN + route for route, (key, _, _) in self.pages.items() if key != "404"}
         self.assertCountEqual([node.text for node in urls], expected)
+        for parent in ROUTES["ontario"]:
+            self.assertIn(f"{DOMAIN}{parent}kitchener-waterloo/", expected)
+            self.assertTrue(all(f"{DOMAIN}{parent}{slug}/" not in expected for slug in ("kitchener", "waterloo")))
         self.assertIn("Disallow: /\n", (self.dist / "robots.txt").read_text())
         for route, (key, _, root) in self.pages.items():
             with self.subTest(route=route):
@@ -148,9 +158,13 @@ class BilingualSite(unittest.TestCase):
                     self.assertEqual(graph["Service"]["url"], DOMAIN + route)
                     self.assertEqual(graph["Service"]["name"], root.findtext(".//h1"))
                     self.assertEqual(graph["Service"]["provider"]["@id"], graph["Organization"]["@id"])
-                if key in CITY_BY_SLUG:
+                if key in GUIDE_CITIES:
                     self.assertEqual(graph["WebPage"]["url"], DOMAIN + route)
-                    self.assertEqual(graph["WebPage"]["about"], {"@type": "City", "name": CITY_BY_SLUG[key]})
+                    cities = [{"@type": "City", "name": name} for name in GUIDE_CITIES[key]]
+                    if len(cities) == 1:
+                        self.assertEqual(graph["WebPage"]["about"], cities[0])
+                    else:
+                        self.assertCountEqual(graph["WebPage"]["about"], cities)
                 if key != "home":
                     items = graph["BreadcrumbList"]["itemListElement"]
                     self.assertEqual(items[-1]["item"], DOMAIN + route)
@@ -199,16 +213,20 @@ class BilingualSite(unittest.TestCase):
                         locations.add(city)
                         if key == "ontario":
                             self.assertTrue(city.endswith(", ON"), city)
-                    # The four dedicated city guides are also directory entries.
-                    for name in CITY_NAMES:
-                        route = f"{ROUTES['ontario'][index]}{name.lower()}/"
+                    # Both hubs link to each guide and keep the selected municipality.
+                    for name, slug in MUNICIPALITIES.items():
+                        route = f"{ROUTES['ontario'][index]}{slug}/"
+                        if slug != name.lower():
+                            route += f"#city={name.lower()}"
                         guide_links = main.findall(f".//a[@href='{route}']")
                         self.assertTrue(any(name in "".join(link.itertext()) for link in guide_links), route)
                         self.assertFalse(any(link.get("data-quote-city") == f"{name}, ON"
                                              for link in links), name)
                         locations.add(f"{name}, ON")
+                    direct_locations = {a.get("data-quote-city") for a in links}
+                    self.assertIn("Thunder Bay, ON", direct_locations)
                     if key == "ontario":
-                        city_count = len({a.get("data-quote-city") for a in links}) + len(CITY_NAMES)
+                        city_count = len(direct_locations) + len(MUNICIPALITIES)
                         self.assertGreaterEqual(city_count, 45)
                     other = "area" if key == "ontario" else "ontario"
                     self.assertIsNotNone(main.find(f".//a[@href='{ROUTES[other][index]}']"))
@@ -220,23 +238,29 @@ class BilingualSite(unittest.TestCase):
 
     def test_ontario_city_pages_and_example_quote_links(self):
         example_sets = set()
-        for name in CITY_NAMES:
-            slug = name.lower()
+        for slug, cities in GUIDE_CITIES.items():
             for index in range(2):
                 route = f"{ROUTES['ontario'][index]}{slug}/"
                 with self.subTest(route=route):
                     root = self.pages[route][2]
-                    self.assertIn(name, root.findtext(".//h1"))
-                    self.assertIn(name, root.findtext("head/title"))
+                    for city in cities:
+                        self.assertIn(city, root.findtext(".//h1"))
+                        self.assertIn(city, root.findtext("head/title"))
                     main = root.find(".//main")
                     self.assertIsNotNone(main.find(f".//a[@href='{ROUTES['ontario'][index]}']"))
                     quote = ROUTES["quote"][index]
                     self.assertIsNotNone(root.find(f".//header//a[@href='{quote}#city={slug}']"))
+                    example_fragments = set()
                     for link in root.findall(".//a[@href]"):
                         href = urlsplit(link.get("href"))
                         if href.path not in ROUTES["quote"]:
                             continue
-                        self.assertEqual((href.path, href.fragment), (quote, f"city={slug}"))
+                        self.assertEqual(href.path, quote)
+                        if "package" in parse_qs(href.query):
+                            example_fragments.add(href.fragment)
+                        else:
+                            self.assertEqual(href.fragment, f"city={slug}")
+                    self.assertEqual(example_fragments, {f"city={city.lower()}" for city in cities})
                     examples = main.findall(".//article")
                     copy = tuple((example.findtext("h3"), example.findtext("p")) for example in examples)
                     self.assertGreaterEqual(len(copy), 2)

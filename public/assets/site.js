@@ -22,6 +22,28 @@ document.addEventListener('focusin', event => {
   if (!event.target.closest('.mast')) closeMenu();
 });
 window.matchMedia('(min-width:65.01rem)').addEventListener('change', () => closeMenu());
+// A shared guide can be opened from either municipality's directory entry.
+const sharedGuide = document.querySelector('[data-guide-municipalities]');
+if (sharedGuide) {
+  const municipalities = sharedGuide.dataset.guideMunicipalities.split(' ');
+  const links = Array.from(document.querySelectorAll('a[href*="#city="], a[data-locale-switch]'),
+    link => ({link, href: link.getAttribute('href')}));
+  function applyMunicipality() {
+    if (location.hash === '#main') return; // The keyboard skip link stays on this guide.
+    const selected = new URLSearchParams(location.hash.slice(1)).get('city');
+    for (const {link, href} of links) {
+      if (municipalities.includes(selected)) {
+        const target = new URL(href, location.href);
+        target.hash = new URLSearchParams({city: selected}).toString();
+        link.setAttribute('href', target.pathname + target.search + target.hash);
+      } else {
+        link.setAttribute('href', href);
+      }
+    }
+  }
+  applyMunicipality();
+  window.addEventListener('hashchange', applyMunicipality);
+}
 const areaForm = document.querySelector('.area-form');
 document.addEventListener('click', event => {
   const cityLink = event.target.closest('a[data-quote-city]');

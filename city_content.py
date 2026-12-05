@@ -1,4 +1,6 @@
 """Bilingual copy for Ontario city pages. Project scenarios are illustrative."""
+from city_content_southwest import SOUTHWEST_GUIDES
+from city_content_york_peel import YORK_PEEL_GUIDES
 
 TORONTO_PERMIT = (
     "https://www.toronto.ca/services-payments/building-construction/"
@@ -194,4 +196,14 @@ CITY_PAGES = {
             ),
         },
     },
+    **YORK_PEEL_GUIDES,
+    **SOUTHWEST_GUIDES,
+}
+
+# The Ontario directory lists individual municipalities, including both members
+# of a shared guide. The quote form also accepts the shared guide's own slug.
+GUIDE_BY_MUNICIPALITY = {
+    name: slug
+    for slug, guide in CITY_PAGES.items()
+    for name in guide.get("municipalities", (guide["city"],))
 }

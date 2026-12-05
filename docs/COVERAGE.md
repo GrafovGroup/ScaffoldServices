@@ -25,8 +25,16 @@ Both hubs link to the following city guides. Each guide includes two explicitly 
 | Mississauga | A City Centre office lobby and a Port Credit retail interior | `/service-area/ontario/mississauga/` | `/fr/territoire-desservi/ontario/mississauga/` |
 | Hamilton | Repointing on James Street North and cladding beside a receiving door | `/service-area/ontario/hamilton/` | `/fr/territoire-desservi/ontario/hamilton/` |
 | Ottawa | Downtown atrium lighting and stairwell painting near the ByWard Market | `/service-area/ontario/ottawa/` | `/fr/territoire-desservi/ontario/ottawa/` |
+| Brampton | Brickwork above a Main Street shop and a ceiling hatch in a Bramalea clinic | `/service-area/ontario/brampton/` | `/fr/territoire-desservi/ontario/brampton/` |
+| Vaughan | Pendant lights at Vaughan Metropolitan Centre and a sign band on Woodbridge Avenue | `/service-area/ontario/vaughan/` | `/fr/territoire-desservi/ontario/vaughan/` |
+| Markham | Transom glazing on Main Street Unionville and a stairwell mural in Markham Centre | `/service-area/ontario/markham/` | `/fr/territoire-desservi/ontario/markham/` |
+| London | Sign lettering in Old East Village and a shared staircase on Richmond Row | `/service-area/ontario/london/` | `/fr/territoire-desservi/ontario/london/` |
+| Kitchener–Waterloo | Courtyard masonry near Victoria Park in Kitchener and pendant lighting in Uptown Waterloo | `/service-area/ontario/kitchener-waterloo/` | `/fr/territoire-desservi/ontario/kitchener-waterloo/` |
+| Windsor | A Walkerville corner shop’s transom and ceiling beams in a Ford City showroom | `/service-area/ontario/windsor/` | `/fr/territoire-desservi/ontario/windsor/` |
 
 City guide quote links carry a public city slug such as `#city=hamilton`. An example-specific link also selects its scaffold service and package. The location field stays editable. Addresses and other text entered by visitors stay out of URLs. Other named locations in the directories open the existing localized quote form directly.
+
+Kitchener and Waterloo share one guide per language. Choosing either city in a directory carries that municipality into the guide’s quote links and language switch. On a direct visit, the general quote starts with “Kitchener–Waterloo, ON” and each project example starts with its own municipality.
 
 For an authorized release, verify operating coverage, domain control, live form delivery, final HTTPS routes, indexability, sitemap and canonical URLs. The [market directory](../geography.py) and [bilingual city guides](../city_content.py) supply the source content.
 
@@ -39,3 +47,8 @@ Consulted the relevant city guidance on 5 December 2026. The Ontario page descri
 - Hamilton distinguishes short-term lane or sidewalk use and full road closures. [Temporary Road Use Permits](https://www.hamilton.ca/home-neighbourhood/getting-around/driving-traffic/temporary-road-use-permits)
 - Mississauga describes the application types for occupied roads, sidewalks and boulevards and the materials to supply. [Road occupancy permits](https://www.mississauga.ca/services-and-programs/transportation-and-streets/roads-and-sidewalks/apply-for-a-road-occupancy-permit/)
 - London gives equipment storage and road occupancy as examples in its right-of-way guidance. [Work Approval Permits](https://london.ca/living-london/building-renovating/work-approval-permits)
+- Brampton distinguishes city and regional roads. [Road occupancy and access permits](https://www.brampton.ca/EN/residents/Roads-and-Traffic/Permits-and-Applications/Pages/Road-Occupancy-Permit.aspx)
+- Vaughan describes road occupancy and construction road closures. [Road permits](https://www.vaughan.ca/residential/roads-and-traffic/road-permits)
+- Markham lists the application routes for work in its municipal right-of-way. [Road permit guide](https://www.markham.ca/permits-licences-taxes/permits/road-permit)
+- Kitchener and Waterloo each publish guidance on occupation of city streets and direct applicants to the Region for regional roads. [Kitchener guidance](https://www.kitchener.ca/development-and-construction/resources-for-builders-and-developers/road-occupancy-or-work-permits/) · [Waterloo guidance](https://www.waterloo.ca/roads-and-cycling/get-a-road-or-parking-permit/get-a-road-occupancy-permit/)
+- Windsor identifies the plan and drawing required for hoarding on public property. [Construction hoarding permits](https://www.citywindsor.ca/residents/building/building-permits/Hoarding)
