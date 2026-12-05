@@ -49,6 +49,12 @@ Both hubs link to the following city guides. Each guide includes two explicitly 
 | Whitby | A Brooklin shop’s corner sign and a ceiling fan at a Port Whitby sailing school | `/service-area/ontario/whitby/` | `/fr/territoire-desservi/ontario/whitby/` |
 | Brantford | Textured storefront glass on Colborne Street and a paging speaker in a Braneida workshop | `/service-area/ontario/brantford/` | `/fr/territoire-desservi/ontario/brantford/` |
 | Peterborough | A stepped parapet in East City and a stencilled border above a downtown office stair | `/service-area/ontario/peterborough/` | `/fr/territoire-desservi/ontario/peterborough/` |
+| Newmarket | A clock in a Main Street South shop sign and a suspended textile in a Davis Drive atrium | `/service-area/ontario/newmarket/` | `/fr/territoire-desservi/ontario/newmarket/` |
+| Clarington | Brick piers at a Newcastle garage and a garment conveyor at a Bowmanville cleaner | `/service-area/ontario/clarington/` | `/fr/territoire-desservi/ontario/clarington/` |
+| Belleville | Decorative tile above a Front Street café and a humidity sensor in Northeast Industrial Park | `/service-area/ontario/belleville/` | `/fr/territoire-desservi/ontario/belleville/` |
+| Chatham-Kent | A custom fascia panel in Blenheim and replacement glazing in a Wallaceburg workshop | `/service-area/ontario/chatham-kent/` | `/fr/territoire-desservi/ontario/chatham-kent/` |
+| Sarnia | A bricked-in loading door in Mitton Village and an indoor flag pulley near the waterfront | `/service-area/ontario/sarnia/` | `/fr/territoire-desservi/ontario/sarnia/` |
+| Sault Ste. Marie | Letter tracks on a Queen Street East marquee and a camera above a Steelton batting cage | `/service-area/ontario/sault-ste-marie/` | `/fr/territoire-desservi/ontario/sault-ste-marie/` |
 
 City guide quote links carry a public city slug such as `#city=hamilton`. An example-specific link also selects its scaffold service and package. The location field stays editable. Addresses and other text entered by visitors stay out of URLs. Other named locations in the directories open the existing localized quote form directly.
 
@@ -90,3 +96,9 @@ Consulted the relevant city guidance on 5 December 2026. The Ontario page descri
 - Whitby describes occupancy permits for construction equipment and materials that block a traffic lane. [Road permits](https://www.whitby.ca/services-and-payments/parking-roads-and-transportation/road-permits/)
 - Brantford covers equipment or materials occupying the public right-of-way during work on private property. [Right-of-way activity](https://www.brantford.ca/living-here/my-property/right-of-way-activity/)
 - Peterborough links to its temporary road occupancy application under road closures for construction. [Applications, licences and permits](https://www.peterborough.ca/council-city-hall/applications-licences-and-permits/)
+- Newmarket lists temporary scaffolding among the uses covered by its road occupancy permit. [Road occupancy permits](https://www.newmarket.ca/roads-transportation/roads-sidewalks/road-occupancy-permit)
+- Clarington describes occupancy of municipal roads, sidewalks and boulevards. [Occupying our roadway](https://www.clarington.net/community-and-people/roads-and-transportation/occupying-our-roadway/)
+- Belleville includes maintenance performed from a sidewalk in its road permit guidance. [Road permits](https://www.belleville.ca/walk-ride-and-drive/road-permits/)
+- Chatham-Kent identifies the public works permit for private projects that encroach on municipal property. [Public works permits](https://www.chatham-kent.ca/apply/permits/Pages/Public-Works-Permits.aspx)
+- Sarnia explains road occupancy and temporary use of public space alongside a private construction site. [Road occupancy permit application](https://www.sarnia.ca/engineering/road-occupancy-permit-application/)
+- Sault Ste. Marie sets out the details for an application to occupy the road, including the start date and duration. [Road occupancy bylaw (PDF)](https://saultstemarie.ca/wp-content/uploads/2024/09/2020-70-Road-Cuts.pdf)

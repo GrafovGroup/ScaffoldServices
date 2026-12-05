@@ -11,6 +11,8 @@ WATERLOO_PERMIT = (
 )
 WINDSOR_PERMIT = "https://www.citywindsor.ca/residents/building/building-permits/Hoarding"
 BRANTFORD_PERMIT = "https://www.brantford.ca/living-here/my-property/right-of-way-activity/"
+CHATHAM_KENT_PERMIT = "https://www.chatham-kent.ca/apply/permits/Pages/Public-Works-Permits.aspx"
+SARNIA_PERMIT = "https://www.sarnia.ca/engineering/road-occupancy-permit-application/"
 
 
 GUELPH_PERMIT = "https://guelph.ca/business/licences-and-permits/street-occupancy-permits/"
@@ -295,6 +297,94 @@ SOUTHWEST_GUIDES = {
                 "Le guide de Brantford traite du matériel et des matériaux qui occupent l’emprise publique pendant des travaux sur un terrain privé, ainsi que des fermetures temporaires de trottoirs. Indiquez séparément l’espace à occuper sur le trottoir et les travaux prévus sur l’immeuble.",
             ),
             "url": (BRANTFORD_PERMIT, BRANTFORD_PERMIT),
+        },
+    },
+    "chatham-kent": {
+        "city": "Chatham-Kent",
+        "title": ("Commercial scaffolding in Chatham-Kent", "Échafaudages commerciaux à Chatham-Kent"),
+        "description": (
+            "Plan access to a Blenheim produce market fascia or steel-sash glazing in a Wallaceburg workshop. Request a Chatham-Kent scaffold quote.",
+            "Prévoyez l’accès au bandeau d’un marché à Blenheim ou aux fenêtres d’un atelier à Wallaceburg. Demandez une soumission à Chatham-Kent.",
+        ),
+        "intro": (
+            "Include the community with the street address for a Chatham-Kent rental. In a market or a workshop, say where the replacement parts will arrive and whether the scaffold is needed for one visit or for measuring and installation on different dates.",
+            "Pour une location à Chatham-Kent, précisez la localité avec l’adresse du chantier. Dans un marché ou un atelier, indiquez où les pièces de remplacement seront livrées et s’il faut prévoir des accès distincts pour la prise de mesures et la pose.",
+        ),
+        "asset": "storefront",
+        "examples": (
+            {
+                "title": ("A made-to-measure fascia panel in Blenheim", "Un panneau de devanture sur mesure à Blenheim"),
+                "body": (
+                    "A sign maker is replacing a curved fascia panel above a produce market entrance. The shop drawings are missing, so the sign maker first needs access to take a template and will return with the finished panel. Give the two visit dates and the days produce pallets occupy the space below.",
+                    "Un enseigniste remplace un panneau courbe du bandeau au-dessus de l’entrée d’un marché de fruits et légumes. En l’absence des dessins d’atelier, il doit d’abord relever la forme avec un gabarit, puis revenir poser le panneau fabriqué. Précisez les dates des deux visites et les jours où les palettes de produits occupent l’espace en dessous.",
+                ),
+                "package": "sign-band",
+            },
+            {
+                "title": ("Numbered panes in a Wallaceburg workshop", "Des carreaux numérotés dans un atelier à Wallaceburg"),
+                "body": (
+                    "A glazier is replacing three broken panes in one large steel-sash window. From the yard they look identical, but their dimensions differ. Number them on an exterior photo, match the numbers to the ordered glass and show the point where the delivery truck can stop without blocking the workshop door.",
+                    "Un vitrier remplace trois carreaux cassés dans une grande fenêtre à châssis d’acier. Depuis la cour, ils paraissent identiques, mais leurs dimensions diffèrent. Numérotez-les sur une photo extérieure, associez chaque numéro à la vitre commandée et montrez où le camion peut s’arrêter sans bloquer la porte de l’atelier.",
+                ),
+                "package": "glazing-bay",
+            },
+        ),
+        "checklist": (
+            ("Give the community and the entrance or yard where deliveries should arrive.", "Indiquez la localité et l’entrée ou la cour où les livraisons doivent se présenter."),
+            ("Identify the replacement pieces on a photo and note which still need measuring.", "Identifiez les pièces à remplacer sur une photo et précisez celles dont les mesures restent à prendre."),
+            ("List the measuring and installation dates alongside stock or glass deliveries.", "Indiquez les dates de prise de mesures et de pose ainsi que les livraisons de marchandises ou de verre."),
+        ),
+        "resource": {
+            "title": ("Chatham-Kent public works permits", "Permis de travaux publics de Chatham-Kent (en anglais)"),
+            "body": (
+                "Chatham-Kent’s public works page identifies an encroachment permit for private work that occupies or blocks municipal property. It also lists the other permits handled by Public Works.",
+                "La page des travaux publics de Chatham-Kent présente le permis d’empiètement qui vise l’occupation ou l’obstruction d’un terrain municipal à des fins privées. Elle répertorie aussi les autres permis relevant de ce service.",
+            ),
+            "url": (CHATHAM_KENT_PERMIT, CHATHAM_KENT_PERMIT),
+        },
+    },
+    "sarnia": {
+        "city": "Sarnia",
+        "title": ("Commercial scaffolding in Sarnia", "Échafaudages commerciaux à Sarnia"),
+        "description": (
+            "Plan scaffold access for brick infill at a Mitton Village print shop or an indoor flag display near Sarnia’s waterfront. Request a quote for your site.",
+            "Prévoyez l’accès à un mur de briques à Mitton Village ou à la poulie d’un drapeau dans une salle près des berges. Demandez une soumission à Sarnia.",
+        ),
+        "intro": (
+            "The outline of a former loading door can be hard to spot in a wide photo. A pulley at the end of a balcony is easy to misplace for the same reason. For a Sarnia quote, send one view of the whole wall and mark the precise joints or fitting your trade needs to reach.",
+            "Sur une photo d’ensemble, on peut avoir du mal à distinguer le contour d’une ancienne porte de chargement ou à situer une poulie au bout d’une tribune. Pour une soumission à Sarnia, montrez tout le mur et indiquez précisément les joints ou le support à atteindre.",
+        ),
+        "asset": "masonry-access",
+        "examples": (
+            {
+                "title": ("A bricked-in loading door in Mitton Village", "Une porte de chargement murée à Mitton Village"),
+                "body": (
+                    "A print shop wants a price for repointing the seam around a former loading door in its rear wall. A fixed awning over the paper recycling bins projects below one corner. Trace the joints to be repaired, measure the awning depth and show which bins can be moved on collection day.",
+                    "Une imprimerie veut faire chiffrer le rejointoiement du pourtour d’une ancienne porte de chargement dans son mur arrière. Un auvent fixe abrite les bacs de récupération du papier sous l’un des coins. Tracez les joints à reprendre, mesurez la profondeur de l’auvent et indiquez quels bacs peuvent être déplacés le jour de la collecte.",
+                ),
+                "package": "masonry-repointing",
+            },
+            {
+                "title": ("An indoor flag display near the Sarnia waterfront", "Un drapeau suspendu dans une salle près des berges à Sarnia"),
+                "body": (
+                    "A meeting hall is renewing the upper pulley for an indoor ceremonial flag. The fitting is on the wall beside the end of a viewing balcony. A photo along the wall should show whether it sits over the balcony or over the main floor, with the height measured from the surface directly below.",
+                    "Une salle de réunion doit remplacer la poulie supérieure d’un drapeau de cérémonie. Le support est fixé au mur près de l’extrémité d’une tribune. Une photo prise dans l’axe du mur permettra de voir si la poulie surplombe la tribune ou le plancher de la salle. Mesurez sa hauteur depuis la surface à l’aplomb.",
+                ),
+                "package": "interior-tower",
+            },
+        ),
+        "checklist": (
+            ("Outline the brickwork or mark the pulley on a wide photo of the wall.", "Tracez le contour de la maçonnerie ou situez la poulie sur une photo du mur entier."),
+            ("Show how far the awning or balcony projects below the repair.", "Indiquez jusqu’où l’auvent ou la tribune s’avance sous la réparation."),
+            ("Include bin collection times or hall reservations that affect the rental dates.", "Indiquez les heures de collecte du papier ou les réservations de la salle à prendre en compte pour la location."),
+        ),
+        "resource": {
+            "title": ("Sarnia road occupancy and hoarding permits", "Permis d’occupation de la voie publique et de palissade à Sarnia (en anglais)"),
+            "body": (
+                "Sarnia’s guide distinguishes road occupancy from temporary use of a sidewalk or parking space to support construction on an adjoining property. Review the application that corresponds to the area your work would occupy.",
+                "Le guide de Sarnia distingue l’occupation de la voie publique de l’utilisation temporaire d’un trottoir ou d’une place de stationnement pour les besoins d’un chantier voisin. Consultez le formulaire qui correspond à l’espace que vous prévoyez occuper.",
+            ),
+            "url": (SARNIA_PERMIT, SARNIA_PERMIT),
         },
     },
 }

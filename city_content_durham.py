@@ -1,4 +1,4 @@
-"""Bilingual scaffold planning guides for Pickering, Ajax and Whitby."""
+"""Bilingual scaffold planning guides for Durham municipalities."""
 
 PICKERING_PERMIT = (
     "https://www.pickering.ca/property-roads-safety/parking-roads-and-driveways/"
@@ -6,6 +6,7 @@ PICKERING_PERMIT = (
 )
 AJAX_PERMIT = "https://ajax.ca/life-in-ajax/town-services/roads/"
 WHITBY_PERMIT = "https://www.whitby.ca/services-and-payments/parking-roads-and-transportation/road-permits/"
+CLARINGTON_PERMIT = "https://www.clarington.net/community-and-people/roads-and-transportation/occupying-our-roadway/"
 
 
 DURHAM_GUIDES = {
@@ -139,6 +140,50 @@ DURHAM_GUIDES = {
                 "La page de Whitby sur les permis de voirie traite notamment des travaux où le matériel ou les matériaux bloquent une voie de circulation. Consultez la section sur l’occupation de la voie publique si le déchargement ou l’entreposage doit empiéter sur une voie.",
             ),
             "url": (WHITBY_PERMIT, WHITBY_PERMIT),
+        },
+    },
+    "clarington": {
+        "city": "Clarington",
+        "title": ("Commercial scaffolding in Clarington", "Échafaudages commerciaux à Clarington"),
+        "description": (
+            "Request scaffold access for service-bay brickwork in Newcastle or a garment conveyor in Bowmanville. See what to include in a Clarington quote request.",
+            "Demandez un échafaudage pour la maçonnerie d’un garage à Newcastle ou un convoyeur à vêtements à Bowmanville. Préparez votre soumission à Clarington.",
+        ),
+        "intro": (
+            "A Newcastle garage may be able to close one service bay while a Bowmanville cleaner can only stop its whole line after hours. Tell us which part of your operation can pause and what needs to stay available through setup and removal.",
+            "Un garage de Newcastle peut parfois fermer une seule baie de service, tandis qu’un nettoyeur de Bowmanville doit attendre la fermeture pour arrêter son convoyeur. Précisez quelle partie de vos activités peut être suspendue et ce qui doit rester accessible pendant le montage et le démontage.",
+        ),
+        "asset": "masonry-access",
+        "examples": (
+            {
+                "title": ("Brick piers at a Newcastle service garage", "Piliers de brique d’un garage à Newcastle"),
+                "body": (
+                    "A mason is repointing the sides of two brick piers between recessed overhead doors. Vehicles still need to enter through the end bay. A view from the forecourt shows the depth of each recess and which pier borders the active driveway.",
+                    "Un maçon doit refaire les joints sur les côtés de deux piliers de brique entre des portes de garage en retrait. Les véhicules doivent continuer d’entrer par la dernière baie. Une photo prise depuis la cour avant montre la profondeur des retraits et le pilier qui borde l’accès utilisé.",
+                ),
+                "package": "masonry-repointing",
+            },
+            {
+                "title": ("A garment conveyor at a Bowmanville cleaner", "Un convoyeur à vêtements chez un nettoyeur de Bowmanville"),
+                "body": (
+                    "A service technician needs to reach the overhead drive at one end of a garment conveyor. The owner can empty the rail, but the sorting counter below it stays in place. A photo of that end of the line and the counter depth help locate the available floor space.",
+                    "Un technicien doit atteindre le mécanisme d’entraînement en hauteur à une extrémité du convoyeur à vêtements. Le propriétaire peut retirer les vêtements, mais le comptoir de tri reste en place. Une photo de cette extrémité et la profondeur du comptoir aident à situer l’espace libre au sol.",
+                ),
+                "package": "interior-tower",
+            },
+        ),
+        "checklist": (
+            ("Identify the community, street address and bay or end of the line involved.", "Précisez la localité, l’adresse et la baie ou l’extrémité du convoyeur visée."),
+            ("Measure the depth of the doorway recess or the counter below the work.", "Mesurez la profondeur du retrait de la porte ou du comptoir sous la zone de travail."),
+            ("Give the operating hours for the adjacent bay or the last garment collection.", "Indiquez les heures d’utilisation de la baie voisine ou l’heure de la dernière collecte de vêtements."),
+        ),
+        "resource": {
+            "title": ("Clarington road occupancy permits", "Permis d’occupation de la voie publique à Clarington (en anglais)"),
+            "body": (
+                "Clarington’s guide covers temporary use of municipal roads, sidewalks and the adjoining public strip. For work involving more than one address, it asks applicants to identify every address where the right-of-way would be occupied.",
+                "Le guide de Clarington couvre l’occupation temporaire des rues municipales, des trottoirs et de la bande de terrain publique en bordure de rue. Si plusieurs adresses sont concernées, la Municipalité demande de préciser chacune de celles où l’emprise sera occupée.",
+            ),
+            "url": (CLARINGTON_PERMIT, CLARINGTON_PERMIT),
         },
     },
 }

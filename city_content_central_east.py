@@ -4,6 +4,7 @@ OSHAWA_PERMIT = "https://www.oshawa.ca/getting-around/road-permits/road-occupanc
 BARRIE_BYLAW = "https://www.barrie.ca/Right-of-Way-Bylaw.pdf"
 KINGSTON_PERMITS = "https://www.cityofkingston.ca/applications-licences-and-permits/right-of-way-permits/"
 PETERBOROUGH_PERMITS = "https://www.peterborough.ca/council-city-hall/applications-licences-and-permits/"
+BELLEVILLE_PERMITS = "https://www.belleville.ca/walk-ride-and-drive/road-permits/"
 
 
 CENTRAL_EAST_GUIDES = {
@@ -181,6 +182,50 @@ CENTRAL_EAST_GUIDES = {
                 "Peterborough fournit le formulaire d’occupation temporaire de la voie publique pour les fermetures de rue liées à des travaux. Si votre projet prévoit une fermeture, précisez la rue et les dates envisagées dans vos échanges avec la Ville.",
             ),
             "url": (PETERBOROUGH_PERMITS, PETERBOROUGH_PERMITS),
+        },
+    },
+    "belleville": {
+        "city": "Belleville",
+        "title": ("Commercial scaffolding in Belleville", "Échafaudages commerciaux à Belleville"),
+        "description": (
+            "Explore scaffold access for tile repairs above a Front Street café and a sensor check in Belleville’s Northeast Industrial Park. Request a site quote.",
+            "Planifiez l’accès au carrelage d’un café de la rue Front ou à une sonde dans le parc industriel du Nord-Est à Belleville. Demandez une soumission.",
+        ),
+        "intro": (
+            "A drawing may show the full width of a Belleville façade or production room even when a trade needs only two small areas. Mark the individual work points, then show the route between them and any counter or rack that interrupts it.",
+            "Un plan peut montrer toute la façade ou toute la salle de production d’un immeuble de Belleville, même si les travaux se limitent à deux endroits. Indiquez chaque point à atteindre, puis montrez le trajet entre les deux et les comptoirs ou rayonnages qui s’y trouvent.",
+        ),
+        "asset": "facade",
+        "examples": (
+            {
+                "title": ("Decorative tile above a Front Street café", "Carrelage décoratif au-dessus d’un café de la rue Front"),
+                "body": (
+                    "A tile setter is replacing two damaged sections of a decorative band above the café windows. One lies over a recessed takeaway counter and the other over a fixed bench. A marked front view locates both patches, while a side view shows how far the bench projects.",
+                    "Un carreleur remplace deux sections abîmées d’une frise au-dessus des vitrines du café. L’une se trouve au-dessus d’un comptoir de commandes à emporter en retrait, l’autre au-dessus d’un banc fixe. Une photo de face situe les deux sections et une photo de côté montre la saillie du banc.",
+                ),
+                "package": "facade-platforms",
+            },
+            {
+                "title": ("A humidity sensor in Northeast Industrial Park", "Une sonde d’humidité dans le parc industriel du Nord-Est"),
+                "body": (
+                    "A packaging business needs an instrument technician to check a wall sensor above a row of racks. Only the first rack can be emptied and moved. The supervisor can mark the sensor position and measure the floor space that moving the rack would free up.",
+                    "Une entreprise d’emballage demande à un technicien en instrumentation de vérifier une sonde murale au-dessus d’une rangée de rayonnages. Seul le premier peut être vidé et déplacé. Le responsable peut situer la sonde et mesurer l’espace au sol que le déplacement du rayonnage libérera.",
+                ),
+                "package": "interior-tower",
+            },
+        ),
+        "checklist": (
+            ("Mark each repair or instrument separately and give its height from the floor or sidewalk.", "Indiquez séparément chaque réparation ou instrument, avec sa hauteur par rapport au plancher ou au trottoir."),
+            ("Distinguish fixed benches and racks from those the tenant can move.", "Distinguez les bancs et les rayonnages fixes de ceux que le locataire peut déplacer."),
+            ("Give the distance between the work points or from the cleared floor to the sensor.", "Précisez la distance entre les zones de travail ou entre l’espace dégagé au sol et la sonde."),
+        ),
+        "resource": {
+            "title": ("Belleville road occupancy permits", "Permis d’occupation de la voie publique à Belleville (en anglais)"),
+            "body": (
+                "Belleville lists building maintenance carried out from a sidewalk among its road occupancy examples. The City’s guide links to the permit application if your setup would use the sidewalk to reach a privately owned façade.",
+                "Belleville cite les travaux d’entretien d’immeubles réalisés depuis un trottoir parmi les exemples d’occupation de la voie publique. Son guide donne accès à la demande de permis si l’installation prévue doit occuper le trottoir pour atteindre une façade privée.",
+            ),
+            "url": (BELLEVILLE_PERMITS, BELLEVILLE_PERMITS),
         },
     },
 }

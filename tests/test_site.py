@@ -30,7 +30,8 @@ SINGLE_CITY_GUIDES = ("Toronto", "Mississauga", "Hamilton", "Ottawa", "Brampton"
                       "Vaughan", "Markham", "London", "Windsor", "Oakville", "Burlington",
                       "Richmond Hill", "Oshawa", "Barrie", "Kingston", "Guelph", "Cambridge",
                       "St. Catharines", "Niagara Falls", "Greater Sudbury", "Thunder Bay",
-                      "Milton", "Pickering", "Ajax", "Whitby", "Brantford", "Peterborough")
+                      "Milton", "Pickering", "Ajax", "Whitby", "Brantford", "Peterborough",
+                      "Newmarket", "Clarington", "Belleville", "Chatham-Kent", "Sarnia", "Sault Ste. Marie")
 GUIDE_CITIES = {city_slug(name): (name,) for name in SINGLE_CITY_GUIDES}
 GUIDE_CITIES["kitchener-waterloo"] = ("Kitchener", "Waterloo")
 MUNICIPALITIES = {name: slug for slug, names in GUIDE_CITIES.items() for name in names}

@@ -15,6 +15,7 @@ const singleCities = [
   "Windsor", "Oakville", "Burlington", "Richmond Hill", "Oshawa", "Barrie", "Kingston",
   "Guelph", "Cambridge", "St. Catharines", "Niagara Falls", "Greater Sudbury", "Thunder Bay",
   "Milton", "Pickering", "Ajax", "Whitby", "Brantford", "Peterborough",
+  "Newmarket", "Clarington", "Belleville", "Chatham-Kent", "Sarnia", "Sault Ste. Marie",
 ];
 
 function citySlug(name) {
@@ -277,6 +278,7 @@ async function run() {
       await submitCityExample(browser, url, "Richmond Hill"),
       await submitCityExample(browser, url, "Greater Sudbury", "SyntheticProjectLocation, Grand Sudbury"),
       await submitCityExample(browser, url, "Whitby", "SyntheticProjectLocation, Whitby"),
+      await submitCityExample(browser, url, "Sault Ste. Marie"),
     ];
     const query = "import sys, json, sqlite3; db=sqlite3.connect(sys.argv[1]); print(json.dumps([(json.loads(d), n) for d,n in db.execute('SELECT e.details, count(a.filename) FROM enquiries e LEFT JOIN attachments a ON a.reference=e.reference GROUP BY e.request_id ORDER BY e.accepted_utc')]))";
     const result = spawnSync(python, ["-B", "-c", query, receiver], { encoding: "utf8" });

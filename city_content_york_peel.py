@@ -7,6 +7,7 @@ BRAMPTON_PERMIT = (
 VAUGHAN_PERMIT = "https://www.vaughan.ca/residential/roads-and-traffic/road-permits"
 MARKHAM_PERMIT = "https://www.markham.ca/permits-licences-taxes/permits/road-permit"
 RICHMOND_HILL_PERMIT = "https://www.richmondhill.ca/roads-parking/road-occupancy-permit/"
+NEWMARKET_PERMIT = "https://www.newmarket.ca/roads-transportation/roads-sidewalks/road-occupancy-permit"
 
 YORK_PEEL_GUIDES = {
     "brampton": {
@@ -183,6 +184,50 @@ YORK_PEEL_GUIDES = {
                 "Le guide de Richmond Hill traite notamment du permis d’occupation pour les chantiers dont l’accès temporaire traverse la bande de terrain municipale en bordure de rue.",
             ),
             "url": (RICHMOND_HILL_PERMIT, RICHMOND_HILL_PERMIT),
+        },
+    },
+    "newmarket": {
+        "city": "Newmarket",
+        "title": ("Commercial scaffolding in Newmarket", "Échafaudages commerciaux à Newmarket"),
+        "description": (
+            "Plan scaffold access for a clock set into a Main Street South shop sign or a fabric banner in a Davis Drive atrium. Request a Newmarket quote.",
+            "Planifiez l’accès à une horloge sur une enseigne de la rue Main Sud ou à une bannière dans un atrium de la promenade Davis. Demandez une soumission à Newmarket.",
+        ),
+        "intro": (
+            "An item fixed high on a Newmarket building can need more room to open or lower than its outline suggests. For a quote, describe how the trade will handle the item once it can reach it.",
+            "Un élément fixé en hauteur sur un immeuble de Newmarket peut demander plus d’espace qu’il n’y paraît au moment de l’ouvrir ou de le descendre. Pour la soumission, décrivez la façon dont l’équipe compte le manipuler une fois qu’elle pourra l’atteindre.",
+        ),
+        "asset": "storefront",
+        "examples": (
+            {
+                "title": ("A clock in a Main Street South sign band", "Une horloge intégrée à une enseigne rue Main Sud"),
+                "body": (
+                    "A sign technician needs to service a clock built into the fascia above a shop. Its glazed cover opens toward the street. A side photo showing the open cover, the canopy below and the nearest doorway helps define the space the technician needs.",
+                    "Un technicien en enseignes doit réparer une horloge encastrée dans le bandeau d’une boutique. Le couvercle vitré s’ouvre vers la rue. Une photo de côté montrant le couvercle ouvert, l’auvent en dessous et la porte voisine permet de préciser l’espace de travail nécessaire.",
+                ),
+                "package": "sign-band",
+            },
+            {
+                "title": ("A suspended textile in a Davis Drive atrium", "Une bannière textile suspendue dans un atrium de la promenade Davis"),
+                "body": (
+                    "An office tenant is taking down a fabric banner for cleaning. It hangs from a rigid bar that has to come down with it. The tenant can give the height of both attachment points and identify an area where the textile can be laid flat for packing.",
+                    "Un locataire de bureaux veut faire nettoyer une bannière en tissu. Elle est suspendue à une tringle rigide qui doit descendre avec elle. Le locataire peut fournir la hauteur des deux points d’attache et indiquer où la bannière pourra être étendue à plat pour l’emballage.",
+                ),
+                "package": "interior-tower",
+            },
+        ),
+        "checklist": (
+            ("Mark the hinges or attachment points on a photo and give their heights.", "Indiquez sur une photo les charnières ou les points d’attache, ainsi que leur hauteur."),
+            ("Give the dimensions of any cover, bar or panel that must move.", "Précisez les dimensions du couvercle, de la tringle ou du panneau à déplacer."),
+            ("Show where removed items can be set down and which doorway must stay clear.", "Indiquez où les éléments déposés peuvent être posés et quelle porte doit rester dégagée."),
+        ),
+        "resource": {
+            "title": ("Newmarket road occupancy permits", "Permis d’occupation de la voie publique à Newmarket (en anglais)"),
+            "body": (
+                "Newmarket’s permit guide specifically covers temporary scaffolding and construction hoarding in the Town’s right-of-way. Mark where your proposed setup would meet the sidewalk when preparing the request.",
+                "Le guide de Newmarket traite des échafaudages et des palissades de chantier temporaires sur l’emprise municipale. En préparant votre demande, indiquez où l’installation prévue rejoindrait le trottoir.",
+            ),
+            "url": (NEWMARKET_PERMIT, NEWMARKET_PERMIT),
         },
     },
 }

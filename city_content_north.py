@@ -6,6 +6,7 @@ SUDBURY_PERMITS = (
     "perturbation-de-la-circulation-vehiculaire-et-fermeture-routiere/",
 )
 THUNDER_BAY_CLOSURES = "https://www.thunderbay.ca/growth/build-thunder-bay-your-one-stop-development-shop"
+SAULT_STE_MARIE_ROAD_BYLAW = "https://saultstemarie.ca/wp-content/uploads/2024/09/2020-70-Road-Cuts.pdf"
 
 NORTHERN_GUIDES = {
     "greater-sudbury": {
@@ -97,6 +98,50 @@ NORTHERN_GUIDES = {
                 "Le portail Build Thunder Bay consacre une section aux fermetures de rues et de trottoirs pour des travaux. On y indique comment obtenir le formulaire si votre installation nécessite une fermeture temporaire.",
             ),
             "url": (THUNDER_BAY_CLOSURES, THUNDER_BAY_CLOSURES),
+        },
+    },
+    "sault-ste-marie": {
+        "city": "Sault Ste. Marie",
+        "title": ("Commercial scaffolding in Sault Ste. Marie", "Échafaudages commerciaux à Sault Ste. Marie"),
+        "description": (
+            "Plan scaffold access for a Queen Street East marquee or an indoor batting cage in Steelton. Request a Sault Ste. Marie quote around venue bookings.",
+            "Prévoyez l’accès à une marquise rue Queen Est ou à une cage d’entraînement au baseball à Steelton. Demandez une soumission à Sault Ste. Marie.",
+        ),
+        "intro": (
+            "For an entertainment or sports venue in Sault Ste. Marie, show the work area as it will look when the crew arrives. A queue may form beneath a marquee, while a screen of retracted netting can still occupy part of a training lane.",
+            "Pour un lieu de spectacle ou de sport à Sault Ste. Marie, montrez la zone de travail telle qu’elle sera à l’arrivée de l’équipe. Une file d’attente peut se former sous une marquise et un filet replié peut encore occuper une partie d’un couloir d’entraînement.",
+        ),
+        "asset": "storefront",
+        "examples": (
+            {
+                "title": ("Letter tracks on a Queen Street East marquee", "Rails de lettres sur une marquise de la rue Queen Est"),
+                "body": (
+                    "A sign contractor is replacing the channels that hold changeable letters along the front edge of a cinema marquee. The ticket window is set well back under the canopy. Show the distance from the window to the marquee face and where the evening ticket line starts.",
+                    "Un enseigniste remplace les rails qui retiennent les lettres amovibles sur la face avant d’une marquise de cinéma. La billetterie est en retrait sous la marquise. Montrez la distance entre le guichet et la face à réparer ainsi que le point de départ de la file pour les séances du soir.",
+                ),
+                "package": "sign-band",
+            },
+            {
+                "title": ("A ceiling camera over a Steelton batting cage", "Une caméra au-dessus d’une cage d’entraînement au baseball à Steelton"),
+                "body": (
+                    "An installer needs to reach a ball-tracking camera above a practice lane. The net retracts toward the pitching end and hangs in a bundle that takes up floor space. Photograph the lane with the net gathered, mark the camera position and give the time of the next team booking.",
+                    "Un installateur doit atteindre une caméra qui suit la trajectoire des balles au-dessus d’un couloir d’entraînement. Le filet se replie du côté du lanceur et, une fois regroupé, empiète sur l’espace disponible. Photographiez le couloir avec le filet replié, indiquez la position de la caméra et précisez l’heure du prochain entraînement réservé.",
+                ),
+                "package": "interior-tower",
+            },
+        ),
+        "checklist": (
+            ("Show the marquee projection or the room left by the gathered net.", "Montrez la saillie de la marquise ou l’espace qui reste une fois le filet replié."),
+            ("Mark the edge of the sign or the camera position and its height above the floor or sidewalk.", "Indiquez le bord de l’enseigne ou l’emplacement de la caméra, puis la hauteur par rapport au trottoir ou au plancher."),
+            ("Include setup and removal time before the next ticket sale or team booking.", "Indiquez le temps disponible pour le montage et le démontage avant l’ouverture de la billetterie ou le prochain entraînement."),
+        ),
+        "resource": {
+            "title": ("Sault Ste. Marie road occupancy bylaw (PDF)", "Règlement de Sault Ste. Marie sur l’occupation de la voie publique (PDF en anglais)"),
+            "body": (
+                "The city’s bylaw describes the particulars of a proposed road occupancy, including its start date and duration. When a project reaches the public right-of-way, show the area it would occupy and for how long.",
+                "Le règlement municipal décrit les renseignements à fournir sur l’occupation prévue de la voie publique, dont la date de début et la durée. Si le chantier déborde sur l’emprise publique, indiquez l’espace qui serait occupé et pour combien de temps.",
+            ),
+            "url": (SAULT_STE_MARIE_ROAD_BYLAW, SAULT_STE_MARIE_ROAD_BYLAW),
         },
     },
 }
