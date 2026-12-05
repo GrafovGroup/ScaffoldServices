@@ -1,8 +1,9 @@
-"""Bilingual illustrative scaffold projects in Oshawa, Barrie and Kingston."""
+"""Bilingual illustrative scaffold projects in central and eastern Ontario."""
 
 OSHAWA_PERMIT = "https://www.oshawa.ca/getting-around/road-permits/road-occupancy-permits/"
 BARRIE_BYLAW = "https://www.barrie.ca/Right-of-Way-Bylaw.pdf"
 KINGSTON_PERMITS = "https://www.cityofkingston.ca/applications-licences-and-permits/right-of-way-permits/"
+PETERBOROUGH_PERMITS = "https://www.peterborough.ca/council-city-hall/applications-licences-and-permits/"
 
 
 CENTRAL_EAST_GUIDES = {
@@ -136,6 +137,50 @@ CENTRAL_EAST_GUIDES = {
                 "Le guide de Kingston traite notamment du permis d’empiètement pour le matériel et les autres objets placés sur une voie municipale. Consultez la section sur les empiètements si votre projet nécessite cet espace.",
             ),
             "url": (KINGSTON_PERMITS, KINGSTON_PERMITS),
+        },
+    },
+    "peterborough": {
+        "city": "Peterborough",
+        "title": ("Commercial scaffolding in Peterborough", "Échafaudages commerciaux à Peterborough"),
+        "description": (
+            "Plan scaffold access for brickwork in East City or decorative painting above a downtown office stair in Peterborough. See what to include in your quote request.",
+            "Planifiez l’accès à un parapet de brique dans East City ou à un escalier de bureaux au centre-ville de Peterborough. Voyez quels détails joindre à votre demande.",
+        ),
+        "intro": (
+            "On a Peterborough repair, the highest point may lie above a passage or between two stair landings. Mark that point and show the surface directly beneath it so the estimator can account for the actual change in height.",
+            "À Peterborough, le point le plus haut d’une réparation peut se trouver au-dessus d’un passage ou entre deux paliers. Indiquez ce point et montrez la surface directement en dessous pour que l’estimation tienne compte de la hauteur réelle à atteindre.",
+        ),
+        "asset": "masonry-access",
+        "examples": (
+            {
+                "title": ("A stepped parapet in East City", "Un parapet à gradins dans East City"),
+                "body": (
+                    "A mason is repointing the top courses of a stepped brick parapet at a Hunter Street East shop. The tallest section stands above a side passage that two tenants use for bins. A sketch can identify each change in wall height and the days the passage must stay clear for collection.",
+                    "Un maçon refait les joints des rangs de briques supérieurs du parapet à gradins d’un commerce de la rue Hunter Est. La partie la plus haute surplombe un passage latéral où deux locataires font rouler leurs bacs. Un croquis peut montrer les changements de hauteur du mur et les jours où le passage doit rester libre pour la collecte.",
+                ),
+                "package": "masonry-repointing",
+            },
+            {
+                "title": ("Restoring a stencilled border over an office stair", "Restauration d’une frise au pochoir au-dessus d’un escalier de bureaux"),
+                "body": (
+                    "A decorative painter is renewing a narrow border that follows the ceiling around a curved stair in a downtown office. The highest stretch lies over the treads between landings. Photos from both levels show the curve and where the painter needs to reach the pattern.",
+                    "Au centre-ville, un peintre-décorateur restaure une frise qui longe le plafond autour d’un escalier courbe dans un immeuble de bureaux. La section la plus haute se trouve au-dessus des marches entre deux paliers. Des photos prises aux deux niveaux montrent la courbe de l’escalier et les parties du motif à atteindre.",
+                ),
+                "package": "stairwell-painting",
+            },
+        ),
+        "checklist": (
+            ("Mark each change in the work height and the point from which it was measured.", "Indiquez chaque changement de hauteur et le point de départ de chaque mesure."),
+            ("Show the width of the passage or landings from more than one angle.", "Montrez la largeur du passage ou des paliers sous plusieurs angles."),
+            ("List any scheduled access the building shares with another tenant or service.", "Précisez à quels moments un autre locataire ou un service doit pouvoir emprunter le même passage."),
+        ),
+        "resource": {
+            "title": ("Peterborough temporary road occupancy applications", "Demandes d’occupation temporaire de la voie publique à Peterborough (en anglais)"),
+            "body": (
+                "Peterborough links to its temporary road occupancy application under road closures for construction. If your plan involves closing a road, identify the street and the proposed dates when discussing the project with the City.",
+                "Peterborough fournit le formulaire d’occupation temporaire de la voie publique pour les fermetures de rue liées à des travaux. Si votre projet prévoit une fermeture, précisez la rue et les dates envisagées dans vos échanges avec la Ville.",
+            ),
+            "url": (PETERBOROUGH_PERMITS, PETERBOROUGH_PERMITS),
         },
     },
 }

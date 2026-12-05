@@ -14,6 +14,7 @@ const singleCities = [
   "Toronto", "Mississauga", "Hamilton", "Ottawa", "Brampton", "Vaughan", "Markham", "London",
   "Windsor", "Oakville", "Burlington", "Richmond Hill", "Oshawa", "Barrie", "Kingston",
   "Guelph", "Cambridge", "St. Catharines", "Niagara Falls", "Greater Sudbury", "Thunder Bay",
+  "Milton", "Pickering", "Ajax", "Whitby", "Brantford", "Peterborough",
 ];
 
 function citySlug(name) {
@@ -132,6 +133,7 @@ async function submitCityExample(browser, origin, city, editedLocation) {
   const slug = citySlug(city);
   const guideLocation = city + ", ON";
   const frenchLocation = cityLabel(city, true) + ", ON";
+  const scope = "Accès temporaire pour un chantier fictif à " + city + ".";
   await page.goto(origin + "/service-area/ontario/" + slug + "/");
   const example = page.locator('main a[href^="/quote/?"][href*="package="]').first();
   const href = new URL(await example.getAttribute("href"), page.url());
@@ -143,6 +145,7 @@ async function submitCityExample(browser, origin, city, editedLocation) {
   assert.equal(await page.locator("#q-location").inputValue(), guideLocation);
   assert.equal(await page.locator("#q-package").inputValue(), selectedPackage);
   assert.equal(await page.locator("#q-service").inputValue(), service);
+  await page.locator("#q-scope").fill(scope);
   const frenchQuote = new URL(await page.locator('a[data-locale-switch][hreflang="fr-CA"]').getAttribute("href"), page.url());
   assert.equal(frenchQuote.hash, "#city=" + slug);
   assert.equal(frenchQuote.searchParams.get("package"), selectedPackage);
@@ -153,6 +156,7 @@ async function submitCityExample(browser, origin, city, editedLocation) {
   assert.equal(await page.locator("#q-location").inputValue(), frenchLocation);
   assert.equal(await page.locator("#q-package").inputValue(), selectedPackage);
   assert.equal(await page.locator("#q-service").inputValue(), service);
+  assert.equal(await page.locator("#q-scope").inputValue(), scope);
   if (editedLocation) {
     await page.locator("#q-location").fill(editedLocation);
     for (const language of ["en-CA", "fr-CA"]) {
@@ -163,12 +167,11 @@ async function submitCityExample(browser, origin, city, editedLocation) {
   }
   await page.locator("#q-name").fill("Exemple " + city);
   await page.locator("#q-email").fill(slug + "@example.invalid");
-  await page.locator("#q-scope").fill("Accès temporaire pour un chantier fictif.");
   await page.locator("#q-submit").click();
   await page.locator("#q-receipt:visible").waitFor();
   assert.ok(visited.every(url => !url.includes("SyntheticProjectLocation")));
   await page.close();
-  return { service, selectedPackage, location: editedLocation || frenchLocation };
+  return { service, selectedPackage, scope, location: editedLocation || frenchLocation };
 }
 
 async function run() {
@@ -269,14 +272,17 @@ async function run() {
     await fr.locator("#q-submit").tap();
     await fr.locator("#q-receipt:visible").waitFor({ timeout: 10000 });
 
-    const ottawa = await submitCityExample(browser, url, "Ottawa", "SyntheticProjectLocation, Ottawa");
-    const richmondHill = await submitCityExample(browser, url, "Richmond Hill");
-    const sudbury = await submitCityExample(browser, url, "Greater Sudbury", "SyntheticProjectLocation, Grand Sudbury");
+    const cityExamples = [
+      await submitCityExample(browser, url, "Ottawa", "SyntheticProjectLocation, Ottawa"),
+      await submitCityExample(browser, url, "Richmond Hill"),
+      await submitCityExample(browser, url, "Greater Sudbury", "SyntheticProjectLocation, Grand Sudbury"),
+      await submitCityExample(browser, url, "Whitby", "SyntheticProjectLocation, Whitby"),
+    ];
     const query = "import sys, json, sqlite3; db=sqlite3.connect(sys.argv[1]); print(json.dumps([(json.loads(d), n) for d,n in db.execute('SELECT e.details, count(a.filename) FROM enquiries e LEFT JOIN attachments a ON a.reference=e.reference GROUP BY e.request_id ORDER BY e.accepted_utc')]))";
     const result = spawnSync(python, ["-B", "-c", query, receiver], { encoding: "utf8" });
     assert.equal(result.status, 0);
     const rows = JSON.parse(result.stdout);
-    assert.deepEqual(rows.map(row => row[1]), [2, 0, 1, 0, 0, 0]);
+    assert.deepEqual(rows.map(row => row[1]), [2, 0, 1, ...cityExamples.map(() => 0)]);
     assert.equal(rows[0][0].access, "Keep the shop entrance open.");
     assert.equal(rows[0][0].duration, "2 days");
     assert.equal(rows[0][0].package, "glazing-bay");
@@ -288,10 +294,11 @@ async function run() {
     assert.equal(rows[1][0].service, "interior");
     assert.equal(rows[2][0].location, "North Bay, ON");
     assert.equal(rows[2][0].package, "stairwell-painting");
-    for (const [index, example] of [ottawa, richmondHill, sudbury].entries()) {
+    for (const [index, example] of cityExamples.entries()) {
       const [saved] = rows[index + 3];
       assert.equal(saved.locale, "fr");
       assert.equal(saved.location, example.location);
+      assert.equal(saved.scope, example.scope);
       assert.equal(saved.package, example.selectedPackage);
       assert.equal(saved.service, example.service);
     }

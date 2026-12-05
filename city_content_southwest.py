@@ -10,6 +10,7 @@ WATERLOO_PERMIT = (
     "get-a-road-occupancy-permit/"
 )
 WINDSOR_PERMIT = "https://www.citywindsor.ca/residents/building/building-permits/Hoarding"
+BRANTFORD_PERMIT = "https://www.brantford.ca/living-here/my-property/right-of-way-activity/"
 
 
 GUELPH_PERMIT = "https://guelph.ca/business/licences-and-permits/street-occupancy-permits/"
@@ -250,6 +251,50 @@ SOUTHWEST_GUIDES = {
                 "Le guide de Cambridge traite des travaux qui occupent une chaussée ou un trottoir municipal. Il précise les parties de l’emprise publique visées et donne accès à la demande de permis d’occupation.",
             ),
             "url": (CAMBRIDGE_PERMIT, CAMBRIDGE_PERMIT),
+        },
+    },
+    "brantford": {
+        "city": "Brantford",
+        "title": ("Commercial scaffolding in Brantford", "Échafaudages commerciaux à Brantford"),
+        "description": (
+            "Explore access for a Colborne Street glazing job and an overhead speaker repair in Braneida Business Park. Prepare a Brantford scaffold quote request.",
+            "Préparez une soumission à Brantford pour des travaux de vitrage rue Colborne ou pour atteindre un haut-parleur dans un atelier du parc d’affaires Braneida.",
+        ),
+        "intro": (
+            "A contractor quoting a Brantford shop window needs to know which face of the glass is accessible. Inside a workshop, a workbench or machine can leave the same horizontal gap between the crew and its task. A side view shows that gap much better than a close-up.",
+            "Pour des travaux sur une vitrine à Brantford, l’entrepreneur doit savoir de quel côté du verre l’équipe peut travailler. Dans un atelier, un établi ou une machine peut aussi éloigner l’équipe de l’élément à atteindre. Une vue de côté montre bien cet écart.",
+        ),
+        "asset": "glazing-bay",
+        "examples": (
+            {
+                "title": ("Matching a patterned pane on Colborne Street", "Remplacement d’un verre texturé sur la rue Colborne"),
+                "body": (
+                    "A downtown shop has a cracked patterned pane at the top of its display window. Its glazier wants to inspect the pattern and rebate before ordering a match. The tenant can identify the pane and confirm whether the display backing can be removed for access from inside.",
+                    "Dans le haut de la vitrine d’un commerce du centre-ville, un panneau de verre texturé est fêlé. Le vitrier veut examiner le motif et la feuillure avant de commander un panneau assorti. Le locataire peut indiquer le panneau visé et préciser si le fond de la vitrine se démonte pour permettre l’accès de l’intérieur.",
+                ),
+                "package": "glazing-bay",
+            },
+            {
+                "title": ("A paging speaker in a Braneida workshop", "Un haut-parleur d’appel dans un atelier de Braneida"),
+                "body": (
+                    "A communications technician needs to replace a wall-mounted speaker above an assembly bench in Braneida Business Park. The bench stays in place, but the adjacent aisle can close between production runs. A floor plan showing the bench depth and the free aisle width helps scope that access.",
+                    "Un technicien en télécommunications doit remplacer un haut-parleur mural au-dessus d’un établi d’assemblage dans le parc d’affaires Braneida. L’établi reste en place, mais l’allée voisine peut être fermée entre deux séries de production. Un plan indiquant la profondeur de l’établi et la largeur libre de l’allée permet de préciser l’accès nécessaire.",
+                ),
+                "package": "interior-tower",
+            },
+        ),
+        "checklist": (
+            ("Mark the exact pane or device and identify the side the trade needs to reach.", "Indiquez le panneau ou l’appareil visé et le côté auquel l’équipe doit accéder."),
+            ("Photograph any display backing, bench or partition that affects the approach.", "Photographiez le fond de vitrine, l’établi ou la cloison qui influe sur l’accès."),
+            ("Say when an inspection can happen and whether installation needs a separate visit.", "Précisez quand l’inspection peut avoir lieu et si une deuxième visite est prévue pour la pose."),
+        ),
+        "resource": {
+            "title": ("Brantford right-of-way activity permits", "Permis d’utilisation de l’emprise publique à Brantford (en anglais)"),
+            "body": (
+                "Brantford’s guide addresses equipment and materials occupying public space during work on private property. It also covers temporary sidewalk closures. Show any proposed use of the sidewalk separately from the work on the building.",
+                "Le guide de Brantford traite du matériel et des matériaux qui occupent l’emprise publique pendant des travaux sur un terrain privé, ainsi que des fermetures temporaires de trottoirs. Indiquez séparément l’espace à occuper sur le trottoir et les travaux prévus sur l’immeuble.",
+            ),
+            "url": (BRANTFORD_PERMIT, BRANTFORD_PERMIT),
         },
     },
 }

@@ -1,6 +1,7 @@
-"""Bilingual scaffold planning guides for Oakville and Burlington."""
+"""Bilingual scaffold planning guides for Halton municipalities."""
 
 OAKVILLE_PERMITS = "https://www.oakville.ca/transportation-roads/road-corridor-permits/"
+MILTON_PERMITS = "https://www.milton.ca/parking-transportation/road-and-driveway-permits/"
 BURLINGTON_PERMITS = (
     "https://www.burlington.ca/applications-licences-and-permits/"
     "road-and-transportation-permits/"
@@ -93,6 +94,50 @@ HALTON_GUIDES = {
                 "Si vous prévoyez entreposer du matériel ou des matériaux sur une rue municipale, le guide de Burlington donne accès à la demande de permis d’occupation de la voie publique pour cet usage.",
             ),
             "url": (BURLINGTON_PERMITS, BURLINGTON_PERMITS),
+        },
+    },
+    "milton": {
+        "city": "Milton",
+        "title": ("Commercial scaffolding in Milton", "Échafaudages commerciaux à Milton"),
+        "description": (
+            "Scope scaffold access at warehouse loading bays in Derry Green or inside a Main Street shop. See Milton examples and request a quote for your site.",
+            "Prévoyez l’accès aux quais d’un entrepôt de Derry Green ou aux cabines d’essayage d’un commerce de la rue Main. Demandez une soumission à Milton.",
+        ),
+        "intro": (
+            "If your Milton location has several similar bays or rooms, tell us how many the crew can use at once. That distinction affects whether the quote covers one continuous setup or a sequence of shorter visits.",
+            "Si votre établissement à Milton compte plusieurs quais ou locaux semblables, précisez combien peuvent être libérés en même temps. On pourra ainsi chiffrer une installation continue ou une série d’interventions plus courtes.",
+        ),
+        "asset": "facade",
+        "examples": (
+            {
+                "title": ("Canopy joints at Derry Green loading bays", "Joints d’auvents au-dessus de quais à Derry Green"),
+                "body": (
+                    "At a warehouse in Derry Green Business Park, a contractor is renewing the sealant where three dock canopies meet the wall. Dispatch can release two adjacent bays together and the third on another day. A numbered photo and the projection of each canopy give the estimator the scope for both visits.",
+                    "Dans un entrepôt du parc d’affaires Derry Green, un entrepreneur doit refaire le joint entre le mur et l’auvent de chacun des trois quais. Le service d’expédition peut libérer deux quais voisins le même jour et le troisième plus tard. Une photo des quais numérotés et la saillie de chaque auvent permettent de chiffrer les deux visites.",
+                ),
+                "package": "facade-platforms",
+            },
+            {
+                "title": ("A fitting-room curtain rail on Main Street", "Un rail de rideau pour une cabine d’essayage rue Main"),
+                "body": (
+                    "A clothing shop is replacing a curved rail above its largest fitting room. The low partition is fixed, but the central mirror can be taken out. The shopfitter can mark both on a plan and show the distance from the open floor to the farthest part of the rail.",
+                    "Une boutique de vêtements remplace le rail courbe au-dessus de sa plus grande cabine d’essayage. La cloison basse est fixe, mais le miroir central peut être retiré. L’installateur peut les situer sur un plan et indiquer la distance entre l’espace dégagé au sol et le point du rail le plus éloigné.",
+                ),
+                "package": "interior-tower",
+            },
+        ),
+        "checklist": (
+            ("Number the bays or rooms and identify the ones that can be released together.", "Numérotez les quais ou les locaux et indiquez ceux qui peuvent être libérés ensemble."),
+            ("Include the work height and the distance from clear floor space to the far edge.", "Indiquez la hauteur des travaux et la distance entre l’espace libre au sol et le point le plus éloigné à atteindre."),
+            ("Give the order of visits and when deliveries or customer appointments resume.", "Précisez l’ordre des visites et l’heure de reprise des livraisons ou des rendez-vous."),
+        ),
+        "resource": {
+            "title": ("Milton road and driveway permits", "Permis de voirie et d’entrée de cour à Milton (en anglais)"),
+            "body": (
+                "Milton’s permit guide asks applicants to verify who manages the road before applying. Use the guide to distinguish a Town road from a Halton Regional road when a work area extends onto the public right-of-way.",
+                "Milton demande de vérifier de quelle administration relève la route avant de déposer une demande. Si les travaux empiètent sur la voie publique, le guide vous aide à distinguer les rues municipales des routes de la région de Halton.",
+            ),
+            "url": (MILTON_PERMITS, MILTON_PERMITS),
         },
     },
 }

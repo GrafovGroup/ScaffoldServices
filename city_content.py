@@ -1,5 +1,6 @@
 """Bilingual copy for Ontario city pages. Project scenarios are illustrative."""
 from city_content_central_east import CENTRAL_EAST_GUIDES
+from city_content_durham import DURHAM_GUIDES
 from city_content_halton import HALTON_GUIDES
 from city_content_niagara import NIAGARA_GUIDES
 from city_content_north import NORTHERN_GUIDES
@@ -204,6 +205,7 @@ CITY_PAGES = {
     **SOUTHWEST_GUIDES,
     **HALTON_GUIDES,
     **CENTRAL_EAST_GUIDES,
+    **DURHAM_GUIDES,
     **NIAGARA_GUIDES,
     **NORTHERN_GUIDES,
 }

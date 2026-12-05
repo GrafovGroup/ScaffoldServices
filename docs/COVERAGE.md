@@ -43,6 +43,12 @@ Both hubs link to the following city guides. Each guide includes two explicitly 
 | Niagara Falls | A ballroom divider in Fallsview and motel trim painting on Lundy’s Lane | `/service-area/ontario/niagara-falls/` | `/fr/territoire-desservi/ontario/niagara-falls/` |
 | Greater Sudbury | A Lively pump shop’s overhead hose reel and gable repointing in Capreol | `/service-area/ontario/greater-sudbury/` | `/fr/territoire-desservi/ontario/grand-sudbury/` |
 | Thunder Bay | Painted lettering in Westfort and access to a projector near Bay and Algoma | `/service-area/ontario/thunder-bay/` | `/fr/territoire-desservi/ontario/thunder-bay/` |
+| Milton | Canopy joints at Derry Green loading bays and a Main Street fitting-room curtain rail | `/service-area/ontario/milton/` | `/fr/territoire-desservi/ontario/milton/` |
+| Pickering | Gable painting at a Nautical Village sail loft and a loading-bay signal in Brock Industrial | `/service-area/ontario/pickering/` | `/fr/territoire-desservi/ontario/pickering/` |
+| Ajax | A brick arch in Pickering Village and a showroom pane off Harwood Avenue | `/service-area/ontario/ajax/` | `/fr/territoire-desservi/ontario/ajax/` |
+| Whitby | A Brooklin shop’s corner sign and a ceiling fan at a Port Whitby sailing school | `/service-area/ontario/whitby/` | `/fr/territoire-desservi/ontario/whitby/` |
+| Brantford | Textured storefront glass on Colborne Street and a paging speaker in a Braneida workshop | `/service-area/ontario/brantford/` | `/fr/territoire-desservi/ontario/brantford/` |
+| Peterborough | A stepped parapet in East City and a stencilled border above a downtown office stair | `/service-area/ontario/peterborough/` | `/fr/territoire-desservi/ontario/peterborough/` |
 
 City guide quote links carry a public city slug such as `#city=hamilton`. An example-specific link also selects its scaffold service and package. The location field stays editable. Addresses and other text entered by visitors stay out of URLs. Other named locations in the directories open the existing localized quote form directly.
 
@@ -78,3 +84,9 @@ Consulted the relevant city guidance on 5 December 2026. The Ontario page descri
 - Niagara Falls provides a street index and directs applicants to the authority responsible for the road. [Road occupancy permits](https://niagarafalls.ca/roads-parking-and-transportation/road-permits/road-occupancy-permits/)
 - Greater Sudbury explains road closures and temporary use of a street, sidewalk or other part of the public right-of-way. [English guide](https://www.greatersudbury.ca/live/transportation-parking-and-roads/traffic-interruptions-or-road-closures/) · [Guide en français](https://www.grandsudbury.ca/vivre/transport-stationnement-et-routes/perturbation-de-la-circulation-vehiculaire-et-fermeture-routiere/)
 - Thunder Bay’s construction closure section explains where to request a street or sidewalk closure application. [Build Thunder Bay](https://www.thunderbay.ca/growth/build-thunder-bay-your-one-stop-development-shop)
+- Milton directs applicants to check whether a road falls under town or regional jurisdiction. [Road and driveway permits](https://www.milton.ca/parking-transportation/road-and-driveway-permits/)
+- Pickering includes obstructions to pedestrian access in its road occupancy process. [Road occupancy permits](https://www.pickering.ca/property-roads-safety/parking-roads-and-driveways/road-occupancy-permits/)
+- Ajax covers partial and full sidewalk closures in its road occupancy guidance. [Road maintenance and traffic information](https://ajax.ca/life-in-ajax/town-services/roads/)
+- Whitby describes occupancy permits for construction equipment and materials that block a traffic lane. [Road permits](https://www.whitby.ca/services-and-payments/parking-roads-and-transportation/road-permits/)
+- Brantford covers equipment or materials occupying the public right-of-way during work on private property. [Right-of-way activity](https://www.brantford.ca/living-here/my-property/right-of-way-activity/)
+- Peterborough links to its temporary road occupancy application under road closures for construction. [Applications, licences and permits](https://www.peterborough.ca/council-city-hall/applications-licences-and-permits/)
