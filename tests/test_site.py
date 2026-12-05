@@ -14,12 +14,22 @@ from site_data import DOMAIN, LANGUAGES, ROUTES, SERVICES
 
 
 def city_slug(name):
-    return name.lower().replace(" ", "-")
+    return name.lower().replace(".", "").replace(" ", "-")
+
+
+def city_label(name, locale_index):
+    return "Grand Sudbury" if locale_index == 1 and name == "Greater Sudbury" else name
+
+
+def guide_path(slug, locale_index):
+    localized_slug = "grand-sudbury" if locale_index == 1 and slug == "greater-sudbury" else slug
+    return f"{ROUTES['ontario'][locale_index]}{localized_slug}/"
 
 
 SINGLE_CITY_GUIDES = ("Toronto", "Mississauga", "Hamilton", "Ottawa", "Brampton",
                       "Vaughan", "Markham", "London", "Windsor", "Oakville", "Burlington",
-                      "Richmond Hill", "Oshawa", "Barrie", "Kingston")
+                      "Richmond Hill", "Oshawa", "Barrie", "Kingston", "Guelph", "Cambridge",
+                      "St. Catharines", "Niagara Falls", "Greater Sudbury", "Thunder Bay")
 GUIDE_CITIES = {city_slug(name): (name,) for name in SINGLE_CITY_GUIDES}
 GUIDE_CITIES["kitchener-waterloo"] = ("Kitchener", "Waterloo")
 MUNICIPALITIES = {name: slug for slug, names in GUIDE_CITIES.items() for name in names}
@@ -150,7 +160,7 @@ class BilingualSite(unittest.TestCase):
             self.assertIn(f"{DOMAIN}{parent}kitchener-waterloo/", expected)
             self.assertTrue(all(f"{DOMAIN}{parent}{slug}/" not in expected for slug in ("kitchener", "waterloo")))
         self.assertIn("Disallow: /\n", (self.dist / "robots.txt").read_text())
-        for route, (key, _, root) in self.pages.items():
+        for route, (key, index, root) in self.pages.items():
             with self.subTest(route=route):
                 data = root.find(".//script[@type='application/ld+json']")
                 if key == "404":
@@ -165,7 +175,7 @@ class BilingualSite(unittest.TestCase):
                     self.assertEqual(graph["Service"]["provider"]["@id"], graph["Organization"]["@id"])
                 if key in GUIDE_CITIES:
                     self.assertEqual(graph["WebPage"]["url"], DOMAIN + route)
-                    cities = [{"@type": "City", "name": name} for name in GUIDE_CITIES[key]]
+                    cities = [{"@type": "City", "name": city_label(name, index)} for name in GUIDE_CITIES[key]]
                     if len(cities) == 1:
                         self.assertEqual(graph["WebPage"]["about"], cities[0])
                     else:
@@ -220,19 +230,22 @@ class BilingualSite(unittest.TestCase):
                             self.assertTrue(city.endswith(", ON"), city)
                     # Both hubs link to each guide and keep the selected municipality.
                     for name, slug in MUNICIPALITIES.items():
-                        route = f"{ROUTES['ontario'][index]}{slug}/"
+                        label = city_label(name, index)
+                        route = guide_path(slug, index)
                         if slug != city_slug(name):
                             route += f"#city={city_slug(name)}"
                         guide_links = main.findall(f".//a[@href='{route}']")
-                        self.assertTrue(any(name in "".join(link.itertext()) for link in guide_links), route)
-                        self.assertFalse(any(link.get("data-quote-city") == f"{name}, ON"
+                        self.assertTrue(any(label in "".join(link.itertext()) for link in guide_links), route)
+                        self.assertFalse(any(link.get("data-quote-city") == f"{label}, ON"
                                              for link in links), name)
-                        locations.add(f"{name}, ON")
+                        locations.add(f"{label}, ON")
                     direct_locations = {a.get("data-quote-city") for a in links}
-                    self.assertIn("Thunder Bay, ON", direct_locations)
                     if key == "ontario":
+                        self.assertIn("North Bay, ON", direct_locations)
                         city_count = len(direct_locations) + len(MUNICIPALITIES)
                         self.assertGreaterEqual(city_count, 45)
+                    else:
+                        self.assertFalse(any(city.endswith(", ON") for city in direct_locations))
                     other = "area" if key == "ontario" else "ontario"
                     self.assertIsNotNone(main.find(f".//a[@href='{ROUTES[other][index]}']"))
                 self.assertGreaterEqual(len(locations), 96)
@@ -245,12 +258,12 @@ class BilingualSite(unittest.TestCase):
         example_sets = set()
         for slug, cities in GUIDE_CITIES.items():
             for index in range(2):
-                route = f"{ROUTES['ontario'][index]}{slug}/"
+                route = guide_path(slug, index)
                 with self.subTest(route=route):
                     root = self.pages[route][2]
                     for city in cities:
-                        self.assertIn(city, root.findtext(".//h1"))
-                        self.assertIn(city, root.findtext("head/title"))
+                        self.assertIn(city_label(city, index), root.findtext(".//h1"))
+                        self.assertIn(city_label(city, index), root.findtext("head/title"))
                     main = root.find(".//main")
                     self.assertIsNotNone(main.find(f".//a[@href='{ROUTES['ontario'][index]}']"))
                     quote = ROUTES["quote"][index]

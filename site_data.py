@@ -52,7 +52,8 @@ PAGES = {
     "404": (("Page not found", "Page introuvable"), ("Find scaffold services or start a quote.", "Consultez nos services d’échafaudage ou demandez une soumission."))
 }
 for city_slug, guide in CITY_PAGES.items():
-    ROUTES[city_slug] = tuple(f"{parent}{city_slug}/" for parent in ROUTES["ontario"])
+    en_parent, fr_parent = ROUTES["ontario"]
+    ROUTES[city_slug] = (f"{en_parent}{city_slug}/", f"{fr_parent}{guide.get('slug_fr', city_slug)}/")
     PAGES[city_slug] = (guide["title"], guide["description"])
 
 MEDIA = {

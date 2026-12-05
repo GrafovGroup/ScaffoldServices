@@ -48,9 +48,10 @@ PROVINCES = (
 )
 
 FRENCH_CITIES = {
-    "Quebec City": "Québec", "Greater Sudbury": "Grand Sudbury",
+    "Quebec City": "Québec",
     "St. John’s": "Saint-Jean de Terre-Neuve", "Langley Township": "Canton de Langley",
     "Cape Breton": "Cap-Breton", "Strathcona County": "Comté de Strathcona",
+    **{guide["city"]: guide["city_fr"] for guide in CITY_PAGES.values() if "city_fr" in guide},
 }
 
 # Local resources are offered for planning the customer's own enquiry. The
@@ -121,10 +122,10 @@ def render_area(page):
                             f'{_city_links(page, code, cities)}</section>')
     ontario = page.link("ontario", t("Plan an Ontario scaffold project", "Planifier un chantier en Ontario"), "textlink")
     featured = [city for _, cities in ONTARIO_GROUPS for city in cities
-                if city in GUIDE_BY_MUNICIPALITY or city == "Thunder Bay"]
+                if city in GUIDE_BY_MUNICIPALITY]
     return f'''<div class="frame geo-intro">{page.intro()}{_location_form(page)}</div>
 <section class="frame geo-section"><h2>{t("Ontario scaffold enquiries", "Demandes d’échafaudage en Ontario")}</h2>
-<p>{t("Choose a city for local project examples and a scaffold quote. The Thunder Bay link goes directly to the quote form.", "Choisissez une ville pour consulter des exemples de projets locaux et demander une soumission. Le lien pour Thunder Bay mène directement au formulaire.")}</p>
+<p>{t("Choose a city for local project examples and a scaffold quote.", "Choisissez une ville pour consulter des exemples de projets locaux et demander une soumission.")}</p>
 {ontario}{_city_links(page, "ON", featured)}</section>
 <section class="frame geo-section"><h2>{t("Find a project city across Canada", "Trouver une ville ailleurs au Canada")}</h2>
 <p>{t("Choose a city to start a scaffold enquiry there. We review transport, crew availability and dates for each site before offering a rental.", "Choisissez une ville pour amorcer votre demande d’échafaudage. Avant de proposer une location, nous vérifions le transport, la disponibilité de l’équipe et les dates pour chaque chantier.")}</p>

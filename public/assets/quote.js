@@ -22,6 +22,7 @@
   const cityLocations = JSON.parse(form.dataset.cityLocations || "{}");
   const requestedCity = new URLSearchParams(location.hash.slice(1)).get("city");
   const citySlug = Object.hasOwn(cityLocations, requestedCity) ? requestedCity : "";
+  let locationEdited = false;
   if (citySlug) input("location").value = cityLocations[citySlug];
   const params = new URLSearchParams(location.search);
   const service = params.get("service");
@@ -49,6 +50,9 @@
       if ((draft.citySlug || "") === citySlug && draft.locale !== locale && Date.now() - draft.time < 120000) {
         if (draft.reference) showReceipt(draft.reference);
         for (const name of fieldNames) input(name).value = draft.fields?.[name] || "";
+        // The guide's default has a local name in each language. Preserve every manual edit.
+        if (citySlug && draft.useGuideLocation) input("location").value = cityLocations[citySlug];
+        locationEdited = !draft.useGuideLocation;
         if (/^[a-f0-9-]{36}$/.test(draft.requestId)) requestId = draft.requestId;
         if (draft.optionalOpen) form.querySelector("details").open = true;
         if (draft.hadPhotos) photoStatus.textContent = t(
@@ -96,6 +100,7 @@
     }
   }
   form.addEventListener("input", event => {
+    if (event.target.name === "location") locationEdited = true;
     clearError(event.target.name);
     if (["email", "phone"].includes(event.target.name)) {
       clearError("email");
@@ -122,7 +127,8 @@
     }
     const fields = Object.fromEntries(fieldNames.map(name => [name, input(name).value]));
     try {
-      const transfer = acceptedReference ? {reference: acceptedReference} : {fields, requestId,
+      const useGuideLocation = Boolean(citySlug) && !locationEdited && fields.location === cityLocations[citySlug];
+      const transfer = acceptedReference ? {reference: acceptedReference} : {fields, requestId, useGuideLocation,
         optionalOpen: form.querySelector("details").open, hadPhotos: photos.length > 0};
       sessionStorage.setItem(draftKey, JSON.stringify({...transfer, locale, citySlug, time: Date.now()}));
     } catch {

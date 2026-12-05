@@ -2,7 +2,7 @@
 from html import escape
 import json
 
-from city_content import CITY_PAGES
+from city_content import CITY_PAGES, city_name
 from offerings import OFFERINGS
 
 
@@ -44,7 +44,7 @@ def render_quote(lang):
     unit = select_field("height_unit", t("Unit", "Unité"), [("ft", t("Feet", "Pieds")), ("m", t("Metres", "Mètres"))])
     mail = input_field("email", t("Email", "Courriel"), 'type="email" autocomplete="email" maxlength="254"', False)
     phone = input_field("phone", t("Phone", "Téléphone"), 'type="tel" autocomplete="tel" maxlength="40"', False)
-    city_locations = {slug: guide["city"] + ", ON" for slug, guide in CITY_PAGES.items()}
+    city_locations = {slug: city_name(guide, locale) + ", ON" for slug, guide in CITY_PAGES.items()}
     for guide in CITY_PAGES.values():
         for name in guide.get("municipalities", ()):
             city_locations[name.lower()] = name + ", ON"

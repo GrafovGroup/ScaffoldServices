@@ -1,6 +1,8 @@
 """Bilingual copy for Ontario city pages. Project scenarios are illustrative."""
 from city_content_central_east import CENTRAL_EAST_GUIDES
 from city_content_halton import HALTON_GUIDES
+from city_content_niagara import NIAGARA_GUIDES
+from city_content_north import NORTHERN_GUIDES
 from city_content_southwest import SOUTHWEST_GUIDES
 from city_content_york_peel import YORK_PEEL_GUIDES
 
@@ -202,7 +204,14 @@ CITY_PAGES = {
     **SOUTHWEST_GUIDES,
     **HALTON_GUIDES,
     **CENTRAL_EAST_GUIDES,
+    **NIAGARA_GUIDES,
+    **NORTHERN_GUIDES,
 }
+
+
+def city_name(guide, lang):
+    return guide.get("city_fr", guide["city"]) if lang == "fr" else guide["city"]
+
 
 # The Ontario directory lists individual municipalities, including both members
 # of a shared guide. The quote form also accepts the shared guide's own slug.

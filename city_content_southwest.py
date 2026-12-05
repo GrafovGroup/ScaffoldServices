@@ -12,6 +12,12 @@ WATERLOO_PERMIT = (
 WINDSOR_PERMIT = "https://www.citywindsor.ca/residents/building/building-permits/Hoarding"
 
 
+GUELPH_PERMIT = "https://guelph.ca/business/licences-and-permits/street-occupancy-permits/"
+CAMBRIDGE_PERMIT = (
+    "https://www.cambridge.ca/resident-services/roads-sidewalks/"
+    "transportation-corridor-management/"
+)
+
 SOUTHWEST_GUIDES = {
     "london": {
         "city": "London",
@@ -156,6 +162,94 @@ SOUTHWEST_GUIDES = {
                 "Si une clôture ou une palissade doit occuper une partie de la voie publique, le guide de Windsor décrit le dessin du chantier et le plan de circulation des piétons ou des véhicules examinés avec la demande de permis.",
             ),
             "url": (WINDSOR_PERMIT, WINDSOR_PERMIT),
+        },
+    },
+    "guelph": {
+        "city": "Guelph",
+        "title": ("Commercial scaffolding in Guelph", "Échafaudages commerciaux à Guelph"),
+        "description": (
+            "Request scaffold access for stonework on Wyndham Street or a workshop repair in Guelph’s Ward neighbourhood. See which dimensions to include.",
+            "Demandez un échafaudage pour un mur de pierre de la rue Wyndham ou un atelier du quartier St. Patrick’s Ward à Guelph. Voyez quelles mesures fournir.",
+        ),
+        "intro": (
+            "A mason repairing one course of stone and a technician servicing a workshop door need different views of the site. For a Guelph quote, mark both ends of the repair on a photo and show what stands between the crew and the wall.",
+            "Un maçon qui répare une assise de pierre et un technicien qui remet en état une porte d’atelier ont besoin de vues différentes du chantier. Pour une soumission à Guelph, indiquez sur une photo les deux extrémités de la réparation et ce qui se trouve entre l’équipe et le mur.",
+        ),
+        "asset": "masonry-access",
+        "examples": (
+            {
+                "title": ("Repointing a stone band on Wyndham Street", "Rejointoiement d’un bandeau de pierre sur la rue Wyndham"),
+                "body": (
+                    "A mason is pricing the mortar joints along a narrow band of stone above a downtown shop. Some joints continue behind a projecting cornice. Mark the visible damage and the section the mason wants to inspect before confirming the length of the repair.",
+                    "Un maçon estime le coût du rejointoiement d’un mince bandeau de pierre au-dessus d’un commerce du centre-ville. Certains joints se prolongent derrière une corniche en saillie. Sur une photo, distinguez les joints abîmés de la section que le maçon veut examiner avant de confirmer la longueur à réparer.",
+                ),
+                "package": "masonry-repointing",
+            },
+            {
+                "title": ("A sliding door track in St. Patrick’s Ward", "Le rail d’une porte coulissante dans St. Patrick’s Ward"),
+                "body": (
+                    "A joinery shop needs a technician to reach the upper track of a sliding partition between two workrooms. A fixed workbench stops short of one end of the track. The owner can give the track height, the gap beside the bench and the hours when both rooms can be taken out of use.",
+                    "Dans un atelier de menuiserie, un technicien doit atteindre le rail supérieur d’une cloison coulissante entre deux salles de travail. Un établi fixe s’arrête juste avant une extrémité du rail. Le propriétaire peut préciser la hauteur du rail, l’espace libre près de l’établi et les heures où les deux salles peuvent être libérées.",
+                ),
+                "package": "interior-tower",
+            },
+        ),
+        "checklist": (
+            ("Give the length and height of the stone band or track.", "Précisez la longueur et la hauteur du bandeau de pierre ou du rail."),
+            ("Show the depth of cornices, benches or other projections below the work.", "Indiquez la profondeur des corniches, des établis ou des autres éléments en saillie sous la zone visée."),
+            ("Flag any section the trade needs to inspect before committing to a repair.", "Indiquez toute section que l’entrepreneur doit inspecter avant de confirmer les réparations."),
+        ),
+        "resource": {
+            "title": ("Guelph road occupancy permits", "Permis d’occupation de la voie publique à Guelph (en anglais)"),
+            "body": (
+                "Guelph’s road occupancy guide lists scaffold placement, temporary storage and deliveries as distinct activities. Identify which of those activities would take place on the municipal right-of-way.",
+                "Le guide de Guelph distingue la mise en place d’un échafaudage, l’entreposage temporaire et les livraisons. Précisez lesquelles de ces activités auraient lieu sur l’emprise municipale.",
+            ),
+            "url": (GUELPH_PERMIT, GUELPH_PERMIT),
+        },
+    },
+    "cambridge": {
+        "city": "Cambridge",
+        "title": ("Commercial scaffolding in Cambridge", "Échafaudages commerciaux à Cambridge"),
+        "description": (
+            "Plan access for a window survey in Galt or acoustic panel work in Hespeler. Explore Cambridge scaffold examples and request a quote for your site.",
+            "Planifiez l’accès pour un relevé de fenêtres à Galt ou des travaux acoustiques à Hespeler. Consultez les exemples à Cambridge et demandez une soumission.",
+        ),
+        "intro": (
+            "A Cambridge renovation may start with a survey before the replacement parts are ordered. Tell us whether the trade needs a short visit to take measurements, a return visit for installation or access throughout both stages.",
+            "À Cambridge, un projet de rénovation peut commencer par un relevé avant la commande des pièces. Indiquez si l’entrepreneur prévoit une courte visite pour mesurer, une deuxième visite pour la pose ou un accès continu entre les deux.",
+        ),
+        "asset": "facade",
+        "examples": (
+            {
+                "title": ("A survey of upper windows in Galt", "Relevé des fenêtres à l’étage à Galt"),
+                "body": (
+                    "A window contractor needs to measure four openings across the upper storey of a commercial building before a supplier can fabricate the frames. Numbering the openings on a photo makes it clear which ones the survey covers and which ones might need a second visit.",
+                    "Un entrepreneur en fenestration doit mesurer quatre ouvertures à l’étage d’un immeuble commercial avant que le fournisseur puisse fabriquer les cadres. Une photo où les ouvertures sont numérotées permet de préciser celles à mesurer et celles qui pourraient nécessiter une deuxième visite.",
+                ),
+                "package": "facade-platforms",
+            },
+            {
+                "title": ("Acoustic panels in a Hespeler rehearsal room", "Panneaux acoustiques dans une salle de répétition à Hespeler"),
+                "body": (
+                    "A studio owner is replacing two damaged acoustic panels high on an end wall. The installer needs the floor in front of the panels cleared of instruments for one visit. A photo from the opposite wall shows the panel edges and the stage riser below them.",
+                    "Dans un studio, deux panneaux acoustiques en hauteur sur le mur du fond sont à remplacer. Pour la visite de l’installateur, le propriétaire peut retirer les instruments qui se trouvent devant les panneaux. Une photo prise du mur opposé montre leur contour et la plateforme de scène en dessous.",
+                ),
+                "package": "interior-tower",
+            },
+        ),
+        "checklist": (
+            ("Number the windows or panels and mark their approximate heights.", "Numérotez les fenêtres ou les panneaux et indiquez leur hauteur approximative."),
+            ("Show where the floor or ground changes level below the work.", "Montrez les changements de niveau du plancher ou du sol sous la zone de travail."),
+            ("List the survey and installation dates separately if a return visit is planned.", "Si une deuxième visite est prévue, donnez séparément les dates du relevé et de la pose."),
+        ),
+        "resource": {
+            "title": ("Cambridge highway occupancy permits", "Permis d’occupation de la voie publique à Cambridge (en anglais)"),
+            "body": (
+                "Cambridge’s transportation corridor guide covers work that occupies a City roadway or sidewalk. It links to the highway occupancy permit application and explains which parts of the public right-of-way it covers.",
+                "Le guide de Cambridge traite des travaux qui occupent une chaussée ou un trottoir municipal. Il précise les parties de l’emprise publique visées et donne accès à la demande de permis d’occupation.",
+            ),
+            "url": (CAMBRIDGE_PERMIT, CAMBRIDGE_PERMIT),
         },
     },
 }

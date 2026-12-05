@@ -37,10 +37,18 @@ Both hubs link to the following city guides. Each guide includes two explicitly 
 | Oshawa | A King Street storefront sign and soffit painting between shifts in a Northwood warehouse | `/service-area/ontario/oshawa/` | `/fr/territoire-desservi/ontario/oshawa/` |
 | Barrie | Upper glazing on Dunlop Street and a dance studio staircase in Allandale | `/service-area/ontario/barrie/` | `/fr/territoire-desservi/ontario/barrie/` |
 | Kingston | Stonework above Princess Street windows and a timber ceiling repair in a Portsmouth Village café | `/service-area/ontario/kingston/` | `/fr/territoire-desservi/ontario/kingston/` |
+| Guelph | Wyndham Street masonry and a sliding door track in a St. Patrick’s Ward workshop | `/service-area/ontario/guelph/` | `/fr/territoire-desservi/ontario/guelph/` |
+| Cambridge | An upper-window survey in Galt and acoustic panels in a Hespeler rehearsal room | `/service-area/ontario/cambridge/` | `/fr/territoire-desservi/ontario/cambridge/` |
+| St. Catharines | Shutter repairs in Port Dalhousie and a downtown venue’s projection screen | `/service-area/ontario/st-catharines/` | `/fr/territoire-desservi/ontario/st-catharines/` |
+| Niagara Falls | A ballroom divider in Fallsview and motel trim painting on Lundy’s Lane | `/service-area/ontario/niagara-falls/` | `/fr/territoire-desservi/ontario/niagara-falls/` |
+| Greater Sudbury | A Lively pump shop’s overhead hose reel and gable repointing in Capreol | `/service-area/ontario/greater-sudbury/` | `/fr/territoire-desservi/ontario/grand-sudbury/` |
+| Thunder Bay | Painted lettering in Westfort and access to a projector near Bay and Algoma | `/service-area/ontario/thunder-bay/` | `/fr/territoire-desservi/ontario/thunder-bay/` |
 
 City guide quote links carry a public city slug such as `#city=hamilton`. An example-specific link also selects its scaffold service and package. The location field stays editable. Addresses and other text entered by visitors stay out of URLs. Other named locations in the directories open the existing localized quote form directly.
 
 Kitchener and Waterloo share one guide per language. Choosing either city in a directory carries that municipality into the guide’s quote links and language switch. On a direct visit, the general quote starts with “Kitchener–Waterloo, ON” and each project example starts with its own municipality.
+
+The Greater Sudbury guide uses `greater-sudbury` in its English page address and `grand-sudbury` in French. Both languages use the same public quote fragment. Switching languages translates the suggested city until a visitor edits the location field.
 
 For an authorized release, verify operating coverage, domain control, live form delivery, final HTTPS routes, indexability, sitemap and canonical URLs. The [market directory](../geography.py) and [bilingual city guides](../city_content.py) supply the source content.
 
@@ -64,3 +72,9 @@ Consulted the relevant city guidance on 5 December 2026. The Ontario page descri
 - Oshawa distinguishes city roads from regional roads managed by Durham Region. [Road occupancy permits](https://www.oshawa.ca/getting-around/road-permits/road-occupancy-permits/)
 - Barrie describes temporary occupation of its public right-of-way. [Right-of-way activity bylaw (PDF)](https://www.barrie.ca/Right-of-Way-Bylaw.pdf)
 - Kingston identifies the permit for placing equipment and other objects in a city roadway. [Right-of-way permits](https://www.cityofkingston.ca/applications-licences-and-permits/right-of-way-permits/)
+- Guelph lists scaffolding, storage and deliveries in its road occupancy guidance. [Road occupancy permits](https://guelph.ca/business/licences-and-permits/street-occupancy-permits/)
+- Cambridge provides a highway occupancy application for work affecting its roadways or sidewalks. [Transportation corridor management](https://www.cambridge.ca/resident-services/roads-sidewalks/transportation-corridor-management/)
+- St. Catharines maps its road network and property lines. Niagara Region explains encroachment permits for regional roads. [City CIVIC Maps](https://www.stcatharines.ca/planning-and-development/civic-maps-system/) · [Regional road permits](https://www.niagararegion.ca/business-and-development/planning-and-development/permits/regional-road-permits/)
+- Niagara Falls provides a street index and directs applicants to the authority responsible for the road. [Road occupancy permits](https://niagarafalls.ca/roads-parking-and-transportation/road-permits/road-occupancy-permits/)
+- Greater Sudbury explains road closures and temporary use of a street, sidewalk or other part of the public right-of-way. [English guide](https://www.greatersudbury.ca/live/transportation-parking-and-roads/traffic-interruptions-or-road-closures/) · [Guide en français](https://www.grandsudbury.ca/vivre/transport-stationnement-et-routes/perturbation-de-la-circulation-vehiculaire-et-fermeture-routiere/)
+- Thunder Bay’s construction closure section explains where to request a street or sidewalk closure application. [Build Thunder Bay](https://www.thunderbay.ca/growth/build-thunder-bay-your-one-stop-development-shop)

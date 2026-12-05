@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
 
-from city_content import CITY_PAGES
+from city_content import CITY_PAGES, city_name
 from city_landing import render_city
 from site_data import BRAND, DOMAIN, FAQ, LANGUAGES, MEDIA, PAGES, PROCESS, ROUTES, SERVICES
 from quote_flow import render_quote
@@ -203,7 +203,7 @@ class Page:
                 parts.insert(0, "home")
                 labels = [self.t("Home","Accueil") if k=="home" else self.title(k) for k in parts]
                 if self.key in CITY_PAGES:
-                    labels[-2:] = ["Ontario", CITY_PAGES[self.key]["city"]]
+                    labels[-2:] = ["Ontario", city_name(CITY_PAGES[self.key], self.lang)]
                 items = [{"@type":"ListItem","position":n+1,"name":label,"item":DOMAIN+self.url(k)} for n,(label,k) in enumerate(zip(labels,parts))]
                 graph.append({"@type":"BreadcrumbList","itemListElement":items})
                 crumb = '<nav class="crumb frame" aria-label="'+self.t("Breadcrumb","Fil d’Ariane")+'">'+'<span aria-hidden="true">/</span>'.join(self.link(k,label) if k!=self.key else f'<span aria-current="page">{label}</span>' for k,label in zip(parts,labels))+'</nav>'
@@ -211,7 +211,7 @@ class Page:
                 graph.append({"@type":"Service","name":self.title(self.key),"provider":{"@id":org["@id"]},"url":canonical})
             if self.key in CITY_PAGES:
                 guide = CITY_PAGES[self.key]
-                cities = [{"@type": "City", "name": name} for name in guide.get("municipalities", (guide["city"],))]
+                cities = [{"@type": "City", "name": name} for name in guide.get("municipalities", (city_name(guide, self.lang),))]
                 graph.append({"@type":"WebPage","name":self.title(self.key),"url":canonical,
                               "inLanguage":LANGUAGES[self.lang],"about":cities if len(cities) > 1 else cities[0]})
             if self.key == "catalogue":
