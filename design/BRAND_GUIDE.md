@@ -7,7 +7,7 @@ The owner selected Crossbrace on 5 December 2026 for the English and Canadian Fr
 | Use | File |
 | --- | --- |
 | Light backgrounds | [Primary editable SVG](../public/assets/brand/crossbrace.svg) |
-| Charcoal header and dark backgrounds | [Reverse SVG](../public/assets/brand/crossbrace-reverse.svg) |
+| Dark backgrounds, including the footer | [Reverse SVG](../public/assets/brand/crossbrace-reverse.svg) |
 | Single-ink reproduction | [Monochrome SVG](../public/assets/brand/crossbrace-mono.svg) |
 | Small square placements where the name already appears nearby | [Compact emblem](../public/assets/brand/crossbrace-compact.svg) |
 | Browser tab | [Favicon](../public/assets/brand/favicon.svg) |
@@ -26,15 +26,13 @@ At a rendered width of 136 px, the light and reverse versions both have 39 px of
 
 | Role | Value | Application |
 | --- | --- | --- |
-| Ink | `#202729` | Charcoal navigation, dark text, monochrome artwork |
-| Ground | `#F6F4EE` | Warm page background and reverse lettering |
-| Construction orange | `#F56D39` | Primary action with ink text |
-| Deep orange | `#C14418` | Emblem on light backgrounds |
-| Light orange | `#FF8454` | Reverse emblem on charcoal |
+| Ink | `#0B0B0B` | Primary lettering, dark text and dark surfaces |
+| Ground | `#EFEFEC` | Light page ground and reverse lettering |
+| Construction orange | `#FF5A1F` | Crossbrace emblem and accent |
 
-Use Barlow Condensed Semibold for display headings and DM Sans for body copy, navigation, forms and buttons. Their SIL Open Font Licenses are included with the [font files](../public/assets/fonts/). Keep controls distinct from the wordmark. A high-contrast quote action and minimal menu lines support the site navigation.
+Set display headings in **Zalando Sans Expanded Black (900)** and body copy, navigation and forms in **Inter**. The self-hosted display webfont contains the publisher’s full French character repertoire. Its outlines, metrics, font names and licence metadata are preserved from the static Expanded Black release. [Publisher’s source](https://github.com/zalando/sans/blob/4e44d0864c4e37ab67fa549cd188aec8776dc948/fonts/ttf/ZalandoSans-ExpandedBlack.ttf) · [Webfont](../public/assets/fonts/zalando-sans-expanded-900.woff2) · [SIL Open Font License](../public/assets/fonts/Zalando-Sans-Expanded-OFL.txt)
 
-The homepage pairs a charcoal header with a split hero and a storefront illustration. At phone widths, retain a visible quote action and preserve the entrance in the image crop. The exterior and interior service pages use their own labelled illustrations. [Media record](../docs/MEDIA.md)
+The Climvora reference informs the wide headline, generous spacing and photo-and-details composition. Use the light masthead above the three-line headline. Place the storefront photo beside the short scope, exterior/interior/rental facts and quote action. At phone widths, preserve the entrance in the image crop. Use the reverse lockup on the dark footer. Keep image production details in the [media record](../docs/MEDIA.md).
 
 ## Updating artwork
 

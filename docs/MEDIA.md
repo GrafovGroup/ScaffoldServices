@@ -1,6 +1,6 @@
 # Illustrative media
 
-The built-in ImageGen tool generated these six scenes on 5 December 2026. The first three illustrate the brand and services. The three project examples show hypothetical access requests. Originals are kept outside the web root. The website serves 720 px and 1440 px WebP derivatives with visible illustration captions. Retain the originals and identify the scenes as generated when reusing them. Replace with permissioned project photography if the owner supplies it.
+The built-in ImageGen tool generated these six scenes on 5 December 2026. The first three depict the brand’s services. The three project examples show hypothetical access requests. Keep this record and the originals outside the web root when reusing the assets. The website serves 720 px and 1440 px WebP derivatives with localized alt text describing the subject. Introduce fictional projects as planning examples. Keep production-method and media-type labels out of the image pixels, overlays, captions and adjacent copy in every locale. The master prompt’s media standard covers required attribution and disclosures.
 
 | Scene | Original | Main web asset | Placement |
 | --- | --- | --- | --- |

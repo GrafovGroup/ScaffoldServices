@@ -30,7 +30,7 @@ def render_city(page):
 {page.photo(guide["asset"], hero=True)}</section>
 <section class="city-examples"><div class="frame">
 <h2>{t(f"Project examples in {city}", f"Exemples de projets {french_location}")}</h2>
-<p>{t("These fictional briefs show what to include when requesting a similar setup.", "Ces scénarios fictifs illustrent les renseignements à fournir pour demander une configuration semblable.")}</p>
+<p>{t("Use these fictional projects to prepare a quote request for a similar site.", "Ces scénarios fictifs vous aident à préparer une demande de soumission pour un chantier semblable.")}</p>
 <div class="city-scenarios">{"".join(examples)}</div></div></section>
 <section class="frame text-grid city-planning">
 <div><h2>{t("What to send with your quote request", "Renseignements à joindre à votre demande")}</h2><ul>{checklist}</ul></div>

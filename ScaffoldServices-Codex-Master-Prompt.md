@@ -1,6 +1,6 @@
 # ScaffoldServices.ca | Codex master build prompt
 
-Adapted from [Grafov Group Universal Master Prompt v3.3](https://github.com/GrafovGroup/MasterPrompt/blob/main/MASTER_PROMPT.md), updated November 28, 2026. Source Git blob `fca685644e5c1cfd50cf5497c0c45c9471e8803a`. This project edition includes the full universal workflow and the completed scaffold-specific brief. The visual direction below is a starting point for the concepts. Use the selected identity once approved.
+Adapted from [Grafov Group Universal Master Prompt v3.3](https://github.com/GrafovGroup/MasterPrompt/blob/393c76df85a92e5e04d2171f9122dd3c044e52d8/MASTER_PROMPT.md). Source Git blob `48313ba80ac3d7a735f284174c6ef92626b3a93c`. The scaffold-specific brief records the approved Crossbrace identity and the current bilingual site direction.
 
 Use this entire document as one Codex project instruction. Complete the project inputs first; leave optional inputs blank when unknown. It is self-contained and does not assume access to earlier conversations. For new projects, this version supersedes older universal defaults. Explicit instructions for the current brand, approved assets, and later owner decisions take precedence over these defaults, subject to the environment's governing instructions.
 
@@ -15,8 +15,8 @@ BUSINESS_MODEL: "DIRECT_PROVIDER"
 DOMAIN_STATUS: "UNKNOWN — confirm control before any domain work"
 GITHUB_REPOSITORY: "https://github.com/GrafovGroup/ScaffoldServices.git"
 EXISTING_SITE: "Unverified — establish baseline during discovery"
-RUN_MODE: "NEW_BRAND"
-BRAND_STATUS: "NEEDS_FIVE_CONCEPTS unless owner-approved assets are supplied"
+RUN_MODE: "RESUME"
+BRAND_STATUS: "APPROVED — Crossbrace; use the assets and proportions in design/BRAND_GUIDE.md"
 CONFIRMED_FACTS: "Use the two launch offers in the project brief. Verify operational claims before publication."
 EXCLUSIONS: "Marketplace, standalone DIY hire, unconfirmed covered walkways, shoring, swing stages, engineering, emergency dispatch"
 GEOGRAPHIC_SCOPE: "Canada-wide enquiries; confirm actual service by site and crew availability"
@@ -45,7 +45,7 @@ Build a complete, bilingual Canadian service website for ScaffoldServices.ca. Wo
 
 A glazing contractor needs access to upper storefront windows for two days. A property manager needs a painter to reach a ceiling over a lobby stairwell while tenants continue to use the building. Design for those two visitors first. Within the first screen each should understand what we supply, whether their project fits, and how to send us photos for a quote.
 
-Present Scaffold Services as one commercial service provider. The customer deals with us for the scope, quote, scheduling, rental, delivery, erection, dismantling and pickup. Use “Scaffold Services” as the brand name in the five proposed wordmarks and the domain ScaffoldServices.ca. Use “we” naturally. Keep supplier procurement behind the scenes. Omit listings, competing bids, contractor registration, shopping carts and instant checkout.
+Present Scaffold Services as one commercial service provider. The customer deals with us for the scope, quote, scheduling, rental, delivery, erection, dismantling and pickup. Use the approved Crossbrace emblem and outlined “Scaffold Services” name in both languages, with the domain ScaffoldServices.ca. Use “we” naturally. Keep supplier procurement behind the scenes. Omit listings, competing bids, contractor registration, shopping carts and instant checkout.
 
 Launch with two offers: storefront and low-rise façade scaffolding, and indoor access scaffolding for commercial maintenance. Serve glaziers, restoration and masonry contractors, painters, electrical and mechanical contractors, and building managers. Describe the scaffold work we quote separately from the glazing, painting or repair work the customer's trade will perform.
 
@@ -77,15 +77,13 @@ Primary navigation: Services, Contractors & Property Managers, Service Area, EN/
 
 #### Homepage copy and visual direction
 
-Suggested H1: “Commercial scaffolding for building repairs and maintenance.”
-Supporting line: “Scaffold rental, installation and removal for storefronts, façades and hard-to-reach interiors.”
-Primary action: “Request a scaffold quote.” Secondary action: “Explore scaffold services.”
+Use the Climvora reference for the typographic scale, editorial spacing and homepage composition. Retain the Crossbrace lockup and its original emblem-to-lettering ratio in both languages. Use ink `#0B0B0B`, ground `#EFEFEC` and construction orange `#FF5A1F`. Set display headlines and bold action labels in self-hosted Zalando Sans Expanded Black (900). Use Inter for running text and form fields. The brand guide documents the artwork and font files.
 
-Use a large street-level photograph showing the scaffold and the storefront it serves. Keep the entrance and platform legible at mobile crop sizes. Follow with two distinct service images: a low-rise façade and an interior stairwell or atrium. A glazier should recognize the first job and a facility manager the second before reading a caption. Use owned or properly licensed imagery. Label illustrative projects accurately and check images for physically implausible scaffold geometry. Avoid generic skyscrapers, unrelated lifts, fabricated project galleries and photographs implying the company performed unverified work.
+Set the headline across three lines: “Commercial / scaffolding / inside & out.” in English and “Échafaudages / intérieurs et / extérieurs.” in Canadian French. The slashes mark line breaks. Use a light masthead, a slim Ontario guide notice and a prominent language switch. Below the full-width headline, place the street-level storefront scene beside the service details, with the photo first on mobile. The details panel explains delivery, installation and removal around the customer's site and schedule, then summarizes exterior work, interior work and the rental scope. End the panel with “Request a quote” or “Demander une soumission”.
 
-Suggested palette: warm off-white, charcoal, galvanized grey and a restrained construction-orange accent. Choose Barlow Semi Condensed for headings and Inter for body copy if compatible with the project. Use large type, generous spacing and real project photography. Check contrast for orange buttons. Avoid decorative counters, fake ratings, autoplay carousels and repeated service cards.
+Use a large street-level image showing the scaffold and the storefront it serves. Keep the entrance and platform legible at mobile crop sizes. Follow with two distinct service images showing a low-rise façade and an interior stairwell or atrium. A glazier should recognize the first job and a facility manager the second from the scene alone. Follow Section 7 when sourcing or generating imagery. Introduce hypothetical projects as planning examples in the body copy and check each image for physically plausible scaffold geometry. Avoid generic skyscrapers, unrelated lifts and depictions implying the company performed unverified work.
 
-After the service choices, show how the quote works, give an occupied-building example, answer the most common estimating questions, then close with a quote action. Explain the sequence in plain language: send the job details, review access and availability, agree on a written quote, schedule delivery and installation, then arrange dismantling and pickup.
+After the hero, explain the sequence from enquiry to pickup. Follow with the exterior, interior and access package choices, an occupied-building example, Ontario and Canadian city links, estimating questions and a closing quote action. Use black pill buttons with light text and reserve orange for the emblem and accents. Check button contrast and the full French headline at phone widths.
 
 Each detail page should answer what work the service supports, what we need to see, what affects price and what the customer receives next. For pricing, distinguish transport, erection/dismantling, rental duration and extensions. Avoid invented prices or turnaround promises. Include a relevant photo and a service-specific quote link carrying the selected service. Write short, direct Canadian English. Avoid “we would be happy to assist,” filler superlatives and paragraphs echoing the customer's enquiry.
 
@@ -154,7 +152,7 @@ Apply Google’s experience, expertise, authoritativeness and trustworthiness (E
 
 - **Why would someone use this page?** Name the decision or action it supports. An enquiry page can establish trust with an accurate accountable business, clear terms and a working contact route. A comparison should explain the criteria and trade-offs that help a buyer choose.
 - **Who stands behind the answer?** Identify the responsible organisation. Where readers reasonably expect a byline or specialist review, name the actual contributor, explain their relevant background and link to a verifiable profile or credential when useful. Credit reviewers only for material they reviewed.
-- **How do we know?** Ground first-hand accounts in the work actually done. For a test or case study, describe the method, scope and limitations, and use approved records or original media. Label illustrative examples and generated depictions. Explain material automation when the production method matters to the reader.
+- **How do we know?** Ground first-hand accounts in the work actually done. For a test or case study, describe the method, scope and limitations, and use approved records or original media. Frame hypothetical examples as scenarios in the text. Explain automation that materially affects a published result or customer decision. Follow Section 7 for media presentation and provenance.
 - **Which source supports this claim?** Link consequential external facts to the relevant primary authority where readers need them. Keep private records and client permissions in the claims record. For health, safety, financial, legal or other high-impact guidance, use current sources applicable to the jurisdiction and qualified review when the conclusion requires professional judgment. Narrow or omit conclusions beyond the available evidence.
 
 ## 4. PHASE 0 — RESEARCH AND LAUNCH STRATEGY
@@ -263,13 +261,15 @@ For a focused request for design alternatives, provide the requested number of m
 
 Use original, owner-supplied, properly licensed, or appropriately generated media. Prefer realistic, relevant people, products, workplaces, equipment, and service activity over unrelated scenery or skyline filler. Plan distinct media for the homepage, main offerings, important industries, and useful regional content. Do not reuse one scene across unrelated services.
 
-Generated scenes are illustrations. They must not substantiate actual staff, owned premises, equipment inventory, completed work, customer relationships, property listings, or business-profile eligibility. A branded illustration is not an authentic portfolio project or a photograph of our warehouse. Use contextual labels where the placement would otherwise mislead.
+For every site and locale, omit public labels that announce an image’s origin or type by default. This includes “Illustration,” “AI-generated,” “concept image,” “générée par IA,” and equivalent wording in any language. Apply this rule to the artwork itself, overlays, badges, captions, tooltips, adjacent copy, link text and social-preview cards. Prompt image generators to leave these labels out of the pixels and check the exported assets as well as the rendered page. A caption may explain a detail that helps the visitor understand the subject. Preserve any attribution or disclosure explicitly required for the project, by an asset licence, or by the publishing platform or applicable law.
+
+Use genuine evidence for claims about staff, premises, inventory, completed work, customers, listings and business-profile eligibility. Frame fictional briefs as planning scenarios in their headings or introductory text. If placing a generated scene beside a factual claim would imply proof of that claim, change the placement or use verified, permissioned media.
 
 For approved uniform or vehicle branding, use the actual logo accurately. Respect perspective, fabric, folds, seams, lighting, size, and crop. Use the approved one-colour variant when appropriate. Reject malformed lettering, improvised logos, unnatural placements, implausible machinery, unsafe work practices, and inconsistent protective equipment. Correct unusable images rather than hiding defects with a crop.
 
-Keep headings, important claims, navigation, and interface text in accessible HTML rather than baked into images. Logo graphics must have an accessible brand name or appropriate alt text. Provide useful alt text for other meaningful images, empty alt text for decorative images, focal points for responsive crops, image dimensions, responsive sources, and optimized formats. Prioritize the principal above-the-fold image and lazy-load appropriate lower-page media.
+Keep headings, important claims, navigation, and interface text in accessible HTML rather than baked into images. Logo graphics must have an accessible brand name or appropriate alt text. Describe the subject or function of meaningful images in localized alt text and use empty alt text for decorative images. Provide focal points for responsive crops, image dimensions, responsive sources, and optimized formats. Prioritize the principal above-the-fold image and lazy-load appropriate lower-page media.
 
-Keep editable originals and a media record identifying source, rights/provenance, intended page, and whether the asset is illustrative. Preserve required AI-image metadata when a platform or product feed requires it. Do not strip provenance to disguise an image's origin.
+Keep editable originals and an internal media record identifying each asset’s source, rights, intended placement and production method. Preserve required AI-image metadata when a platform or product feed requires it. Do not strip provenance to disguise an image's origin.
 
 ### Owner-supplied video
 
@@ -469,7 +469,7 @@ When recovering a site, inspect the existing remote source and platform records 
 
 Scale checks to the change. New launches and broad structural changes need the full applicable review below; focused edits need affected components, routes, languages and release checks. Shared header, button or form changes affect more than the page where they were previewed. Reuse meaningful existing checks; do not create busywork tests for decorative choices or repeat passing checks without a new change, failure or unresolved concern. Keep evidence tied to the exact revision being released.
 
-- On changed public content, trace a material claim to its evidence and inspect the attribution a reader sees. Check every high-impact claim for the relevant source, jurisdiction and review. Confirm both languages preserve scope, uncertainty, credits and illustrative labels. Record any unsupported claim removed or awaiting evidence in the existing claims record.
+- On changed public content, trace a material claim to its evidence and inspect the attribution a reader sees. Check every high-impact claim for the relevant source, jurisdiction and review. Confirm every locale preserves scope, uncertainty, required credits and the distinction between hypothetical examples and verified work. Check image pixels and surrounding copy against the media standard in Section 7. Record any unsupported claim removed or awaiting evidence in the existing claims record.
 - Selected competitive improvements have a source, stated customer benefit, implementation decision and acceptance evidence. Proposed capabilities remain private until confirmed; deferred items do not silently become public offers.
 - Production build and applicable lint/type checks pass. Test important branching or data-processing behavior where it exists.
 - Crawl every generated public route for status, broken links/assets, metadata presence, locale relationships, canonical/indexing controls, and sitemap membership. Check link semantics and offering context, not only HTTP status.

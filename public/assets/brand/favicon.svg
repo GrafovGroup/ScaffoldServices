@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-4.23 -3.67 96 96" role="img" aria-labelledby="title">
   <title id="title">Scaffold Services</title>
-  <rect x="-4.23" y="-3.67" width="96" height="96" rx="8" fill="#202729"/>
-  <g id="emblem" fill="#FF8454" transform="translate(2 2) scale(1.1288) translate(-2 -16)">
+  <rect x="-4.23" y="-3.67" width="96" height="96" rx="8" fill="#0B0B0B"/>
+  <g id="emblem" fill="#FF5A1F" transform="translate(2 2) scale(1.1288) translate(-2 -16)">
     <path d="M2 16H17V70L53 30H25V16H76V91H61V37L25 77H53V91H2Z"/>
   </g>
 </svg>

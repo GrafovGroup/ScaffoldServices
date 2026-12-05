@@ -204,7 +204,7 @@ def render_catalogue(page):
     return f"""<div class="frame scope-catalogue">{page.intro()}
 <nav class="scope-jump" aria-label="{t("Catalogue sections", "Sections du catalogue")}">{jump}</nav>
 {"".join(sections)}
-{page.link("examples", t("See illustrated project examples", "Voir les exemples de projets illustrés"), "textlink")}
+{page.link("examples", t("See project examples", "Voir les exemples de projets"), "textlink")}
 </div>"""
 
 
@@ -234,5 +234,4 @@ def render_examples(page):
 <dt>{t("What to review in the quote", "À vérifier dans la soumission")}</dt><dd>{example["review"][page.i]}</dd></dl>
 <div class="example-actions">{quote}{guide}{page.link("catalogue", label, "textlink", "#" + slug)}</div></div></article>""")
     return f"""<section class="frame project-examples">{page.intro()}
-<p class="example-origin">{t("These fictional project briefs use AI-generated images to illustrate the access needs.", "Ces exemples de projets fictifs sont accompagnés d’images générées par IA pour illustrer les besoins d’accès.")}</p>
 {"".join(cards)}</section>"""

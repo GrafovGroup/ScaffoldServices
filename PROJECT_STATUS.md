@@ -1,6 +1,6 @@
 # Scaffold Services project status
 
-**5 December 2026 · Working preview.** The owner selected **Crossbrace** for Scaffold Services. The English and Canadian French previews use its stacked wordmark, braced emblem, charcoal header, paper ground and orange quote action. The [brand guide](design/BRAND_GUIDE.md) identifies the approved artwork and its sizing rules.
+**5 December 2026 · Working preview.** The owner selected **Crossbrace** for Scaffold Services. The bilingual design pairs the original outlined wordmark and braced emblem with a light masthead, black ink, an off-white ground and construction orange. The Climvora reference informs the three-line headline and photo-and-details composition. Headings use self-hosted Zalando Sans Expanded Black and body copy uses Inter. The [brand guide](design/BRAND_GUIDE.md) identifies the artwork, font sources and sizing rules.
 
 ## Scope and evidence
 

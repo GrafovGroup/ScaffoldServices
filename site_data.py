@@ -42,7 +42,7 @@ PAGES = {
     "catalogue": (("Scaffold access packages and rental equipment", "Forfaits d’accès et matériel d’échafaudage"),
                   ("Compare installed scaffold options for glazing bays, masonry, signage, stairwells and atriums. Carry your requested work platform or access package into a quote.", "Comparez les options avec montage pour vitrines, maçonnerie, enseignes, cages d’escalier et atriums. Ajoutez la plateforme ou le forfait voulu à votre demande de soumission.")),
     "examples": (("Commercial scaffolding project examples", "Exemples de projets d’échafaudage commercial"),
-                 ("Explore three illustrated scaffold scenarios for storefront glazing, masonry repointing and atrium lighting, with details to include when requesting access.", "Découvrez trois scénarios illustrés en vitrerie, en rejointoiement et en éclairage d’atrium, ainsi que les renseignements utiles pour demander un accès.")),
+                 ("Use these three fictional projects to plan scaffold access for storefront glazing, brick repointing or atrium lighting and prepare your quote request.", "Ces trois scénarios fictifs vous aident à préparer une demande de soumission pour des travaux de vitrerie, de rejointoiement ou d’éclairage en atrium.")),
     "about": (("About Scaffold Services", "À propos de Scaffold Services"),
               ("See how Scaffold Services reviews the scope, coordinates the rental and agrees a delivery and removal schedule with you.", "Découvrez comment nous étudions les besoins, coordonnons la location et convenons avec vous des dates de livraison et de démontage.")),
     "quote": (("Request a scaffold quote", "Demander une soumission"),
@@ -57,12 +57,12 @@ for city_slug, guide in CITY_PAGES.items():
     PAGES[city_slug] = (guide["title"], guide["description"])
 
 MEDIA = {
-    "glazing-bay": (("A single scaffold bay in front of a high storefront window, beside a separate glass entrance.", "Une travée d’échafaudage devant une vitrine en hauteur, à côté d’une entrée vitrée distincte."), ("Storefront glazing access", "Accès au vitrage d’une devanture")),
-    "masonry-access": (("A scaffold platform follows a brick wall with arched windows and a section of fresh mortar.", "Une plateforme d’échafaudage longe un mur en brique percé de fenêtres cintrées, avec une section de joints refaits."), ("Brick repointing access", "Accès pour le rejointoiement")),
-    "atrium-lighting": (("A scaffold tower beneath globe pendant lights beside an open corridor in a commercial atrium.", "Une tour d’échafaudage sous des luminaires suspendus en forme de globe, près d’un corridor ouvert dans un atrium commercial."), ("Atrium lighting access", "Accès aux luminaires d’un atrium")),
-    "storefront": (("Steel scaffold along a two-storey brick storefront, with the ground-floor entrance in view.", "Échafaudage en acier devant un commerce en brique de deux étages, avec vue sur l’entrée."), ("Storefront access", "Accès à une devanture")),
-    "facade": (("Scaffold platforms run along the stone façade of a low-rise commercial building.", "Plateformes d’échafaudage le long de la façade en pierre d’un petit immeuble commercial."), ("Low-rise façade access", "Accès à une façade de faible hauteur")),
-    "interior": (("An access scaffold stands on the lobby floor beside an interior staircase.", "Échafaudage dans un hall, à côté d’un escalier intérieur."), ("Interior access", "Accès intérieur"))
+    "glazing-bay": ("A single scaffold bay in front of a high storefront window, beside a separate glass entrance.", "Une travée d’échafaudage devant une vitrine en hauteur, à côté d’une entrée vitrée distincte."),
+    "masonry-access": ("A scaffold platform follows a brick wall with arched windows and a section of fresh mortar.", "Une plateforme d’échafaudage longe un mur en brique percé de fenêtres cintrées, avec une section de joints refaits."),
+    "atrium-lighting": ("A scaffold tower beneath globe pendant lights beside an open corridor in a commercial atrium.", "Une tour d’échafaudage sous des luminaires suspendus en forme de globe, près d’un corridor ouvert dans un atrium commercial."),
+    "storefront": ("Steel scaffold along a two-storey brick storefront, with the ground-floor entrance in view.", "Échafaudage en acier devant un commerce en brique de deux étages, avec vue sur l’entrée."),
+    "facade": ("Scaffold platforms run along the stone façade of a low-rise commercial building.", "Plateformes d’échafaudage le long de la façade en pierre d’un petit immeuble commercial."),
+    "interior": ("An access scaffold stands on the lobby floor beside an interior staircase.", "Échafaudage dans un hall, à côté d’un escalier intérieur."),
 }
 FAQ = [
     (("Does the quote include setup and removal?", "La soumission comprend-elle le montage et le démontage?"), ("The written quote sets out delivery, erection, rental, dismantling and pickup. Review the scope and timing with us before scheduling.", "La soumission précise la livraison, le montage, la location, le démontage et la reprise du matériel. Nous convenons avec vous de la portée des travaux et du calendrier.")),

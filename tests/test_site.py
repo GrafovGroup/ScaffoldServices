@@ -2,6 +2,7 @@
 import json
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -38,6 +39,22 @@ MUNICIPALITIES = {name: slug for slug, names in GUIDE_CITIES.items() for name in
 CITY_FRAGMENTS = {f"city={slug}" for slug in GUIDE_CITIES} | {
     f"city={city_slug(name)}" for name in MUNICIPALITIES
 }
+IMAGE_ORIGIN = re.compile(
+    r"\b(?:illustrations?|illustrated|illustrée?s?)\b"
+    r"|\b(?:AI|computer)[\s‐‑–-]+generated\b|\bgenerated (?:images?|photos?|visuals?)\b"
+    r"|\b(?:images?|photos?|visuels?) (?:de synthèse|généré[es]*)\b"
+    r"|\bgénéré[es]* (?:par|avec) (?:l[’']|une? )?(?:IA|intelligence artificielle)\b",
+    re.IGNORECASE,
+)
+
+
+def visitor_text(element):
+    if element.tag in {"script", "style", "template"} or "hidden" in element.attrib:
+        return ""
+    parts = [element.text or ""]
+    for child in element:
+        parts.extend((visitor_text(child), child.tail or ""))
+    return " ".join(parts)
 
 
 class Document(HTMLParser):
@@ -138,21 +155,50 @@ class BilingualSite(unittest.TestCase):
                             self.assertTrue((self.dist / url.path.lstrip("/")).is_file())
 
     def test_crossbrace_lockups_keep_the_vector_proportions_in_both_languages(self):
-        marks = {"header": "crossbrace-reverse.svg", "footer": "crossbrace.svg"}
+        approved = {"/assets/brand/" + filename for filename in
+                    ("crossbrace.svg", "crossbrace-reverse.svg", "crossbrace-mono.svg")}
         for route, (_, locale_index, root) in self.pages.items():
-            for landmark, filename in marks.items():
+            for landmark in ("header", "footer"):
                 with self.subTest(route=route, landmark=landmark):
-                    link = root.find(f".//{landmark}//a[@class='wordmark']")
-                    self.assertIsNotNone(link)
-                    self.assertEqual(link.get("href"), ROUTES["home"][locale_index])
-                    image = link.find("img")
-                    self.assertIsNotNone(image)
+                    home = ROUTES["home"][locale_index]
+                    candidates = root.findall(f".//{landmark}//a[@href='{home}']//img")
+                    marks = [image for image in candidates if image.get("src") in approved]
+                    self.assertEqual(len(marks), 1)
+                    image = marks[0]
                     self.assertEqual(image.get("alt"), "Scaffold Services")
-                    self.assertEqual(image.get("src"), f"/assets/brand/{filename}")
                     drawing = ET.parse(self.dist / image.get("src").lstrip("/")).getroot()
                     _, _, width, height = map(float, drawing.get("viewBox").split())
                     self.assertAlmostEqual(int(image.get("width")) / int(image.get("height")),
                                            width / height)
+
+    def assert_visitor_image_copy(self, root):
+        body = root.find("body")
+        text = [visitor_text(body), root.findtext("head/title")]
+        for meta in root.findall("head/meta"):
+            if meta.get("name", meta.get("property")) in ("description", "og:title", "og:description", "og:image:alt"):
+                text.append(meta.get("content", ""))
+        for el in body.iter():
+            text.extend(el.get(attr, "") for attr in ("alt", "title", "aria-label"))
+        for value in text:
+            match = IMAGE_ORIGIN.search(" ".join(value.split()))
+            if match:
+                self.fail(f"Image-origin label in visitor copy: {match.group()}")
+
+    def test_visitor_image_copy_and_contextual_links(self):
+        generic_alt = re.compile(r"(?:image|photo|picture|photograph|photographie|scaffolding|échafaudage)s?", re.I)
+        for route, (_, _, root) in self.pages.items():
+            with self.subTest(route=route):
+                self.assert_visitor_image_copy(root)
+                for image in root.findall(".//main//img"):
+                    label = image.get("alt", "").strip()
+                    self.assertTrue(label)
+                    self.assertIsNone(generic_alt.fullmatch(label))
+                    self.assertFalse(label.lower().endswith((".jpg", ".png", ".webp", ".svg")))
+                for link in root.findall(".//body//a[@href]"):
+                    name = link.get("aria-label") or visitor_text(link).strip() or " ".join(
+                        image.get("alt", "") for image in link.iter("img")
+                    )
+                    self.assertTrue(name.strip(), f"Link needs a descriptive name: {link.get('href')}")
 
     def test_sitemap_and_structured_data_reflect_public_pages(self):
         urls = ET.parse(self.dist / "sitemap.xml").findall(".//{*}loc")
@@ -314,7 +360,9 @@ class BilingualSite(unittest.TestCase):
         for route, (key, _, _) in self.pages.items():
             with self.subTest(route=route):
                 source = (candidate / route.strip("/") / "index.html").read_text(encoding="utf-8")
-                head = Document(source).root.find("head")
+                root = Document(source).root
+                self.assert_visitor_image_copy(root)
+                head = root.find("head")
                 directives = head.find("meta[@name='robots']").get("content").split(",")
                 if key in {"quote", "privacy", "404"}:
                     self.assertIn("noindex", directives)

@@ -1,42 +1,156 @@
+.city-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(16rem, 1fr);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas: "title title" "photo intro" "photo action";
+  align-items: start;
+  gap: clamp(1.4rem, 2.6vw, 2.25rem) clamp(1.5rem, 3vw, 2.5rem);
+  padding-block: clamp(2.5rem, 5vw, 5rem) clamp(3rem, 5vw, 5rem);
+}
+
 .city-hero .page-intro {
-  min-width: 0;
+  display: contents;
 }
-.city-hero h1 {
+
+.city-hero .page-intro h1 {
+  grid-area: title;
+  max-width: 100%;
   text-wrap: balance;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
+
+.city-hero .page-intro p {
+  grid-area: intro;
+  color: var(--ink);
+  margin: 0;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.city-hero .page-intro .button {
+  grid-area: action;
+  align-self: end;
+  justify-self: start;
+  margin: 0;
+}
+
+.city-hero > .photo {
+  grid-area: photo;
+  width: 100%;
+  aspect-ratio: 1.6;
+  align-self: start;
+}
+
+.city-examples,
+.city-planning {
+  padding-block: clamp(3.5rem, 7vw, 6.75rem);
+}
+
 .city-examples {
-  padding-block: clamp(2.5rem, 5vw, 5.5rem);
-  background: #eae9e3;
+  border-block: 1px solid var(--line);
 }
-.city-examples h2 + p, .city-planning .textlink, .action-strip p {
-  margin-top: .85rem;
+
+.city-examples h2,
+.city-planning h2 {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
+
+.city-examples h2 + p {
+  color: var(--sub);
+  margin-top: 1rem;
+}
+
 .city-scenarios {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1rem, 2.5vw, 2.8rem);
-  margin-top: 1.65rem;
+  gap: 1rem;
+  margin-top: clamp(1.6rem, 3.3vw, 3rem);
 }
+
 .city-scenarios article {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  padding: clamp(1.25rem, 2.6vw, 2.75rem);
-  background: var(--paper);
-  border-top: 3px solid var(--rust);
+  align-items: start;
+  padding: clamp(1.45rem, 3vw, 2.75rem);
+  background: #fff;
 }
+
+.city-scenarios h3 {
+  font-size: clamp(1.25rem, 2.1vw, 1.8rem);
+  line-height: 1.12;
+}
+
 .city-scenarios article p {
-  margin-block: .9rem 1.25rem;
+  margin: 1rem 0 1.4rem;
+  color: var(--sub);
 }
+
 .city-scenarios .textlink {
   margin-top: auto;
 }
+
 .city-planning {
-  border-top: 0;
+  display: grid;
+  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 6vw, 5.5rem);
+  border: 0;
 }
+
+.city-planning h2 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.4rem, 2.55vw, 2.25rem);
+}
+
+.city-planning ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.city-planning li {
+  border-top: 1px solid var(--line);
+  padding-block: .8rem;
+  color: var(--sub);
+}
+
+.city-planning li + li {
+  margin: 0;
+}
+
+.city-planning p {
+  color: var(--sub);
+}
+
+.city-planning .textlink {
+  margin-block: .4rem 1rem;
+}
+
+.city-planning + .action-strip p {
+  margin-top: 1rem;
+  max-width: 54ch;
+  color: #deded9;
+}
+
 @media (max-width: 47rem) {
-  .city-scenarios {
-    grid-template-columns: 1fr;
+  .city-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "title" "photo" "intro" "action";
+    gap: 1.4rem;
+  }
+
+  .city-hero > .photo {
+    aspect-ratio: 1.35;
+  }
+
+  .city-hero .page-intro .button {
+    justify-self: stretch;
+  }
+
+  .city-scenarios,
+  .city-planning {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

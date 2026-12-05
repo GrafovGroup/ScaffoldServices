@@ -4,7 +4,7 @@ const path = require("node:path");
 const sharp = require("sharp");
 
 const directory = path.resolve(__dirname, "../public/assets/brand");
-const inks = { ink: "#202729", ground: "#F6F4EE", lightOrange: "#FF8454" };
+const inks = { ink: "#0B0B0B", ground: "#EFEFEC", orange: "#FF5A1F" };
 
 function paint(svg, group, colour) {
   const pattern = new RegExp('(<g id="' + group + '" fill=")#[a-fA-F0-9]{6}(")');
@@ -27,7 +27,7 @@ async function save(name, svg) {
 
 async function exportAssets() {
   const primary = await fs.readFile(path.join(directory, "crossbrace.svg"), "utf8");
-  const reverse = paint(paint(primary, "emblem", inks.lightOrange), "lettering", inks.ground);
+  const reverse = paint(paint(primary, "emblem", inks.orange), "lettering", inks.ground);
   const mono = paint(primary, "emblem", inks.ink);
   const emblem = primary.match(/  <g id="emblem"[^>]*>[\s\S]*?<\/g>/)?.[0];
   if (!emblem) throw new Error("Missing emblem outline in the primary SVG");
@@ -36,7 +36,7 @@ async function exportAssets() {
   await save("crossbrace-mono.svg", mono);
   await save("crossbrace-compact.svg", emblemDocument(emblem));
   const tile = '  <rect x="-4.23" y="-3.67" width="96" height="96" rx="8" fill="' + inks.ink + '"/>\n';
-  await save("favicon.svg", emblemDocument(paint(emblem, "emblem", inks.lightOrange), tile));
+  await save("favicon.svg", emblemDocument(paint(emblem, "emblem", inks.orange), tile));
 
   async function raster(svg, width) {
     return sharp(Buffer.from(svg), { density: 288 }).resize({ width }).png().toBuffer();
