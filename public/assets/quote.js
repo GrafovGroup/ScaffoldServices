@@ -18,7 +18,11 @@
   let busy = false;
   let acceptedReference = "";
 
-  // Transfer the text once within this tab when the visitor selects the other language.
+  // City guide links carry public slugs. Addresses typed into the form stay private.
+  const cityLocations = JSON.parse(form.dataset.cityLocations || "{}");
+  const requestedCity = new URLSearchParams(location.hash.slice(1)).get("city");
+  const citySlug = Object.hasOwn(cityLocations, requestedCity) ? requestedCity : "";
+  if (citySlug) input("location").value = cityLocations[citySlug];
   const params = new URLSearchParams(location.search);
   const service = params.get("service");
   if (["exterior", "interior"].includes(service)) input("service").value = service;
@@ -28,12 +32,21 @@
     packages.value = requestedPackage.value;
     input("service").value = requestedPackage.dataset.service;
   }
+  if (citySlug) {
+    for (const link of document.querySelectorAll("a[data-locale-switch]")) {
+      const target = new URL(link.href);
+      target.hash = new URLSearchParams({city: citySlug}).toString();
+      if (packages.value) target.searchParams.set("package", packages.value);
+      if (input("service").value) target.searchParams.set("service", input("service").value);
+      link.href = target.href;
+    }
+  }
   try {
     const saved = sessionStorage.getItem(draftKey);
     sessionStorage.removeItem(draftKey);
     if (saved) {
       const draft = JSON.parse(saved);
-      if (draft.locale !== locale && Date.now() - draft.time < 120000) {
+      if ((draft.citySlug || "") === citySlug && draft.locale !== locale && Date.now() - draft.time < 120000) {
         if (draft.reference) showReceipt(draft.reference);
         for (const name of fieldNames) input(name).value = draft.fields?.[name] || "";
         if (/^[a-f0-9-]{36}$/.test(draft.requestId)) requestId = draft.requestId;
@@ -44,7 +57,7 @@
     }
     const area = sessionStorage.getItem(locationKey);
     sessionStorage.removeItem(locationKey);
-    if (area) input("location").value = area;
+    if (area && !citySlug) input("location").value = area;
   } catch { /* All fields also accept manual entry. */ }
 
   function filterPackages() {
@@ -111,7 +124,7 @@
     try {
       const transfer = acceptedReference ? {reference: acceptedReference} : {fields, requestId,
         optionalOpen: form.querySelector("details").open, hadPhotos: photos.length > 0};
-      sessionStorage.setItem(draftKey, JSON.stringify({...transfer, locale, time: Date.now()}));
+      sessionStorage.setItem(draftKey, JSON.stringify({...transfer, locale, citySlug, time: Date.now()}));
     } catch {
       if (!Object.values(fields).some((v, i) => fieldNames[i] !== "height_unit" && v)) return;
       const message = t("Your browser cannot keep these fields when switching languages. Continue and re-enter them?",

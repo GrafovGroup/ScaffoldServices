@@ -1,4 +1,6 @@
 """Scaffold Services' bilingual catalogue and approved preview settings."""
+from city_content import CITY_PAGES
+
 BRAND = "Scaffold Services"
 DOMAIN = "https://scaffoldservices.ca"
 # The brief supplies a default phone and proposes an email. Neither is verified for
@@ -49,6 +51,10 @@ PAGES = {
                 ("How the local preview handles sample contact details, scaffold enquiries and attachments.", "Comment l’aperçu local traite les coordonnées fictives, les demandes de soumission et les photos jointes.")),
     "404": (("Page not found", "Page introuvable"), ("Find scaffold services or start a quote.", "Consultez nos services d’échafaudage ou demandez une soumission."))
 }
+for city_slug, guide in CITY_PAGES.items():
+    ROUTES[city_slug] = tuple(f"{parent}{city_slug}/" for parent in ROUTES["ontario"])
+    PAGES[city_slug] = (guide["title"], guide["description"])
+
 MEDIA = {
     "glazing-bay": (("A single scaffold bay in front of a high storefront window, beside a separate glass entrance.", "Une travée d’échafaudage devant une vitrine en hauteur, à côté d’une entrée vitrée distincte."), ("Storefront glazing access", "Accès au vitrage d’une devanture")),
     "masonry-access": (("A scaffold platform follows a brick wall with arched windows and a section of fresh mortar.", "Une plateforme d’échafaudage longe un mur en brique percé de fenêtres cintrées, avec une section de joints refaits."), ("Brick repointing access", "Accès pour le rejointoiement")),

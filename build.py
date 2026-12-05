@@ -5,8 +5,11 @@ import json
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
+from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
 
+from city_content import CITY_PAGES
+from city_landing import render_city
 from site_data import BRAND, DOMAIN, FAQ, LANGUAGES, MEDIA, PAGES, PROCESS, ROUTES, SERVICES
 from quote_flow import render_quote
 from geography import render_area, render_ontario
@@ -37,9 +40,17 @@ class Page:
     def link(self, key, label=None, style="", query=""):
         return f'<a class="{style}" href="{self.url(key)}{query}">{escape(label or self.title(key))}</a>'
 
+    def quote_url(self, service=""):
+        url = self.url("quote")
+        if service:
+            url += "?" + urlencode({"service": service})
+        if self.key in CITY_PAGES:
+            url += "#" + urlencode({"city": self.key})
+        return url
+
     def quote(self, service=""):
         label = self.t("Request a quote", "Demander une soumission")
-        return self.link("quote", label, "button primary", f"?service={service}" if service else "")
+        return f'<a class="button primary" href="{escape(self.quote_url(service))}">{label}</a>'
 
     def wordmark(self, *, dark_background=False):
         filename = "crossbrace-reverse.svg" if dark_background else "crossbrace.svg"
@@ -62,11 +73,13 @@ class Page:
         active = {"catalogue": "services", "ontario": "area"}.get(self.key, self.key)
         if self.key in SERVICES:
             active = "services"
+        elif self.key in CITY_PAGES:
+            active = "area"
         nav = ''.join(f'<a href="{self.url(k)}"'+(' aria-current="page"' if k == self.key else ' class="current"' if k == active else '')+f'>{v}</a>' for k,v in labels.items())
         return f'''<a class="skip" href="#main">{self.t("Skip to content","Aller au contenu")}</a>
 <header class="mast"><div class="mast-inner">{brand}<nav id="site-navigation" class="site-nav" aria-label="{self.t("Main navigation","Navigation principale")}">{nav}</nav>
 <div class="utilities"><nav class="languages" aria-label="{self.t("Language","Langue")}">{locales[0]}<span aria-hidden="true">/</span>{locales[1]}</nav>
-<a class="button nav-quote" href="{self.url("quote")}" aria-label="{self.t("Request a quote","Demander une soumission")}">{self.t("Quote","Soumission")}</a>
+<a class="button nav-quote" href="{self.quote_url()}" aria-label="{self.t("Request a quote","Demander une soumission")}">{self.t("Quote","Soumission")}</a>
 <button type="button" class="menu-toggle" aria-controls="site-navigation" aria-expanded="false" aria-label="Menu"><span></span><span></span></button></div></div></header>'''
 
     def footer(self):
@@ -154,6 +167,8 @@ class Page:
         return '<section class="frame reading">'+self.intro()+''.join(f'<h2>{h}</h2><p>{p}</p>' for h,p in pairs)+'</section>'
 
     def content(self):
+        if self.key in CITY_PAGES:
+            return render_city(self)
         if self.key in SERVICES:
             return self.detail()
         if self.key == "quote":
@@ -181,14 +196,22 @@ class Page:
                    "logo": DOMAIN + "/assets/brand/crossbrace.png"}
             graph = [org]
             if self.key != "home":
-                parents = {"ontario": "area", "catalogue": "services", **dict.fromkeys(SERVICES, "services")}
-                parts = ["home"] + ([parents[self.key]] if self.key in parents else []) + [self.key]
+                parents = {"ontario": "area", "catalogue": "services", **dict.fromkeys(SERVICES, "services"), **dict.fromkeys(CITY_PAGES, "ontario")}
+                parts = [self.key]
+                while parts[0] in parents:
+                    parts.insert(0, parents[parts[0]])
+                parts.insert(0, "home")
                 labels = [self.t("Home","Accueil") if k=="home" else self.title(k) for k in parts]
+                if self.key in CITY_PAGES:
+                    labels[-2:] = ["Ontario", CITY_PAGES[self.key]["city"]]
                 items = [{"@type":"ListItem","position":n+1,"name":label,"item":DOMAIN+self.url(k)} for n,(label,k) in enumerate(zip(labels,parts))]
                 graph.append({"@type":"BreadcrumbList","itemListElement":items})
                 crumb = '<nav class="crumb frame" aria-label="'+self.t("Breadcrumb","Fil d’Ariane")+'">'+'<span aria-hidden="true">/</span>'.join(self.link(k,label) if k!=self.key else f'<span aria-current="page">{label}</span>' for k,label in zip(parts,labels))+'</nav>'
             if self.key in SERVICES:
                 graph.append({"@type":"Service","name":self.title(self.key),"provider":{"@id":org["@id"]},"url":canonical})
+            if self.key in CITY_PAGES:
+                graph.append({"@type":"WebPage","name":self.title(self.key),"url":canonical,
+                              "inLanguage":LANGUAGES[self.lang],"about":{"@type":"City","name":CITY_PAGES[self.key]["city"]}})
             if self.key == "catalogue":
                 graph.append({"@type": "ItemList", "name": self.title("catalogue"), "itemListElement": [
                     {"@type": "ListItem", "position": n, "name": item["name"][self.i], "url": f"{canonical}#{slug}"}
@@ -196,6 +219,8 @@ class Page:
                 ]})
             meta += '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False)+'</script>'
         scoped_css = '<link rel="stylesheet" href="/assets/offerings.css">' if self.key in (*SERVICES, "catalogue", "examples") else ""
+        if self.key in CITY_PAGES:
+            scoped_css = '<link rel="stylesheet" href="/assets/cities.css">'
         robots = "index,follow" if self.release_candidate and self.key not in SEARCH_EXCLUDED else "noindex,nofollow"
         return f'''<!doctype html>
 <html lang="{LANGUAGES[self.lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="{robots}"><meta name="referrer" content="no-referrer">

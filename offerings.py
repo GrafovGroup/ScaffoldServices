@@ -2,6 +2,8 @@
 from html import escape
 from urllib.parse import urlencode
 
+from city_content import CITY_PAGES
+
 
 # Stable keys are used in quote links, the form and the private receiver.
 OFFERINGS = {
@@ -108,6 +110,7 @@ OFFERINGS = {
 
 EXAMPLES = {
     "glazing-bay": {
+        "city": "toronto",
         "asset": "glazing-bay",
         "name": ("Two days of glazing above a Toronto shop", "Deux jours de vitrerie au-dessus d’un commerce à Toronto"),
         "brief": (
@@ -124,6 +127,7 @@ EXAMPLES = {
         ),
     },
     "masonry-repointing": {
+        "city": "hamilton",
         "asset": "masonry-access",
         "name": ("Brick repairs beside a Hamilton loading bay", "Réparation de briques près d’un quai de livraison à Hamilton"),
         "brief": (
@@ -140,6 +144,7 @@ EXAMPLES = {
         ),
     },
     "atrium-lighting": {
+        "city": "ottawa",
         "asset": "atrium-lighting",
         "name": ("An evening lighting change in an Ottawa atrium", "Remplacement de luminaires en soirée dans un atrium à Ottawa"),
         "brief": (
@@ -158,17 +163,18 @@ EXAMPLES = {
 }
 
 
-def _quote_link(page, slug, text):
+def package_quote_link(page, slug, text, city=None):
     offering = OFFERINGS[slug]
     query = urlencode({"package": slug, "service": offering["service"]})
+    fragment = "#" + urlencode({"city": city}) if city else ""
     label = escape(f'{text} — {offering["name"][page.i]}', quote=True)
-    return (f'<a href="{page.url("quote")}?{escape(query, quote=True)}" '
+    return (f'<a href="{page.url("quote")}?{escape(query, quote=True)}{fragment}" '
             f'class="textlink" aria-label="{label}">{escape(text)}</a>')
 
 
 def _entry(page, slug, offering):
     title = offering["name"][page.i]
-    quote = _quote_link(page, slug, page.t("Request this scope", "Demander une soumission"))
+    quote = package_quote_link(page, slug, page.t("Request this scope", "Demander une soumission"))
     return f"""<article class="scope-option" id="{slug}">
 <h3>{title}</h3><p>{offering["scope"][page.i]}</p><p class="scope-check">{offering["details"][page.i]}</p>
 {quote}</article>"""
@@ -216,14 +222,17 @@ def render_examples(page):
     t = page.t
     cards = []
     for slug, example in EXAMPLES.items():
-        quote = _quote_link(page, slug, t("Request a similar setup", "Demander une configuration semblable"))
+        city_slug = example["city"]
+        city = CITY_PAGES[city_slug]["city"]
+        guide = page.link(city_slug, t(f"Scaffolding guide for {city}", f"Guide des échafaudages à {city}"), "textlink")
+        quote = package_quote_link(page, slug, t("Request a similar setup", "Demander une configuration semblable"), city_slug)
         label = OFFERINGS[slug]["name"][page.i]
         cards.append(f"""<article class="example-story" id="{slug}">
 {page.photo(example["asset"], hero=not cards)}<div class="example-text">
 <h2>{example["name"][page.i]}</h2><p>{example["brief"][page.i]}</p>
 <dl><dt>{t("What to send", "Renseignements à fournir")}</dt><dd>{example["request"][page.i]}</dd>
 <dt>{t("What to review in the quote", "À vérifier dans la soumission")}</dt><dd>{example["review"][page.i]}</dd></dl>
-<div class="example-actions">{quote}{page.link("catalogue", label, "textlink", "#" + slug)}</div></div></article>""")
+<div class="example-actions">{quote}{guide}{page.link("catalogue", label, "textlink", "#" + slug)}</div></div></article>""")
     return f"""<section class="frame project-examples">{page.intro()}
 <p class="example-origin">{t("These fictional project briefs use AI-generated images to illustrate the access needs.", "Ces exemples de projets fictifs sont accompagnés d’images générées par IA pour illustrer les besoins d’accès.")}</p>
 {"".join(cards)}</section>"""

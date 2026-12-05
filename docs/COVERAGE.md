@@ -17,9 +17,18 @@ The two area guides contain **96 distinct selectable project locations**, includ
 | Ontario | Bilingual Ontario guide, seven geographical groups, site-planning guidance and four municipal resources | Owner-selected priority. Crew locations, dispatch radius and site availability require operator confirmation. | Private preview with noindex. |
 | Other nine provinces and three territories | Localized city entry points, Canada-wide city/postal-code form and project-specific quote flow | Owner-authorized national enquiries. Delivery and installation depend on site review. | Private preview with noindex. |
 
-The preview uses a national hub and a dedicated Ontario planning hub. Individual city names are ordinary crawlable HTML within those guides. The location buttons start a quote in the visitor’s language. Keep arbitrary addresses and form entries out of URLs. City selection does not create a city-specific landing page or location parameter for indexing.
+Both hubs link to the following city guides. Each guide includes two explicitly fictional project scenarios, details to gather for an estimate, and the relevant municipal planning resource.
 
-For an authorized release, verify domain control, live form delivery, final HTTPS routes, indexability, sitemap and canonical URLs. Individual local pages can be added when specific operational evidence and distinct, useful local content exist. The maintained market directory is in [geography.py](../geography.py).
+| Ontario city | Project examples | English route | French route |
+| --- | --- | --- | --- |
+| Toronto | Storefront glazing on Roncesvalles Avenue and signage above two shops | `/service-area/ontario/toronto/` | `/fr/territoire-desservi/ontario/toronto/` |
+| Mississauga | A City Centre office lobby and a Port Credit retail interior | `/service-area/ontario/mississauga/` | `/fr/territoire-desservi/ontario/mississauga/` |
+| Hamilton | Repointing on James Street North and cladding beside a receiving door | `/service-area/ontario/hamilton/` | `/fr/territoire-desservi/ontario/hamilton/` |
+| Ottawa | Downtown atrium lighting and stairwell painting near the ByWard Market | `/service-area/ontario/ottawa/` | `/fr/territoire-desservi/ontario/ottawa/` |
+
+City guide quote links carry a public city slug such as `#city=hamilton`. An example-specific link also selects its scaffold service and package. The location field stays editable. Addresses and other text entered by visitors stay out of URLs. Other named locations in the directories open the existing localized quote form directly.
+
+For an authorized release, verify operating coverage, domain control, live form delivery, final HTTPS routes, indexability, sitemap and canonical URLs. The [market directory](../geography.py) and [bilingual city guides](../city_content.py) supply the source content.
 
 ## Ontario planning sources
 
@@ -28,4 +37,5 @@ Consulted the relevant city guidance on 5 December 2026. The Ontario page descri
 - Toronto gives examples involving movement or storage beyond a property line and occupation of public space. [Street Occupation Permit](https://www.toronto.ca/services-payments/building-construction/infrastructure-city-construction/construction-standards-permits/construction-permits/street-occupation-permit/)
 - Ottawa identifies deliveries, unloading and other construction uses in the municipal right of way. [English guidance](https://ottawa.ca/en/planning-development-and-construction/construction-right-way/temporary-construction-related-encroachments) · [Guide en français](https://ottawa.ca/fr/urbanisme-amenagement-et-construction/construction-sur-lemprise/empietements-temporaires-relies-la-construction)
 - Hamilton distinguishes short-term lane or sidewalk use and full road closures. [Temporary Road Use Permits](https://www.hamilton.ca/home-neighbourhood/getting-around/driving-traffic/temporary-road-use-permits)
+- Mississauga describes the application types for occupied roads, sidewalks and boulevards and the materials to supply. [Road occupancy permits](https://www.mississauga.ca/services-and-programs/transportation-and-streets/roads-and-sidewalks/apply-for-a-road-occupancy-permit/)
 - London gives equipment storage and road occupancy as examples in its right-of-way guidance. [Work Approval Permits](https://london.ca/living-london/building-renovating/work-approval-permits)

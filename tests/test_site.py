@@ -5,11 +5,17 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
 import build
+from offerings import OFFERINGS
 from site_data import DOMAIN, LANGUAGES, ROUTES, SERVICES
+
+
+CITY_NAMES = ("Toronto", "Mississauga", "Hamilton", "Ottawa")
+CITY_BY_SLUG = {name.lower(): name for name in CITY_NAMES}
+CITY_FRAGMENTS = {f"city={name.lower()}" for name in CITY_NAMES}
 
 
 class Document(HTMLParser):
@@ -98,7 +104,9 @@ class BilingualSite(unittest.TestCase):
                         url = urlsplit(urljoin(DOMAIN + route, target))
                         if url.netloc != urlsplit(DOMAIN).netloc or url.scheme != "https":
                             continue
-                        if url.path in self.pages:
+                        if url.path in ROUTES["quote"] and url.fragment.startswith("city="):
+                            self.assertIn(url.fragment, CITY_FRAGMENTS)
+                        elif url.path in self.pages:
                             if url.fragment:
                                 other = self.pages[url.path][2]
                                 self.assertIsNotNone(other.find(f".//*[@id='{url.fragment}']"))
@@ -139,6 +147,10 @@ class BilingualSite(unittest.TestCase):
                 if key in SERVICES:
                     self.assertEqual(graph["Service"]["url"], DOMAIN + route)
                     self.assertEqual(graph["Service"]["name"], root.findtext(".//h1"))
+                    self.assertEqual(graph["Service"]["provider"]["@id"], graph["Organization"]["@id"])
+                if key in CITY_BY_SLUG:
+                    self.assertEqual(graph["WebPage"]["url"], DOMAIN + route)
+                    self.assertEqual(graph["WebPage"]["about"], {"@type": "City", "name": CITY_BY_SLUG[key]})
                 if key != "home":
                     items = graph["BreadcrumbList"]["itemListElement"]
                     self.assertEqual(items[-1]["item"], DOMAIN + route)
@@ -187,8 +199,17 @@ class BilingualSite(unittest.TestCase):
                         locations.add(city)
                         if key == "ontario":
                             self.assertTrue(city.endswith(", ON"), city)
+                    # The four dedicated city guides are also directory entries.
+                    for name in CITY_NAMES:
+                        route = f"{ROUTES['ontario'][index]}{name.lower()}/"
+                        guide_links = main.findall(f".//a[@href='{route}']")
+                        self.assertTrue(any(name in "".join(link.itertext()) for link in guide_links), route)
+                        self.assertFalse(any(link.get("data-quote-city") == f"{name}, ON"
+                                             for link in links), name)
+                        locations.add(f"{name}, ON")
                     if key == "ontario":
-                        self.assertGreaterEqual(len({a.get("data-quote-city") for a in links}), 45)
+                        city_count = len({a.get("data-quote-city") for a in links}) + len(CITY_NAMES)
+                        self.assertGreaterEqual(city_count, 45)
                     other = "area" if key == "ontario" else "ontario"
                     self.assertIsNotNone(main.find(f".//a[@href='{ROUTES[other][index]}']"))
                 self.assertGreaterEqual(len(locations), 96)
@@ -196,6 +217,42 @@ class BilingualSite(unittest.TestCase):
                     for name in names:
                         label = french.get(name, name) if index else name
                         self.assertIn(f"{label}, {code}", locations)
+
+    def test_ontario_city_pages_and_example_quote_links(self):
+        example_sets = set()
+        for name in CITY_NAMES:
+            slug = name.lower()
+            for index in range(2):
+                route = f"{ROUTES['ontario'][index]}{slug}/"
+                with self.subTest(route=route):
+                    root = self.pages[route][2]
+                    self.assertIn(name, root.findtext(".//h1"))
+                    self.assertIn(name, root.findtext("head/title"))
+                    main = root.find(".//main")
+                    self.assertIsNotNone(main.find(f".//a[@href='{ROUTES['ontario'][index]}']"))
+                    quote = ROUTES["quote"][index]
+                    self.assertIsNotNone(root.find(f".//header//a[@href='{quote}#city={slug}']"))
+                    for link in root.findall(".//a[@href]"):
+                        href = urlsplit(link.get("href"))
+                        if href.path not in ROUTES["quote"]:
+                            continue
+                        self.assertEqual((href.path, href.fragment), (quote, f"city={slug}"))
+                    examples = main.findall(".//article")
+                    copy = tuple((example.findtext("h3"), example.findtext("p")) for example in examples)
+                    self.assertGreaterEqual(len(copy), 2)
+                    self.assertTrue(all(title and description for title, description in copy))
+                    self.assertNotIn(copy, example_sets, "Each city and language needs its own examples.")
+                    example_sets.add(copy)
+                    for example in examples:
+                        quote_urls = [urlsplit(a.get("href")) for a in example.findall(".//a[@href]")]
+                        packages = [parse_qs(href.query, strict_parsing=True) for href in quote_urls
+                                    if href.path == quote and href.query]
+                        self.assertTrue(packages, "Each local example needs a quote link for its access package.")
+                        for params in packages:
+                            self.assertEqual(set(params), {"package", "service"})
+                            package, = params["package"]
+                            self.assertIn(package, OFFERINGS)
+                            self.assertEqual(params["service"], [OFFERINGS[package]["service"]])
 
     def test_release_candidate_sitemap_and_robots_match_the_public_content(self):
         # Exercise the release target alongside the default preview without
@@ -249,7 +306,8 @@ class BilingualSite(unittest.TestCase):
                         self.assertTrue(el.get("alt") and el.get("width") and el.get("height"))
                 hrefs = {link.get("href") for link in root.findall(".//a")}
                 required = ("home", "services", "buyers", "area", "quote", "about", "privacy")
-                self.assertTrue({ROUTES[entry][index] for entry in required}.issubset(hrefs))
+                paths = {urlsplit(href).path for href in hrefs}
+                self.assertTrue({ROUTES[entry][index] for entry in required}.issubset(paths))
                 if key in ("home", "services"):
                     self.assertTrue({ROUTES[entry][index] for entry in SERVICES}.issubset(hrefs))
                 if key in SERVICES:

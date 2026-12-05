@@ -1,6 +1,8 @@
 """Enquiry markets and Ontario planning content for the two localized area guides."""
 from html import escape
 
+from city_content import CITY_PAGES
+
 
 ONTARIO_GROUPS = (
     (("Greater Toronto Area", "Région du Grand Toronto"),
@@ -52,24 +54,22 @@ FRENCH_CITIES = {
 
 # Local resources are offered for planning the customer's own enquiry. The
 # commercial service area is confirmed separately by the operator per site.
-OTTAWA = "https://ottawa.ca"
 MUNICIPAL_RESOURCES = (
     ("Toronto",
      ("Street occupation permits", "Permis d’occupation de la voie publique"),
      ("Show the property line and anything that might extend onto a sidewalk or public lane. Toronto’s guidance describes temporary use of the public right of way.",
       "Indiquez la limite de propriété et ce qui pourrait empiéter sur un trottoir ou une ruelle publique. Le guide de Toronto explique l’occupation temporaire de l’emprise publique."),
-     ("https://www.toronto.ca/services-payments/building-construction/infrastructure-city-construction/construction-standards-permits/construction-permits/street-occupation-permit/",) * 2),
+     CITY_PAGES["toronto"]["resource"]["url"]),
     ("Ottawa",
      ("Temporary construction encroachments", "Empiètements temporaires liés à la construction"),
      ("If the unloading space is on city property, include its location and the proposed delivery window. Ottawa lists construction deliveries and unloading among the uses it reviews.",
       "Si le déchargement se fait sur un terrain municipal, indiquez l’endroit et la plage de livraison souhaitée. Ottawa traite notamment les demandes concernant les livraisons et le déchargement de chantier."),
-     (OTTAWA + "/en/planning-development-and-construction/construction-right-way/temporary-construction-related-encroachments",
-      OTTAWA + "/fr/urbanisme-amenagement-et-construction/construction-sur-lemprise/empietements-temporaires-relies-la-construction")),
+     CITY_PAGES["ottawa"]["resource"]["url"]),
     ("Hamilton",
      ("Temporary road use permits", "Permis d’utilisation temporaire de la voie publique"),
      ("A loading space beside a shop entrance can affect a traffic lane as well as the footpath. Mark both on a sketch. Hamilton distinguishes short-term lane or sidewalk occupancy from a full road closure.",
       "Une aire de déchargement près d’un commerce peut empiéter sur la chaussée et sur le passage piéton. Indiquez les deux sur un croquis. Hamilton distingue l’occupation temporaire d’une voie ou d’un trottoir de la fermeture complète d’une rue."),
-     ("https://www.hamilton.ca/home-neighbourhood/getting-around/driving-traffic/temporary-road-use-permits",) * 2),
+     CITY_PAGES["hamilton"]["resource"]["url"]),
     ("London",
      ("Work approval permits", "Autorisations de travaux"),
      ("Show where equipment could be set down between delivery and installation. London’s work approval guidance covers equipment storage and occupancy in the city right of way.",
@@ -79,14 +79,19 @@ MUNICIPAL_RESOURCES = (
 
 
 def _city_links(page, code, cities):
-    """Every visible city is a real quote entry in the visitor's language."""
     links = []
     for name in cities:
         label = FRENCH_CITIES.get(name, name) if page.lang == "fr" else name
         location = f"{label}, {code}"
-        action = page.t(f"Start a scaffold quote for {location}",
-                        f"Commencer une demande de soumission pour {location}")
-        links.append(f'<li><a href="{page.url("quote")}" data-quote-city="{escape(location, quote=True)}" '
+        slug = name.lower()
+        if code == "ON" and slug in CITY_PAGES:
+            target = f'href="{page.url(slug)}"'
+            action = page.t(f"{label} scaffolding project guide", f"{label} – Guide des projets d’échafaudage")
+        else:
+            target = f'href="{page.url("quote")}" data-quote-city="{escape(location, quote=True)}"'
+            action = page.t(f"Start a scaffold quote for {location}",
+                            f"Commencer une demande de soumission pour {location}")
+        links.append(f'<li><a {target} '
                      f'aria-label="{escape(action, quote=True)}">{escape(label)}</a></li>')
     return '<ul class="geo-cities">' + "".join(links) + '</ul>'
 
@@ -114,7 +119,7 @@ def render_area(page):
     featured = ("Toronto", "Mississauga", "Ottawa", "Hamilton", "London", "Thunder Bay")
     return f'''<div class="frame geo-intro">{page.intro()}{_location_form(page)}</div>
 <section class="frame geo-section"><h2>{t("Ontario scaffold enquiries", "Demandes d’échafaudage en Ontario")}</h2>
-<p>{t("For storefront repairs and interior maintenance in Ontario, start with the municipality where the building stands. The Ontario guide covers delivery access, occupied entrances and regional planning resources.", "Pour des travaux sur une devanture ou de l’entretien intérieur en Ontario, commencez par la municipalité où se trouve l’immeuble. Le guide ontarien traite de l’accès pour la livraison, des entrées en service et des ressources municipales.")}</p>
+<p>{t("Find local project examples and request a scaffold quote in the guides for Toronto, Mississauga, Hamilton and Ottawa. For London or Thunder Bay, select the city to go straight to the quote form.", "Les guides de Toronto, de Mississauga, de Hamilton et d’Ottawa présentent des exemples de projets d’échafaudage et un lien pour demander une soumission. Pour London ou Thunder Bay, sélectionnez la ville pour accéder directement au formulaire.")}</p>
 {ontario}{_city_links(page, "ON", featured)}</section>
 <section class="frame geo-section"><h2>{t("Find a project city across Canada", "Trouver une ville ailleurs au Canada")}</h2>
 <p>{t("Choose a city to start a scaffold enquiry there. We review transport, crew availability and dates for each site before offering a rental.", "Choisissez une ville pour amorcer votre demande d’échafaudage. Avant de proposer une location, nous vérifions le transport, la disponibilité de l’équipe et les dates pour chaque chantier.")}</p>
@@ -142,7 +147,7 @@ def render_ontario(page):
 <article class="geo-region geo-illustrated">{page.photo("atrium-lighting")}<h3>{t("A shared loading dock and lobby", "Un quai de chargement et un hall partagés")}</h3><p>{t("For ceiling or lighting work, trace the route from the loading dock to the lobby. Note any freight elevator reservation, door clearance or floor finish the building manager wants protected.", "Pour travailler au plafond ou sur des luminaires, décrivez le trajet du quai jusqu’au hall. Précisez les réservations de monte-charge, la largeur libre des portes et les revêtements à protéger selon le gestionnaire.")}</p>{interior}</article>
 </div>{page.link("examples",t("Explore the Toronto, Hamilton and Ottawa project examples","Consulter les exemples de projets à Toronto, Hamilton et Ottawa"),"textlink")}</section>
 <section class="frame geo-section"><h2>{t("Choose your Ontario city", "Choisissez votre ville en Ontario")}</h2>
-<p>{t("Select the municipality where the scaffold would be installed to start a quote. We confirm delivery and crew availability for that site and your requested dates.", "Choisissez la municipalité où l’échafaudage serait monté pour préparer votre demande. Nous confirmons les possibilités de livraison et la disponibilité de l’équipe pour le chantier et les dates demandées.")}</p>
+<p>{t("Select Toronto, Mississauga, Hamilton or Ottawa for a local planning guide with project examples and a quote link. All other cities open the quote form with the city filled in. We confirm delivery and crew availability for your site and dates.", "Choisissez Toronto, Mississauga, Hamilton ou Ottawa pour consulter le guide local, voir des exemples de projets et demander une soumission. Pour les autres villes, le lien ouvre le formulaire avec la ville déjà inscrite. Nous vérifions les possibilités de livraison et la disponibilité de l’équipe pour votre chantier aux dates demandées.")}</p>
 <div class="geo-region-grid">{"".join(regions)}</div></section>
 <section class="frame geo-section"><h2>{t("If the work reaches the street", "Si les travaux empiètent sur la voie publique")}</h2>
 <p>{t("Share the municipality, the space involved and any existing permit reference. These city resources can help the building owner or contractor check the local process.", "Indiquez la municipalité, l’espace concerné et le numéro du permis si vous en avez un. Ces ressources municipales aident le propriétaire ou l’entrepreneur à vérifier la démarche locale.")}</p>

@@ -1,5 +1,8 @@
 """Accessible English and Canadian French quote form for the static-site builder."""
 from html import escape
+import json
+
+from city_content import CITY_PAGES
 from offerings import OFFERINGS
 
 
@@ -41,6 +44,7 @@ def render_quote(lang):
     unit = select_field("height_unit", t("Unit", "Unité"), [("ft", t("Feet", "Pieds")), ("m", t("Metres", "Mètres"))])
     mail = input_field("email", t("Email", "Courriel"), 'type="email" autocomplete="email" maxlength="254"', False)
     phone = input_field("phone", t("Phone", "Téléphone"), 'type="tel" autocomplete="tel" maxlength="40"', False)
+    city_locations = {slug: guide["city"] + ", ON" for slug, guide in CITY_PAGES.items()}
     return f"""
 <link rel="stylesheet" href="/assets/quote.css">
 <section class="quote-page" aria-labelledby="quote-heading">
@@ -49,7 +53,7 @@ def render_quote(lang):
     <p>{t("Tell us where you need access, what your trade will do and what needs to stay open.", "Indiquez où vous avez besoin d’accès, quels travaux sont prévus et quels espaces doivent rester ouverts.")}</p>
   </header>
   <div class="q-layout">
-    <form id="quote-form" method="post" action="/api/quote" enctype="multipart/form-data" data-locale="{locale}" novalidate>
+    <form id="quote-form" method="post" action="/api/quote" enctype="multipart/form-data" data-locale="{locale}" data-city-locations="{escape(json.dumps(city_locations))}" novalidate>
       <input type="hidden" name="locale" value="{locale}">
       <p class="q-required-guide">{t("To request a quote, enter your name, an email or phone number, the city or postal code, and a short description. All other details are optional.", "Pour demander une soumission, indiquez votre nom, un courriel ou un numéro de téléphone, la ville ou le code postal et une courte description. Les autres renseignements sont facultatifs.")}</p>
       <div id="q-alert" class="q-alert" role="alert" tabindex="-1" hidden></div>
