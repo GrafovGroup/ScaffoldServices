@@ -1,4 +1,6 @@
 """Bilingual copy for Ontario city pages. Project scenarios are illustrative."""
+from city_content_central_east import CENTRAL_EAST_GUIDES
+from city_content_halton import HALTON_GUIDES
 from city_content_southwest import SOUTHWEST_GUIDES
 from city_content_york_peel import YORK_PEEL_GUIDES
 
@@ -198,6 +200,8 @@ CITY_PAGES = {
     },
     **YORK_PEEL_GUIDES,
     **SOUTHWEST_GUIDES,
+    **HALTON_GUIDES,
+    **CENTRAL_EAST_GUIDES,
 }
 
 # The Ontario directory lists individual municipalities, including both members

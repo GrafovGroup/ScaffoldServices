@@ -1,4 +1,4 @@
-"""Bilingual scaffold planning guides for Brampton, Vaughan and Markham."""
+"""Bilingual scaffold planning guides for cities in York and Peel."""
 
 BRAMPTON_PERMIT = (
     "https://www.brampton.ca/EN/residents/Roads-and-Traffic/"
@@ -6,6 +6,7 @@ BRAMPTON_PERMIT = (
 )
 VAUGHAN_PERMIT = "https://www.vaughan.ca/residential/roads-and-traffic/road-permits"
 MARKHAM_PERMIT = "https://www.markham.ca/permits-licences-taxes/permits/road-permit"
+RICHMOND_HILL_PERMIT = "https://www.richmondhill.ca/roads-parking/road-occupancy-permit/"
 
 YORK_PEEL_GUIDES = {
     "brampton": {
@@ -138,6 +139,50 @@ YORK_PEEL_GUIDES = {
                 "Pour un projet qui touche l’emprise municipale, le guide de Markham indique où demander un permis d’occupation de la voie publique lorsque les travaux ne concernent pas le réseau d’un fournisseur de services publics.",
             ),
             "url": (MARKHAM_PERMIT, MARKHAM_PERMIT),
+        },
+    },
+    "richmond-hill": {
+        "city": "Richmond Hill",
+        "title": ("Commercial scaffolding in Richmond Hill", "Échafaudages commerciaux à Richmond Hill"),
+        "description": (
+            "Explore scaffold access for masonry behind a Yonge Street sign and ceiling maintenance in Beaver Creek Business Park. Request a Richmond Hill quote.",
+            "Planifiez l’accès à la maçonnerie d’un commerce de la rue Yonge ou au plafond d’un bureau de Beaver Creek. Demandez une soumission à Richmond Hill.",
+        ),
+        "intro": (
+            "For commercial repairs in Richmond Hill, the crew may need to see what sits behind a sign or above a ceiling panel before the full scope is known. Identify what can be reached now and which work depends on another contractor.",
+            "À Richmond Hill, une équipe peut devoir examiner le mur derrière une enseigne ou l’espace au-dessus d’un panneau de plafond avant de préciser l’étendue des réparations. Indiquez ce qui est déjà accessible et ce qui dépend de l’intervention d’un autre entrepreneur.",
+        ),
+        "asset": "storefront",
+        "examples": (
+            {
+                "title": ("Brick repairs behind a Yonge Street sign", "Maçonnerie derrière une enseigne de la rue Yonge"),
+                "body": (
+                    "A tenant in the historic village is taking down a long sign. The mason expects to repair exposed mortar joints once the sign is off. The tenant can send a photo before removal and a second one afterward to confirm how much brickwork needs access.",
+                    "Dans le village historique de Richmond Hill, un locataire fait retirer une longue enseigne. Un maçon prévoit refaire les joints de mortier qui seront mis à découvert. Des photos prises avant et après la dépose permettront de préciser la portion de mur à atteindre.",
+                ),
+                "package": "masonry-repointing",
+            },
+            {
+                "title": ("A ceiling diffuser in Beaver Creek Business Park", "Un diffuseur au plafond dans le parc d’affaires Beaver Creek"),
+                "body": (
+                    "A ventilation contractor needs access to a diffuser above the security desk in an office lobby. The desk is fixed, and visitors sign in there all day. A plan showing the diffuser’s position relative to the desk helps the manager describe the space available after reception closes.",
+                    "Un entrepreneur en ventilation doit atteindre un diffuseur au-dessus du poste de sécurité dans un hall de bureaux. Le comptoir est fixe et les visiteurs y sont accueillis toute la journée. Un plan situant le diffuseur par rapport au comptoir aidera le gestionnaire à décrire l’espace disponible après la fermeture de l’accueil.",
+                ),
+                "package": "lobby-ceiling",
+            },
+        ),
+        "checklist": (
+            ("Label anything that will be removed before the scaffold is needed.", "Indiquez les éléments qui seront retirés avant la période d’utilisation de l’échafaudage."),
+            ("Show the height and horizontal offset from the nearest clear floor space.", "Précisez la hauteur du point à atteindre et la distance horizontale qui le sépare de l’espace libre au sol le plus proche."),
+            ("Include the contact who can confirm access after the previous trade finishes.", "Indiquez qui pourra confirmer l’accès une fois les travaux du corps de métier précédent terminés."),
+        ),
+        "resource": {
+            "title": ("Richmond Hill road occupancy permits", "Permis d’occupation de la voie publique à Richmond Hill (en anglais)"),
+            "body": (
+                "Richmond Hill lists crossing a municipal boulevard for temporary construction access among the activities covered by its road occupancy permit. Check the guide if the route into your site crosses City land.",
+                "Le guide de Richmond Hill traite notamment du permis d’occupation pour les chantiers dont l’accès temporaire traverse la bande de terrain municipale en bordure de rue.",
+            ),
+            "url": (RICHMOND_HILL_PERMIT, RICHMOND_HILL_PERMIT),
         },
     },
 }

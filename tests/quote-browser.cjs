@@ -10,6 +10,14 @@ const root = path.resolve(__dirname, "..");
 const python = process.env.PYTHON || "python3";
 const chrome = process.env.CHROME_PATH || undefined;
 const picture = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGMQdJkJAAFYAO+yBJVdAAAAAElFTkSuQmCC", "base64");
+const singleCities = [
+  "Toronto", "Mississauga", "Hamilton", "Ottawa", "Brampton", "Vaughan", "Markham", "London",
+  "Windsor", "Oakville", "Burlington", "Richmond Hill", "Oshawa", "Barrie", "Kingston",
+];
+
+function citySlug(name) {
+  return name.toLowerCase().replaceAll(" ", "-");
+}
 
 // Open the actual link in an independent browser context, as when a visitor shares it.
 async function checkFreshQuote(browser, url, city) {
@@ -70,17 +78,27 @@ async function checkCityLinks(browser, origin) {
   for (const locale of ["en", "fr"]) {
     const hubPath = locale === "fr" ? "/fr/territoire-desservi/ontario/" : "/service-area/ontario/";
     const quotePath = locale === "fr" ? "/fr/soumission/" : "/quote/";
-    for (const name of ["Toronto", "Mississauga", "Hamilton", "Ottawa", "Brampton",
-                        "Vaughan", "Markham", "London", "Windsor"]) {
-      const slug = name.toLowerCase();
+    const otherLocale = locale === "fr" ? "en-CA" : "fr-CA";
+    for (const name of singleCities) {
+      const slug = citySlug(name);
       await directory.goto(origin + hubPath);
       await directory.locator(`main a[href="${hubPath}${slug}/"]`).first().click();
       assert.equal(new URL(directory.url()).pathname, hubPath + slug + "/");
       const href = await directory.locator(`header a[href^="${quotePath}"]`).getAttribute("href");
       assert.equal(href, quotePath + "#city=" + slug);
       await checkFreshQuote(browser, new URL(href, directory.url()), name);
+      const example = directory.locator("article a[href*='package=']").first();
+      const exampleUrl = new URL(await example.getAttribute("href"), directory.url());
+      assert.equal(exampleUrl.hash, "#city=" + slug);
+      await example.click();
+      await directory.locator(`a[data-locale-switch][hreflang="${otherLocale}"]`).click();
+      await directory.locator("#q-submit:enabled").waitFor();
+      assert.equal(await directory.locator("html").getAttribute("lang"), otherLocale);
+      assert.equal(await directory.locator("#q-location").inputValue(), name + ", ON");
+      assert.equal(await directory.locator("#q-package").inputValue(), exampleUrl.searchParams.get("package"));
+      assert.equal(await directory.locator("#q-service").inputValue(), exampleUrl.searchParams.get("service"));
     }
-    await checkCombinedGuide(browser, directory, origin, hubPath, quotePath, locale === "fr" ? "en-CA" : "fr-CA");
+    await checkCombinedGuide(browser, directory, origin, hubPath, quotePath, otherLocale);
   }
   await directory.goto(origin + "/quote/#city=arbitrary-location");
   await directory.locator("#q-submit:enabled").waitFor();
@@ -88,12 +106,14 @@ async function checkCityLinks(browser, origin) {
   await directory.close();
 }
 
-async function submitCityExample(browser, origin) {
+async function submitCityExample(browser, origin, city, editedLocation) {
   const page = await browser.newPage();
   const visited = [];
   page.on("framenavigated", frame => visited.push(frame.url()));
   page.on("request", request => visited.push(request.url()));
-  await page.goto(origin + "/service-area/ontario/ottawa/");
+  const slug = citySlug(city);
+  const guideLocation = city + ", ON";
+  await page.goto(origin + "/service-area/ontario/" + slug + "/");
   const example = page.locator('main a[href^="/quote/?"][href*="package="]').first();
   const href = new URL(await example.getAttribute("href"), page.url());
   const service = href.searchParams.get("service");
@@ -101,34 +121,35 @@ async function submitCityExample(browser, origin) {
   assert.ok(service && selectedPackage);
   await example.click();
   await page.locator("#q-submit:enabled").waitFor();
-  assert.equal(await page.locator("#q-location").inputValue(), "Ottawa, ON");
+  assert.equal(await page.locator("#q-location").inputValue(), guideLocation);
   assert.equal(await page.locator("#q-package").inputValue(), selectedPackage);
   assert.equal(await page.locator("#q-service").inputValue(), service);
   const frenchQuote = new URL(await page.locator('a[data-locale-switch][hreflang="fr-CA"]').getAttribute("href"), page.url());
-  assert.equal(frenchQuote.hash, "#city=ottawa");
+  assert.equal(frenchQuote.hash, "#city=" + slug);
   assert.equal(frenchQuote.searchParams.get("package"), selectedPackage);
   assert.equal(frenchQuote.searchParams.get("service"), service);
   await page.locator('a[data-locale-switch][hreflang="fr-CA"]').click();
   await page.locator("#q-submit:enabled").waitFor();
   assert.equal(new URL(page.url()).pathname, "/fr/soumission/");
-  assert.equal(await page.locator("#q-location").inputValue(), "Ottawa, ON");
+  assert.equal(await page.locator("#q-location").inputValue(), guideLocation);
   assert.equal(await page.locator("#q-package").inputValue(), selectedPackage);
   assert.equal(await page.locator("#q-service").inputValue(), service);
-  const location = "SyntheticProjectLocation, Ottawa";
-  await page.locator("#q-location").fill(location);
-  for (const language of ["en-CA", "fr-CA"]) {
-    await page.locator(`a[data-locale-switch][hreflang="${language}"]`).click();
-    await page.locator("#q-submit:enabled").waitFor();
-    assert.equal(await page.locator("#q-location").inputValue(), location);
+  if (editedLocation) {
+    await page.locator("#q-location").fill(editedLocation);
+    for (const language of ["en-CA", "fr-CA"]) {
+      await page.locator(`a[data-locale-switch][hreflang="${language}"]`).click();
+      await page.locator("#q-submit:enabled").waitFor();
+      assert.equal(await page.locator("#q-location").inputValue(), editedLocation);
+    }
   }
-  await page.locator("#q-name").fill("Exemple Ottawa");
-  await page.locator("#q-email").fill("ottawa@example.invalid");
+  await page.locator("#q-name").fill("Exemple " + city);
+  await page.locator("#q-email").fill(slug + "@example.invalid");
   await page.locator("#q-scope").fill("Accès temporaire pour un chantier fictif.");
   await page.locator("#q-submit").click();
   await page.locator("#q-receipt:visible").waitFor();
   assert.ok(visited.every(url => !url.includes("SyntheticProjectLocation")));
   await page.close();
-  return { service, selectedPackage, location };
+  return { service, selectedPackage, location: editedLocation || guideLocation };
 }
 
 async function run() {
@@ -229,13 +250,13 @@ async function run() {
     await fr.locator("#q-submit").tap();
     await fr.locator("#q-receipt:visible").waitFor({ timeout: 10000 });
 
-    const cityExample = await submitCityExample(browser, url);
+    const ottawa = await submitCityExample(browser, url, "Ottawa", "SyntheticProjectLocation, Ottawa");
+    const richmondHill = await submitCityExample(browser, url, "Richmond Hill");
     const query = "import sys, json, sqlite3; db=sqlite3.connect(sys.argv[1]); print(json.dumps([(json.loads(d), n) for d,n in db.execute('SELECT e.details, count(a.filename) FROM enquiries e LEFT JOIN attachments a ON a.reference=e.reference GROUP BY e.request_id ORDER BY e.accepted_utc')]))";
     const result = spawnSync(python, ["-B", "-c", query, receiver], { encoding: "utf8" });
     assert.equal(result.status, 0);
     const rows = JSON.parse(result.stdout);
-    assert.equal(rows.length, 4);
-    assert.deepEqual(rows.map(row => row[1]), [2, 0, 1, 0]);
+    assert.deepEqual(rows.map(row => row[1]), [2, 0, 1, 0, 0]);
     assert.equal(rows[0][0].access, "Keep the shop entrance open.");
     assert.equal(rows[0][0].duration, "2 days");
     assert.equal(rows[0][0].package, "glazing-bay");
@@ -247,11 +268,15 @@ async function run() {
     assert.equal(rows[1][0].service, "interior");
     assert.equal(rows[2][0].location, "Thunder Bay, ON");
     assert.equal(rows[2][0].package, "stairwell-painting");
-    assert.equal(rows[3][0].locale, "fr");
-    assert.equal(rows[3][0].location, cityExample.location);
-    assert.equal(rows[3][0].package, cityExample.selectedPackage);
-    assert.equal(rows[3][0].service, cityExample.service);
-    console.log("20 city landing pages and 4 quote submissions passed, including Kitchener and Waterloo selection, shared links, bilingual packages, edited locations and photo retry.");
+    for (const [index, example] of [ottawa, richmondHill].entries()) {
+      const [saved] = rows[index + 3];
+      assert.equal(saved.locale, "fr");
+      assert.equal(saved.location, example.location);
+      assert.equal(saved.package, example.selectedPackage);
+      assert.equal(saved.service, example.service);
+    }
+    const testedGuides = (singleCities.length + 1) * 2;
+    console.log(`${testedGuides} city landing pages and ${rows.length} quote submissions passed, including Kitchener and Waterloo selection, shared links, bilingual packages, edited locations and photo retry.`);
   } finally {
     if (browser) await browser.close();
     host.kill("SIGINT");

@@ -31,6 +31,12 @@ Both hubs link to the following city guides. Each guide includes two explicitly 
 | London | Sign lettering in Old East Village and a shared staircase on Richmond Row | `/service-area/ontario/london/` | `/fr/territoire-desservi/ontario/london/` |
 | Kitchener–Waterloo | Courtyard masonry near Victoria Park in Kitchener and pendant lighting in Uptown Waterloo | `/service-area/ontario/kitchener-waterloo/` | `/fr/territoire-desservi/ontario/kitchener-waterloo/` |
 | Windsor | A Walkerville corner shop’s transom and ceiling beams in a Ford City showroom | `/service-area/ontario/windsor/` | `/fr/territoire-desservi/ontario/windsor/` |
+| Oakville | Upper windows at a Kerr Village corner shop and plaster repairs in a Bronte Village restaurant | `/service-area/ontario/oakville/` | `/fr/territoire-desservi/ontario/oakville/` |
+| Burlington | Brickwork beside an Aldershot loading bay and a hanging rail in a downtown gallery | `/service-area/ontario/burlington/` | `/fr/territoire-desservi/ontario/burlington/` |
+| Richmond Hill | Masonry behind a Yonge Street sign and a ceiling diffuser in a Beaver Creek office | `/service-area/ontario/richmond-hill/` | `/fr/territoire-desservi/ontario/richmond-hill/` |
+| Oshawa | A King Street storefront sign and soffit painting between shifts in a Northwood warehouse | `/service-area/ontario/oshawa/` | `/fr/territoire-desservi/ontario/oshawa/` |
+| Barrie | Upper glazing on Dunlop Street and a dance studio staircase in Allandale | `/service-area/ontario/barrie/` | `/fr/territoire-desservi/ontario/barrie/` |
+| Kingston | Stonework above Princess Street windows and a timber ceiling repair in a Portsmouth Village café | `/service-area/ontario/kingston/` | `/fr/territoire-desservi/ontario/kingston/` |
 
 City guide quote links carry a public city slug such as `#city=hamilton`. An example-specific link also selects its scaffold service and package. The location field stays editable. Addresses and other text entered by visitors stay out of URLs. Other named locations in the directories open the existing localized quote form directly.
 
@@ -52,3 +58,9 @@ Consulted the relevant city guidance on 5 December 2026. The Ontario page descri
 - Markham lists the application routes for work in its municipal right-of-way. [Road permit guide](https://www.markham.ca/permits-licences-taxes/permits/road-permit)
 - Kitchener and Waterloo each publish guidance on occupation of city streets and direct applicants to the Region for regional roads. [Kitchener guidance](https://www.kitchener.ca/development-and-construction/resources-for-builders-and-developers/road-occupancy-or-work-permits/) · [Waterloo guidance](https://www.waterloo.ca/roads-and-cycling/get-a-road-or-parking-permit/get-a-road-occupancy-permit/)
 - Windsor identifies the plan and drawing required for hoarding on public property. [Construction hoarding permits](https://www.citywindsor.ca/residents/building/building-permits/Hoarding)
+- Oakville’s guide covers temporary street occupation and points to the town’s permit application. [Road corridor permits](https://www.oakville.ca/transportation-roads/road-corridor-permits/)
+- Burlington’s guide covers the use of a city road to store equipment or materials. [Road and transportation permits](https://www.burlington.ca/applications-licences-and-permits/road-and-transportation-permits/)
+- Richmond Hill includes temporary construction access across a municipal boulevard. [Road occupancy permits](https://www.richmondhill.ca/roads-parking/road-occupancy-permit/)
+- Oshawa distinguishes city roads from regional roads managed by Durham Region. [Road occupancy permits](https://www.oshawa.ca/getting-around/road-permits/road-occupancy-permits/)
+- Barrie describes temporary occupation of its public right-of-way. [Right-of-way activity bylaw (PDF)](https://www.barrie.ca/Right-of-Way-Bylaw.pdf)
+- Kingston identifies the permit for placing equipment and other objects in a city roadway. [Right-of-way permits](https://www.cityofkingston.ca/applications-licences-and-permits/right-of-way-permits/)

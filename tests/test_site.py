@@ -13,13 +13,18 @@ from offerings import OFFERINGS
 from site_data import DOMAIN, LANGUAGES, ROUTES, SERVICES
 
 
+def city_slug(name):
+    return name.lower().replace(" ", "-")
+
+
 SINGLE_CITY_GUIDES = ("Toronto", "Mississauga", "Hamilton", "Ottawa", "Brampton",
-                      "Vaughan", "Markham", "London", "Windsor")
-GUIDE_CITIES = {name.lower(): (name,) for name in SINGLE_CITY_GUIDES}
+                      "Vaughan", "Markham", "London", "Windsor", "Oakville", "Burlington",
+                      "Richmond Hill", "Oshawa", "Barrie", "Kingston")
+GUIDE_CITIES = {city_slug(name): (name,) for name in SINGLE_CITY_GUIDES}
 GUIDE_CITIES["kitchener-waterloo"] = ("Kitchener", "Waterloo")
 MUNICIPALITIES = {name: slug for slug, names in GUIDE_CITIES.items() for name in names}
 CITY_FRAGMENTS = {f"city={slug}" for slug in GUIDE_CITIES} | {
-    f"city={name.lower()}" for name in MUNICIPALITIES
+    f"city={city_slug(name)}" for name in MUNICIPALITIES
 }
 
 
@@ -216,8 +221,8 @@ class BilingualSite(unittest.TestCase):
                     # Both hubs link to each guide and keep the selected municipality.
                     for name, slug in MUNICIPALITIES.items():
                         route = f"{ROUTES['ontario'][index]}{slug}/"
-                        if slug != name.lower():
-                            route += f"#city={name.lower()}"
+                        if slug != city_slug(name):
+                            route += f"#city={city_slug(name)}"
                         guide_links = main.findall(f".//a[@href='{route}']")
                         self.assertTrue(any(name in "".join(link.itertext()) for link in guide_links), route)
                         self.assertFalse(any(link.get("data-quote-city") == f"{name}, ON"
@@ -260,7 +265,7 @@ class BilingualSite(unittest.TestCase):
                             example_fragments.add(href.fragment)
                         else:
                             self.assertEqual(href.fragment, f"city={slug}")
-                    self.assertEqual(example_fragments, {f"city={city.lower()}" for city in cities})
+                    self.assertEqual(example_fragments, {f"city={city_slug(city)}" for city in cities})
                     examples = main.findall(".//article")
                     copy = tuple((example.findtext("h3"), example.findtext("p")) for example in examples)
                     self.assertGreaterEqual(len(copy), 2)
