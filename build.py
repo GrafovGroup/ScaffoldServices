@@ -1,0 +1,207 @@
+"""Build the private, static bilingual preview. Run from any working directory."""
+from html import escape
+import json
+from pathlib import Path
+import shutil
+from tempfile import TemporaryDirectory
+from xml.etree import ElementTree as ET
+
+from site_data import BRAND, DOMAIN, FAQ, LANGUAGES, MEDIA, PAGES, PROCESS, ROUTES, SERVICES
+from quote_flow import render_quote
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / 'dist'
+
+
+class Page:
+    def __init__(self, key, lang):
+        self.key = key
+        self.lang = lang
+        self.i = int(lang == "fr")
+
+    def t(self, en, fr):
+        return fr if self.i else en
+
+    def url(self, key):
+        return ROUTES[key][self.i]
+
+    def title(self, key):
+        return PAGES[key][0][self.i]
+
+    def link(self, key, label=None, style="", query=""):
+        return f'<a class="{style}" href="{self.url(key)}{query}">{escape(label or self.title(key))}</a>'
+
+    def quote(self, service=""):
+        label = self.t("Request a quote", "Demander une soumission")
+        return self.link("quote", label, "button primary", f"?service={service}" if service else "")
+
+    def photo(self, asset, hero=False, caption=True):
+        alt, cap = MEDIA[asset]
+        loading = 'fetchpriority="high" loading="eager"' if hero else 'loading="lazy"'
+        description = escape(alt[self.i])
+        legend = f'<figcaption>{cap[self.i]} <span> / </span> Illustration</figcaption>' if caption else ''
+        return f'''<figure class="photo {asset}"><img src="/assets/{asset}.webp" srcset="/assets/{asset}-720.webp 720w, /assets/{asset}.webp 1440w" sizes="(max-width: 700px) 100vw, 55vw" {loading} width="1440" height="960" alt="{description}">{legend}</figure>'''
+
+    def header(self):
+        locales = [f'<a lang="{code}-CA" hreflang="{code}-CA" data-locale-switch href="{ROUTES[self.key][j]}"' +
+                   (' aria-current="true"' if self.i == j else '') + f'>{code.upper()}</a>' for j, code in enumerate(LANGUAGES)]
+        brand = f'<a class="wordmark" href="{self.url("home")}">{BRAND}</a>'
+        labels = {"services": self.t("Services","Services"), "buyers": self.t("Contractors & property managers","Entrepreneurs et gestionnaires"), "area": self.t("Service area","Territoire desservi")}
+        active = "services" if self.key in SERVICES else self.key
+        nav = ''.join(f'<a href="{self.url(k)}"'+(' aria-current="page"' if k == self.key else ' class="current"' if k == active else '')+f'>{v}</a>' for k,v in labels.items())
+        return f'''<a class="skip" href="#main">{self.t("Skip to content","Aller au contenu")}</a>
+<header class="mast"><div class="mast-inner">{brand}<nav id="site-navigation" class="site-nav" aria-label="{self.t("Main navigation","Navigation principale")}">{nav}</nav>
+<div class="utilities"><nav class="languages" aria-label="{self.t("Language","Langue")}">{locales[0]}<span aria-hidden="true">/</span>{locales[1]}</nav>
+{self.link("quote",self.t("Request a quote","Soumission"),"button nav-quote")}
+<button type="button" class="menu-toggle" aria-controls="site-navigation" aria-expanded="false" aria-label="Menu"><span></span><span></span></button></div></div></header>'''
+
+    def footer(self):
+        links = (self.link("services", "Services"),self.link("area",self.t("Service area","Territoire desservi")),self.link("about",self.t("About","À propos")),self.link("privacy",self.t("Privacy","Confidentialité")))
+        return f'''<footer><div class="frame footer-row"><div>{self.link("home", BRAND, "wordmark")}<p>ScaffoldServices.ca</p></div><nav aria-label="{self.t("Footer","Pied de page")}">{"".join(links)}</nav></div></footer>'''
+
+    def service_cards(self):
+        descriptions = {
+            "exterior": self.t("Reach storefront glazing, brickwork and exterior finishes while planning around the entrance below.", "Accédez aux vitrines, à la maçonnerie et aux finis extérieurs en tenant compte des entrées à garder libres."),
+            "interior": self.t("Plan access above lobbies, atriums and stairwells for painting, lighting and commercial maintenance.", "Planifiez les travaux de peinture, d’éclairage et d’entretien en hauteur dans les halls, atriums et cages d’escalier.")
+        }
+        cards = []
+        heading = "h2" if self.key == "services" else "h3"
+        for key in SERVICES:
+            asset = "facade" if key == "exterior" else key
+            cta = self.t("Explore exterior access","Voir le service extérieur") if key == "exterior" else self.t("Explore interior access","Voir le service intérieur")
+            cards.append(f'''<article class="service-card">{self.photo(asset)}<{heading}>{self.title(key)}</{heading}><p>{descriptions[key]}</p>{self.link(key,cta,"textlink")}</article>''')
+        return '<div class="service-grid">'+''.join(cards)+'</div>'
+
+    def steps(self):
+        items = ''.join(f'<li><h3>{title[self.i]}</h3><p>{text[self.i]}</p></li>' for title,text in PROCESS)
+        return f'<section class="process"><div class="frame"><h2>{self.t("From enquiry to pickup","De la demande à la reprise")}</h2><ol>{items}</ol></div></section>'
+
+    def cta(self):
+        return f'<section class="action-strip"><div class="frame"><h2>{self.t("Tell us what you need to reach.","Qu’avez-vous besoin d’atteindre?")}</h2>{self.quote()}</div></section>'
+
+    def home(self):
+        faqs = ''.join(f'<details><summary>{q[self.i]}</summary><p>{a[self.i]}</p></details>' for q,a in FAQ)
+        return f'''<section class="home-hero"><div class="hero-copy"><div class="eyebrow"><i aria-hidden="true"></i>{self.t("Exterior + interior access","Accès extérieur et intérieur")}</div>
+<h1>{self.t("Commercial scaffolding.","Échafaudages commerciaux.")}</h1>
+<p>{self.t("Scaffold rental, installation and removal for storefront repairs and hard-to-reach interiors. Send site details and photos for a written quote.","Location, montage et démontage d’échafaudages pour les devantures et les travaux intérieurs en hauteur. Transmettez les détails et les photos du chantier pour obtenir une soumission.")}</p>
+<div class="hero-actions">{self.quote()}{self.link("services",self.t("Explore services","Voir les services"),"subtle")}</div></div>{self.photo("storefront",True)}</section>
+<section class="frame services-block" id="services"><div class="section-heading"><h2>{self.t("Scaffolding services","Services d’échafaudage")}</h2>{self.link("services",self.t("Compare services","Comparer les services"),"textlink")}</div>{self.service_cards()}</section>
+{self.steps()}
+<section class="frame feature"><div><p class="eyebrow">{self.t("Occupied buildings","Immeubles occupés")}</p><h2>{self.t("When the lobby stays open.","Quand le hall reste ouvert.")}</h2></div><div><p>{self.t("Consider a painter working over a lobby stairwell. Before estimating access, we need to know how the scaffold reaches the lobby, which doors tenants use and when the work area can be set aside.","Prenons le cas de travaux de peinture au-dessus d’un escalier. Pour évaluer les besoins, nous devons connaître le trajet du matériel, les portes utilisées par les occupants et les heures où la zone peut être réservée aux travaux.")}</p>{self.link("buyers",self.t("Site coordination checklist","Aide-mémoire pour le chantier"),"textlink")}</div></section>
+<section class="faq"><div class="frame faq-inner"><h2>{self.t("Before you request a quote","Avant de demander une soumission")}</h2><div>{faqs}</div></div></section>{self.cta()}'''
+
+    def intro(self, key=None):
+        key = key or self.key
+        return f'<div class="page-intro"><h1>{self.title(key)}</h1><p>{PAGES[key][1][self.i]}</p></div>'
+
+    def detail(self):
+        exterior = self.key == "exterior"
+        if exterior:
+            bullets = [
+                self.t("Length of frontage and approximate height of the glazing, masonry or finish work.", "Longueur de la façade et hauteur approximative des vitrines, de la maçonnerie ou des finis à atteindre."),
+                self.t("Where a delivery vehicle can unload and how materials reach the façade.", "Endroit où le véhicule peut décharger et trajet du matériel jusqu’à la façade."),
+                self.t("Doorways used by customers, delivery hours and access that needs to stay open.", "Portes utilisées par la clientèle, heures de livraison et accès qui doivent rester ouverts.")]
+            ex = self.t("Replacing upper storefront glazing over two days? A wide photo of the frontage and a view of the shop entrance let us discuss access with your glazing crew.","Deux jours de travaux pour remplacer le vitrage au-dessus d’une devanture? Une vue de la façade et de l’entrée nous aidera à planifier l’accès avec votre équipe de vitriers.")
+        else:
+            bullets = [
+                self.t("The task above the lobby, atrium or stairwell and any approximate work height.", "Nature des travaux au-dessus du hall, de l’atrium ou de l’escalier et hauteur approximative, si elle est connue."),
+                self.t("Unloading point, door clearances, stairs or lift access along the indoor route.", "Point de déchargement, largeur libre des portes, escaliers ou ascenseur sur le trajet."),
+                self.t("Floor finishes, occupied areas and access times agreed with building management.", "Revêtements de sol, espaces occupés et heures d’accès convenues avec la gestion de l’immeuble.")]
+            ex = self.t("Changing lights over an atrium? Include a photo looking up at the fixtures and one looking back toward the delivery entrance.","Vous remplacez des luminaires dans un atrium? Ajoutez une photo des appareils en hauteur et une vue du trajet vers l’entrée de livraison.")
+        body = ''.join(f'<li>{s}</li>' for s in bullets)
+        return f'''<section class="detail-hero frame"><div>{self.intro()}<p>{ex}</p>{self.quote(self.key)}</div>{self.photo("facade" if exterior else "interior",True)}</section>
+<section class="frame text-grid"><div><h2>{self.t("What to include","Renseignements à fournir")}</h2><ul>{body}</ul></div><div><h2>{self.t("What affects the quote","Ce qui influence le prix")}</h2><p>{self.t("Transport depends on the delivery location and unloading route. Erection and dismantling depend on the access layout and the time available on site. Rental duration is listed separately. If the job runs longer, ask us to review the extension and pickup date.","Le transport dépend du lieu de livraison et du trajet de déchargement. Le montage et le démontage dépendent de la configuration et des heures d’accès. La durée de location est indiquée séparément. Si les travaux se prolongent, nous révisons avec vous la durée et la date de reprise.")}</p></div></section>
+<section class="frame reading"><h2>{self.t("What happens next","Après votre demande")}</h2><p>{self.t("We check the site details and crew availability, follow up on open questions and prepare a written scope. Your trade carries out the repair or maintenance. Installation dates are agreed after you review the quote.","Nous vérifions les détails et la disponibilité de l’équipe, précisons les points en suspens et préparons une soumission écrite. Votre entrepreneur effectue la réparation ou l’entretien. Nous convenons des dates de montage après l’examen de la soumission.")}</p>{self.quote(self.key)}</section>'''
+
+    def buyers(self):
+        groups = [
+            (self.t("For the trade estimator","Pour la personne qui estime les travaux"),
+             [self.t("Describe the trade task and what the crew must reach. An approximate height and frontage are enough for the first enquiry.","Décrivez le travail et les éléments à atteindre. Pour une première demande, une hauteur et une longueur de façade approximatives suffisent."),
+              self.t("Estimate the rental duration and flag any other trade that needs the same work area.","Estimez la durée de location et signalez les autres corps de métier qui doivent accéder à la même zone."),
+              self.t("Photograph the work face and the unloading route. Note the available setup and removal windows.","Photographiez la zone de travail et le trajet de déchargement. Indiquez les plages possibles pour le montage et le démontage.")]),
+            (self.t("For the property manager","Pour le gestionnaire immobilier"),
+             [self.t("Identify tenant entrances, shared paths, deliveries and any times when the area must stay accessible.","Indiquez les entrées des occupants, les passages communs, les livraisons et les heures où l’accès doit être maintenu."),
+              self.t("List floor finishes, door clearances and any after-hours access request. Confirm who can admit the crew.","Précisez les revêtements de sol, la largeur libre des portes et les besoins en dehors des heures d’ouverture. Indiquez qui accueillera l’équipe."),
+              self.t("Tell us if the work dates or sequence change before dismantling so we can review the schedule together.","Avisez-nous d’un changement de dates ou de séquence avant le démontage pour que nous puissions réviser le calendrier avec vous.")])]
+        cards = ''.join('<article><h2>'+h+'</h2><ul>'+''.join('<li>'+b+'</li>' for b in items)+'</ul></article>' for h,items in groups)
+        return '<section class="frame">'+self.intro()+f'<div class="text-grid buyers-grid">{cards}</div></section>'+self.cta()
+
+    def area(self):
+        return f'''<section class="frame reading">{self.intro()}<h2>{self.t("Start with the site location","Commencez par le lieu du chantier")}</h2><p>{self.t("We accept enquiries about projects in Canada. Availability depends on the site, transport, crew and rental dates. You can start with a city or postal code and discuss the exact delivery address later.","Nous recevons les demandes pour des projets au Canada. La disponibilité dépend du chantier, du transport, de l’équipe et des dates de location. Pour commencer, indiquez la ville ou le code postal. L’adresse de livraison pourra être précisée plus tard.")}</p>
+<form class="area-form" data-quote-path="{self.url("quote")}"><label for="project-location">{self.t("City or postal code","Ville ou code postal")}</label><input id="project-location" type="text" maxlength="140" required><button type="submit" class="button primary">{self.t("Continue to quote","Poursuivre la demande")}</button></form>
+<noscript>{self.link("quote", self.t("Enter the location on the quote form","Indiquer le lieu dans le formulaire de soumission"))}</noscript></section>'''
+
+    def privacy(self):
+        pairs = [
+            (self.t("What the preview receives","Renseignements reçus dans l’aperçu"),self.t("Use sample details and photos when trying the form. A submission includes the name, contact method, location and scope you enter, together with any optional details and photos you choose to send. Avoid identifiable people and confidential site documents.","Utilisez des coordonnées et des photos fictives pour essayer le formulaire. La demande comprend le nom, le moyen de contact, le lieu et la description du projet ainsi que les précisions et photos que vous choisissez de joindre. Évitez les personnes identifiables et les documents confidentiels.")),
+            (self.t("Where test requests go","Destination des demandes d’essai"),self.t("The local preview receiver saves each accepted test request and its attachments in a private temporary folder outside the website. Only someone with access to that folder on the preview computer can review it. No email is sent to a scaffold operator.","L’aperçu local enregistre les demandes acceptées et leurs pièces jointes dans un dossier temporaire privé, à l’extérieur du site. Seule une personne ayant accès à ce dossier sur l’ordinateur d’essai peut les consulter. Aucun courriel n’est envoyé à un exploitant.")),
+            (self.t("Storage and drafts","Conservation et brouillons"),self.t("The receiver clears its temporary folder when the preview server shuts down normally. An interrupted shutdown can leave files for the preview operator to remove. While you complete the form, your browser can carry a draft between languages in the same tab. The preview uses no marketing or analytics scripts.","Le dossier temporaire est effacé à l’arrêt normal du serveur. Après une interruption imprévue, la personne responsable de l’aperçu peut devoir effacer les fichiers. Pendant la saisie, le navigateur peut conserver un brouillon lors d’un changement de langue dans le même onglet. L’aperçu n’utilise aucun outil de marketing ou d’analyse d’audience."))]
+        return '<section class="frame reading">'+self.intro()+''.join(f'<h2>{h}</h2><p>{p}</p>' for h,p in pairs)+'</section>'
+
+    def content(self):
+        if self.key in SERVICES:
+            return self.detail()
+        if self.key == "quote":
+            return render_quote(self.lang)
+        if self.key == "services":
+            return '<section class="frame service-index">'+self.intro()+self.service_cards()+'</section>'+self.steps()+self.cta()
+        if self.key == "about":
+            return f'''<section class="frame reading">{self.intro()}<h2>{self.t("What we coordinate","Ce que nous coordonnons")}</h2><p>{self.t("Scaffold Services is the point of contact for the rental, delivery, erection, dismantling and pickup of commercial scaffolding. Your contractor handles the glazing, painting, repair or maintenance work.","Scaffold Services coordonne la location, la livraison, le montage, le démontage et la reprise des échafaudages commerciaux. Votre entrepreneur effectue les travaux de vitrerie, de peinture, de réparation ou d’entretien.")}</p><p>{self.t("Share the work area, rental period and access constraints. We check whether the site can be served, clarify missing details and agree the scope with you in writing before scheduling.","Décrivez la zone de travail, la durée de location et les contraintes d’accès. Nous vérifions la possibilité de desservir le chantier, précisons les détails manquants et convenons par écrit de la portée des travaux avant de fixer les dates.")}</p></section>{self.steps()}{self.cta()}'''
+        if self.key == "404":
+            return '<section class="frame reading">'+self.intro()+self.link("home",self.t("Back to home","Retour à l’accueil"),"button primary")+'</section>'
+        return {"home":self.home,"buyers":self.buyers,"area":self.area,"privacy":self.privacy}[self.key]()
+
+    def render(self):
+        title = escape(self.title(self.key)) + " | " + BRAND
+        desc = escape(PAGES[self.key][1][self.i],quote=True)
+        canonical = DOMAIN+self.url(self.key)
+        meta = ''
+        crumb = ''
+        if self.key != "404":
+            meta = f'<link rel="canonical" href="{canonical}">'+''.join(f'<link rel="alternate" hreflang="{LANGUAGES[code]}" href="{DOMAIN}{path}">' for code,path in zip(LANGUAGES,ROUTES[self.key]))
+            org = {"@type":"Organization","@id":DOMAIN+"/#organization","name":BRAND,"url":DOMAIN+"/"}
+            graph = [org]
+            if self.key != "home":
+                parts = ["home"] + (["services"] if self.key in SERVICES else []) + [self.key]
+                labels = [self.t("Home","Accueil") if k=="home" else self.title(k) for k in parts]
+                items = [{"@type":"ListItem","position":n+1,"name":label,"item":DOMAIN+self.url(k)} for n,(label,k) in enumerate(zip(labels,parts))]
+                graph.append({"@type":"BreadcrumbList","itemListElement":items})
+                crumb = '<nav class="crumb frame" aria-label="'+self.t("Breadcrumb","Fil d’Ariane")+'">'+'<span aria-hidden="true">/</span>'.join(self.link(k,label) if k!=self.key else f'<span aria-current="page">{label}</span>' for k,label in zip(parts,labels))+'</nav>'
+            if self.key in SERVICES:
+                graph.append({"@type":"Service","name":self.title(self.key),"provider":{"@id":org["@id"]},"url":canonical})
+            meta += '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False)+'</script>'
+        og_image = 'interior' if self.key=='interior' else 'storefront'
+        return f'''<!doctype html>
+<html lang="{LANGUAGES[self.lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>{title}</title><meta name="description" content="{desc}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:locale" content="{LANGUAGES[self.lang].replace('-','_')}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{DOMAIN}/assets/{og_image}.webp">{meta}
+<link rel="stylesheet" href="/assets/site.css"><link rel="preload" href="/assets/fonts/barlow-semi-condensed-700.woff2" as="font" type="font/woff2" crossorigin><script src="/assets/site.js" defer></script></head>
+<body>{self.header()}<main id="main" tabindex="-1">{crumb}{self.content()}</main>{self.footer()}</body></html>'''
+
+
+def build():
+    with TemporaryDirectory(prefix="scaffold-build-",dir=ROOT) as tmp:
+        stage = Path(tmp)
+        shutil.copytree(ROOT / 'public', stage, dirs_exist_ok=True)
+        # Owner review materials are included only in this local preview target.
+        shutil.copytree(ROOT / 'design', stage / 'design')
+        ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
+        sitemap = ET.Element("urlset", xmlns=ns)
+        for key in ROUTES:
+            for lang in LANGUAGES:
+                page = Page(key,lang)
+                route = page.url(key)
+                dest = stage / route.strip("/") / "index.html"
+                dest.parent.mkdir(parents=True,exist_ok=True)
+                dest.write_text(page.render(),encoding="utf-8")
+                if key != "404":
+                    ET.SubElement(ET.SubElement(sitemap,"url"),"loc").text = DOMAIN + route
+        ET.ElementTree(sitemap).write(stage/"sitemap.xml",encoding="utf-8",xml_declaration=True)
+        (stage/"robots.txt").write_text("User-agent: *\nDisallow: /\n",encoding="utf-8")
+        if OUT.exists():
+            shutil.rmtree(OUT)
+        stage.rename(OUT)
+    print(f"Built {len(ROUTES)*len(LANGUAGES)} bilingual page paths in {OUT}")
+
+
+if __name__ == "__main__":
+    build()

@@ -1,0 +1,34 @@
+'use strict';
+document.documentElement.classList.add('enhanced');
+const toggle = document.querySelector('.menu-toggle');
+const nav = document.getElementById('site-navigation');
+function closeMenu(restoreFocus = false) {
+  nav.classList.remove('open');
+  toggle.setAttribute('aria-expanded', 'false');
+  if (restoreFocus) toggle.focus();
+}
+toggle.addEventListener('click', () => {
+  const opened = nav.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', String(opened));
+  if (opened) nav.querySelector('a').focus();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) closeMenu(true);
+});
+document.addEventListener('click', event => {
+  if (!event.target.closest('.mast') || event.target.closest('.site-nav a')) closeMenu();
+});
+document.addEventListener('focusin', event => {
+  if (!event.target.closest('.mast')) closeMenu();
+});
+window.matchMedia('(min-width:65.01rem)').addEventListener('change', () => closeMenu());
+const areaForm = document.querySelector('.area-form');
+if (areaForm) {
+  areaForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const input = document.getElementById('project-location');
+    if (!input.value.trim()) { input.value = ''; input.reportValidity(); return; }
+    try { sessionStorage.setItem('scaffold.quote.location', input.value.trim()); } catch { /* The quote form also accepts the location directly. */ }
+    window.location.assign(areaForm.dataset.quotePath);
+  });
+}

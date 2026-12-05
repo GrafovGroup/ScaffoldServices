@@ -1,0 +1,215 @@
+(() => {
+  "use strict";
+  const form = document.getElementById("quote-form");
+  if (!form) return;
+  const locale = form.dataset.locale;
+  const t = (en, fr) => locale === "fr" ? fr : en;
+  const input = name => form.elements.namedItem(name);
+  const submit = document.getElementById("q-submit");
+  const alertBox = document.getElementById("q-alert");
+  const photoStatus = document.getElementById("q-photo-status");
+  const progress = document.getElementById("q-progress");
+  const draftKey = "scaffold.quote.switch";
+  const locationKey = "scaffold.quote.location";
+  const photos = [];
+  const fieldNames = ["name", "email", "phone", "company", "location", "scope", "access",
+    "service", "preferred_language", "target_date", "duration", "height", "height_unit"];
+  let requestId = crypto.randomUUID();
+  let busy = false;
+  let acceptedReference = "";
+
+  // Transfer the text once within this tab when the visitor selects the other language.
+  const service = new URLSearchParams(location.search).get("service");
+  if (["exterior", "interior"].includes(service)) input("service").value = service;
+  try {
+    const saved = sessionStorage.getItem(draftKey);
+    sessionStorage.removeItem(draftKey);
+    if (saved) {
+      const draft = JSON.parse(saved);
+      if (draft.locale !== locale && Date.now() - draft.time < 120000) {
+        if (draft.reference) showReceipt(draft.reference);
+        for (const name of fieldNames) input(name).value = draft.fields?.[name] || "";
+        if (/^[a-f0-9-]{36}$/.test(draft.requestId)) requestId = draft.requestId;
+        if (draft.optionalOpen) form.querySelector("details").open = true;
+        if (draft.hadPhotos) photoStatus.textContent = t(
+          "Choose your photos again in this language.", "Sélectionnez de nouveau vos photos dans cette langue.");
+      }
+    }
+    const area = sessionStorage.getItem(locationKey);
+    sessionStorage.removeItem(locationKey);
+    if (area) input("location").value = area;
+  } catch { /* All fields also accept manual entry. */ }
+
+  function focusAlert(message) {
+    alertBox.textContent = message;
+    alertBox.hidden = false;
+    alertBox.focus();
+  }
+  function fieldError(name, message) {
+    const error = document.getElementById("q-error-" + name);
+    if (!error || !input(name)) return false;
+    error.textContent = message;
+    error.hidden = false;
+    input(name).setAttribute("aria-invalid", "true");
+    return true;
+  }
+  function clearError(name) {
+    const error = document.getElementById("q-error-" + name);
+    if (error) {
+      input(name).removeAttribute("aria-invalid");
+      error.hidden = true;
+    }
+  }
+  form.addEventListener("input", event => {
+    clearError(event.target.name);
+    if (["email", "phone"].includes(event.target.name)) {
+      clearError("email");
+      clearError("phone");
+    }
+  });
+
+  document.addEventListener("click", event => {
+    const link = event.target.closest("a[href]");
+    if (!link || link.origin !== location.origin || event.defaultPrevented ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const targetLocale = link.hreflang || link.dataset.localeSwitch || "";
+    const other = locale === "en" ? "fr" : "en";
+    if (link.hasAttribute("data-locale-switch") && targetLocale.toLowerCase().startsWith(locale)) {
+      event.preventDefault();
+      return;
+    }
+    if (!targetLocale.toLowerCase().startsWith(other) &&
+        !link.matches("[data-locale-switch], [data-lang-switch]") &&
+        !((link.pathname === "/quote/" || link.pathname === "/fr/soumission/") && link.pathname !== location.pathname)) return;
+    if (busy) {
+      event.preventDefault();
+      return;
+    }
+    const fields = Object.fromEntries(fieldNames.map(name => [name, input(name).value]));
+    try {
+      const transfer = acceptedReference ? {reference: acceptedReference} : {fields, requestId,
+        optionalOpen: form.querySelector("details").open, hadPhotos: photos.length > 0};
+      sessionStorage.setItem(draftKey, JSON.stringify({...transfer, locale, time: Date.now()}));
+    } catch {
+      if (!Object.values(fields).some((v, i) => fieldNames[i] !== "height_unit" && v)) return;
+      const message = t("Your browser cannot keep these fields when switching languages. Continue and re-enter them?",
+        "Votre navigateur ne peut pas conserver les champs pendant le changement de langue. Voulez-vous continuer et les saisir de nouveau?");
+      if (!window.confirm(message)) event.preventDefault();
+    }
+  });
+
+  function showFiles() {
+    const list = document.getElementById("q-files");
+    list.replaceChildren();
+    for (const [index, file] of photos.entries()) {
+      const row = document.createElement("li");
+      const name = document.createElement("span");
+      name.textContent = file.name;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = t("Remove", "Retirer");
+      remove.setAttribute("aria-label", remove.textContent + " " + file.name);
+      remove.addEventListener("click", () => {
+        photos.splice(index, 1);
+        clearError("photos");
+        showFiles();
+        input("photos").focus();
+      });
+      row.append(name, remove);
+      list.append(row);
+    }
+    photoStatus.textContent = photos.length ? t("Photos selected: ", "Photos sélectionnées : ") + photos.length : "";
+  }
+  input("photos").addEventListener("change", () => {
+    const added = Array.from(input("photos").files);
+    input("photos").value = "";
+    let message = "";
+    if (added.length + photos.length > 3) {
+      message = t("Choose up to 3 photos in total.", "Choisissez un maximum de 3 photos au total.");
+    } else if (added.some(file => !file.size || file.size > 5 * 1024 * 1024)) {
+      message = t("Each photo must be between 1 byte and 5 MiB. Choose a smaller copy or continue without it.",
+        "Chaque photo doit peser entre 1 octet et 5 Mio. Choisissez une version plus petite ou continuez sans cette photo.");
+    } else if (added.some(file => !/^(image\/(jpeg|png|hei[cf]))$/i.test(file.type) && !/\.(jpe?g|png|hei[cf])$/i.test(file.name))) {
+      message = t("Choose a JPEG, PNG or HEIC photo. Export other formats as JPEG or continue without them.",
+        "Choisissez une photo JPEG, PNG ou HEIC. Exportez les autres formats en JPEG ou continuez sans ces photos.");
+    }
+    if (message) {
+      fieldError("photos", message);
+      photoStatus.textContent = t("New photos were not added.", "Les nouvelles photos n’ont pas été ajoutées.");
+      return;
+    }
+    clearError("photos");
+    photos.push(...added);
+    showFiles();
+  });
+
+  function validation() {
+    const errors = {};
+    for (const name of ["location", "scope", "name"]) {
+      if (!input(name).value.trim()) errors[name] = t("Complete this field.", "Remplissez ce champ.");
+    }
+    if (!input("email").value.trim() && !input("phone").value.trim()) {
+      errors.email = errors.phone = t("Enter an email address or a phone number.", "Indiquez votre courriel ou votre téléphone.");
+    } else if (!input("email").validity.valid) {
+      errors.email = t("Enter a complete email address.", "Indiquez une adresse courriel complète.");
+    }
+    if (!input("height").validity.valid) errors.height = t("Enter a positive height in feet or metres.", "Indiquez une hauteur positive en pieds ou en mètres.");
+    return errors;
+  }
+  function showErrors(errors) {
+    const names = Object.keys(errors).filter(name => fieldError(name, errors[name]));
+    if (!names.length) return;
+    const first = input(names[0]);
+    const details = first.closest("details");
+    if (details) details.open = true;
+    alertBox.textContent = t("Review the highlighted fields.", "Vérifiez les champs indiqués.");
+    alertBox.hidden = false;
+    first.focus();
+  }
+  function showReceipt(reference) {
+    acceptedReference = reference;
+    form.closest(".q-layout").hidden = true;
+    document.getElementById("q-receipt").hidden = false;
+    document.getElementById("q-reference").textContent = t("Test reference: ", "Référence d’essai : ") + reference;
+    document.getElementById("q-receipt-heading").focus();
+  }
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (busy) return;
+    alertBox.hidden = true;
+    const errors = validation();
+    if (Object.keys(errors).length) { showErrors(errors); return; }
+    const data = new FormData(form);
+    data.delete("photos");
+    data.set("request_id", requestId);
+    for (const file of photos) data.append("photos", file, file.name);
+    busy = true;
+    submit.disabled = true;
+    form.setAttribute("aria-busy", "true");
+    progress.textContent = t("Sending test request…", "Envoi de la demande d’essai…");
+    try {
+      const response = await fetch(form.action, {method: "POST", body: data,
+        headers: {"Accept": "application/json", "X-Quote-Locale": locale}, credentials: "same-origin"});
+      const result = await response.json();
+      if (response.ok && result.status === "preview_received" && result.reference) {
+        showReceipt(result.reference);
+        form.reset();
+        photos.length = 0;
+      } else if (result.fields && Object.keys(result.fields).length) {
+        showErrors(result.fields);
+      } else {
+        focusAlert(result.message || t("The request could not be confirmed. Your fields are still here. Try again.",
+          "L’envoi n’a pu être confirmé. Vos renseignements sont conservés dans le formulaire. Réessayez."));
+      }
+    } catch {
+      focusAlert(t("Delivery could not be confirmed. Your fields and selected photos are still here. Try again.",
+        "L’envoi n’a pu être confirmé. Vos renseignements et vos photos sont encore dans le formulaire. Réessayez."));
+    } finally {
+      progress.textContent = "";
+      busy = false;
+      submit.disabled = false;
+      form.removeAttribute("aria-busy");
+    }
+  });
+  submit.disabled = false;
+})();
