@@ -1,17 +1,41 @@
-# Scaffold Services identity review
+# Scaffold Services · Crossbrace
 
-**Decision pending · 5 December 2026.** Open [the review board](index.html) in a browser or [the comparison sheet](concept-sheet.png) to see all five wordmarks. Each study shows a proposed palette, light and dark applications, a small-size proof, type choices and desktop and mobile homepage directions. The owner can identify a choice by the study name.
+The owner selected Crossbrace on 5 December 2026 for the English and Canadian French previews. Use the same outlined name, **Scaffold Services**, in both languages. The customer-facing header and footer link the logo to the home page in the visitor’s language.
 
-| Study | Composition | Editable artwork |
+## Artwork
+
+| Use | File |
+| --- | --- |
+| Light backgrounds | [Primary editable SVG](../public/assets/brand/crossbrace.svg) |
+| Charcoal header and dark backgrounds | [Reverse SVG](../public/assets/brand/crossbrace-reverse.svg) |
+| Single-ink reproduction | [Monochrome SVG](../public/assets/brand/crossbrace-mono.svg) |
+| Small square placements where the name already appears nearby | [Compact emblem](../public/assets/brand/crossbrace-compact.svg) |
+| Browser tab | [Favicon](../public/assets/brand/favicon.svg) |
+| Raster applications on light backgrounds | [Transparent PNG, 894 × 267](../public/assets/brand/crossbrace.png) |
+| Shared English and French link previews | [Social image, 1200 × 630](../public/assets/brand/social.png) |
+
+The primary SVG contains both outlined words and the original diagonal brace silhouette. The uprights and diagonal share one continuous outline to avoid fine seams when reduced. The lettering is adapted from Barlow Condensed Semibold. The vector paths preserve the approved forms on devices without that font.
+
+## Alignment and spacing
+
+Use the entire lockup at its intrinsic 298 × 89 ratio. Its emblem and two-line word block both run from y = 2 to y = 86.66. The gap between the painted emblem and the first letter is 17.20 units, about one-fifth of the emblem height. Keep one such gap clear around the visible mark. At the 136 CSS px minimum, allow 8 px of clear space on each side. Use the compact emblem for smaller square applications.
+
+At a rendered width of 136 px, the light and reverse versions both have 39 px of visible height for the brace and lettering, with 8 px between them. At 298 px, both parts have 85 px of visible height, with a 17 px gap. Measurements use half-opacity as the painted-edge threshold. Resize the complete SVG uniformly so these relationships hold in both languages.
+
+## Colour and type
+
+| Role | Value | Application |
 | --- | --- | --- |
-| Crossbrace | Compact two-line condensed lettering with a single braced bay | [crossbrace.svg](logos/crossbrace.svg) |
-| Datum Line | A single-line, two-weight wordmark with three survey ticks | [datum-line.svg](logos/datum-line.svg) |
-| Doorway | Fine serif lettering below an open arched entrance | [doorway.svg](logos/doorway.svg) |
-| Stencil | Custom open-cut letters inside an equipment plate | [stencil.svg](logos/stencil.svg) |
-| Coupler | A drawn coupling connects a bold first word and an italic second word | [coupler.svg](logos/coupler.svg) |
+| Ink | `#202729` | Charcoal navigation, dark text, monochrome artwork |
+| Ground | `#F6F4EE` | Warm page background and reverse lettering |
+| Construction orange | `#F56D39` | Primary action with ink text |
+| Deep orange | `#C14418` | Emblem on light backgrounds |
+| Light orange | `#FF8454` | Reverse emblem on charcoal |
 
-All five SVGs contain editable paths and render without font downloads. Stencil uses original drawn lettering. The other wordmarks use outlined lettering from Barlow Condensed, DM Sans and Instrument Serif. The review board serves DM Sans and Instrument Serif locally under their included SIL Open Font Licenses. The referenced font projects publish their source and licence under the [Google Fonts OFL directory](https://github.com/google/fonts/tree/main/ofl).
+Use Barlow Condensed Semibold for display headings and DM Sans for body copy, navigation, forms and buttons. Their SIL Open Font Licenses are included with the [font files](../public/assets/fonts/). Keep controls distinct from the wordmark. A high-contrast quote action and minimal menu lines support the site navigation.
 
-The homepage studies share the illustrative storefront image in the project's public assets. The ink, ground and accent values for each direction appear on the board. After owner selection, record the exact chosen asset and finish its compact and one-colour versions, favicon, spacing and minimum-size rules.
+The homepage pairs a charcoal header with a split hero and a storefront illustration. At phone widths, retain a visible quote action and preserve the entrance in the image crop. The exterior and interior service pages use their own labelled illustrations. [Media record](../docs/MEDIA.md)
 
-The board was exercised in Chrome at 320, 390, 768 and 1440 CSS pixels. Every study could be opened, the active concept corresponded to the URL fragment, and no tested viewport had horizontal overflow. A phone-sized browser also opened every SVG from local disk and downloaded every original SVG byte-for-byte from a loopback server. Direct links, browser Back, keyboard focus and access to all five studies with JavaScript disabled were verified.
+## Updating artwork
+
+Edit the primary SVG, then regenerate the variants by running `node design/export-crossbrace.cjs` from the project root with Node and the `sharp` package available. The static site build uses the checked-in exports. The [comparison board](index.html) and [five-concept sheet](concept-sheet.png) retain the historical studies.

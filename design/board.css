@@ -162,3 +162,5 @@ a:focus-visible,.study h2:focus-visible{outline:3px solid #145baa;outline-offset
  .screen,.specimen{print-color-adjust:exact}
 }
 .application-note{margin:-.7rem 0 1.25rem;color:var(--muted);font-size:.94rem}
+
+:root:not(.served) .preview-links { display: none; }

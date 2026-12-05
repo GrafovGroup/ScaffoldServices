@@ -35,6 +35,12 @@ class Page:
         label = self.t("Request a quote", "Demander une soumission")
         return self.link("quote", label, "button primary", f"?service={service}" if service else "")
 
+    def wordmark(self, *, dark_background=False):
+        filename = "crossbrace-reverse.svg" if dark_background else "crossbrace.svg"
+        label = self.t(f"{BRAND} home", f"{BRAND} – Accueil")
+        return (f'<a class="wordmark" href="{self.url("home")}" aria-label="{label}">'
+                f'<img src="/assets/brand/{filename}" width="298" height="89" alt="{BRAND}"></a>')
+
     def photo(self, asset, hero=False, caption=True):
         alt, cap = MEDIA[asset]
         loading = 'fetchpriority="high" loading="eager"' if hero else 'loading="lazy"'
@@ -45,19 +51,19 @@ class Page:
     def header(self):
         locales = [f'<a lang="{code}-CA" hreflang="{code}-CA" data-locale-switch href="{ROUTES[self.key][j]}"' +
                    (' aria-current="true"' if self.i == j else '') + f'>{code.upper()}</a>' for j, code in enumerate(LANGUAGES)]
-        brand = f'<a class="wordmark" href="{self.url("home")}">{BRAND}</a>'
+        brand = self.wordmark(dark_background=True)
         labels = {"services": self.t("Services","Services"), "buyers": self.t("Contractors & property managers","Entrepreneurs et gestionnaires"), "area": self.t("Service area","Territoire desservi")}
         active = "services" if self.key in SERVICES else self.key
         nav = ''.join(f'<a href="{self.url(k)}"'+(' aria-current="page"' if k == self.key else ' class="current"' if k == active else '')+f'>{v}</a>' for k,v in labels.items())
         return f'''<a class="skip" href="#main">{self.t("Skip to content","Aller au contenu")}</a>
 <header class="mast"><div class="mast-inner">{brand}<nav id="site-navigation" class="site-nav" aria-label="{self.t("Main navigation","Navigation principale")}">{nav}</nav>
 <div class="utilities"><nav class="languages" aria-label="{self.t("Language","Langue")}">{locales[0]}<span aria-hidden="true">/</span>{locales[1]}</nav>
-{self.link("quote",self.t("Request a quote","Soumission"),"button nav-quote")}
+<a class="button nav-quote" href="{self.url("quote")}" aria-label="{self.t("Request a quote","Demander une soumission")}">{self.t("Quote","Soumission")}</a>
 <button type="button" class="menu-toggle" aria-controls="site-navigation" aria-expanded="false" aria-label="Menu"><span></span><span></span></button></div></div></header>'''
 
     def footer(self):
         links = (self.link("services", "Services"),self.link("area",self.t("Service area","Territoire desservi")),self.link("about",self.t("About","À propos")),self.link("privacy",self.t("Privacy","Confidentialité")))
-        return f'''<footer><div class="frame footer-row"><div>{self.link("home", BRAND, "wordmark")}<p>ScaffoldServices.ca</p></div><nav aria-label="{self.t("Footer","Pied de page")}">{"".join(links)}</nav></div></footer>'''
+        return f'''<footer><div class="frame footer-row"><div>{self.wordmark()}<p>ScaffoldServices.ca</p></div><nav aria-label="{self.t("Footer","Pied de page")}">{"".join(links)}</nav></div></footer>'''
 
     def service_cards(self):
         descriptions = {
@@ -81,8 +87,8 @@ class Page:
 
     def home(self):
         faqs = ''.join(f'<details><summary>{q[self.i]}</summary><p>{a[self.i]}</p></details>' for q,a in FAQ)
-        return f'''<section class="home-hero"><div class="hero-copy"><div class="eyebrow"><i aria-hidden="true"></i>{self.t("Exterior + interior access","Accès extérieur et intérieur")}</div>
-<h1>{self.t("Commercial scaffolding.","Échafaudages commerciaux.")}</h1>
+        return f'''<section class="home-hero"><div class="hero-copy">
+<h1>{self.t("Commercial scaffolding for building repairs and maintenance.","Échafaudages commerciaux pour la réparation et l’entretien des bâtiments.")}</h1>
 <p>{self.t("Scaffold rental, installation and removal for storefront repairs and hard-to-reach interiors. Send site details and photos for a written quote.","Location, montage et démontage d’échafaudages pour les devantures et les travaux intérieurs en hauteur. Transmettez les détails et les photos du chantier pour obtenir une soumission.")}</p>
 <div class="hero-actions">{self.quote()}{self.link("services",self.t("Explore services","Voir les services"),"subtle")}</div></div>{self.photo("storefront",True)}</section>
 <section class="frame services-block" id="services"><div class="section-heading"><h2>{self.t("Scaffolding services","Services d’échafaudage")}</h2>{self.link("services",self.t("Compare services","Comparer les services"),"textlink")}</div>{self.service_cards()}</section>
@@ -159,7 +165,8 @@ class Page:
         crumb = ''
         if self.key != "404":
             meta = f'<link rel="canonical" href="{canonical}">'+''.join(f'<link rel="alternate" hreflang="{LANGUAGES[code]}" href="{DOMAIN}{path}">' for code,path in zip(LANGUAGES,ROUTES[self.key]))
-            org = {"@type":"Organization","@id":DOMAIN+"/#organization","name":BRAND,"url":DOMAIN+"/"}
+            org = {"@type":"Organization","@id":DOMAIN+"/#organization","name":BRAND,"url":DOMAIN+"/",
+                   "logo": DOMAIN + "/assets/brand/crossbrace.png"}
             graph = [org]
             if self.key != "home":
                 parts = ["home"] + (["services"] if self.key in SERVICES else []) + [self.key]
@@ -170,11 +177,12 @@ class Page:
             if self.key in SERVICES:
                 graph.append({"@type":"Service","name":self.title(self.key),"provider":{"@id":org["@id"]},"url":canonical})
             meta += '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False)+'</script>'
-        og_image = 'interior' if self.key=='interior' else 'storefront'
         return f'''<!doctype html>
 <html lang="{LANGUAGES[self.lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<title>{title}</title><meta name="description" content="{desc}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:locale" content="{LANGUAGES[self.lang].replace('-','_')}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{DOMAIN}/assets/{og_image}.webp">{meta}
-<link rel="stylesheet" href="/assets/site.css"><link rel="preload" href="/assets/fonts/barlow-semi-condensed-700.woff2" as="font" type="font/woff2" crossorigin><script src="/assets/site.js" defer></script></head>
+<title>{title}</title><meta name="description" content="{desc}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:locale" content="{LANGUAGES[self.lang].replace('-','_')}"><meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{DOMAIN}/assets/brand/social.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{BRAND}">{meta}
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css"><link rel="preload" href="/assets/fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin><script src="/assets/site.js" defer></script></head>
 <body>{self.header()}<main id="main" tabindex="-1">{crumb}{self.content()}</main>{self.footer()}</body></html>'''
 
 

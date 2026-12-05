@@ -1,6 +1,6 @@
 # Scaffold Services project status
 
-**5 December 2026 · Working preview.** The master prompt places this project in NEW_BRAND mode. The first outstanding design decision is the owner’s selection from the [five studies](design/BRAND_GUIDE.md). The preview uses plain brand text and the palette and fonts suggested in the brief. No concept has been approved.
+**5 December 2026 · Working preview.** The owner selected **Crossbrace** for Scaffold Services. The English and Canadian French previews use its stacked wordmark, braced emblem, charcoal header, paper ground and orange quote action. The [brand guide](design/BRAND_GUIDE.md) identifies the approved artwork and its sizing rules.
 
 ## Scope and evidence
 
@@ -16,7 +16,7 @@
 | Source | GitHub repository GrafovGroup/ScaffoldServices, branch codex/bilingual-preview, based on `36cea3b372b93e8b4b619bffacf5d1d14405bad1`. Run `git rev-parse HEAD` for the exact current checkout revision. | Original prompt blob `7d5c49ddb70477314ba5caca0b048609d18551a4` |
 | Release | Local preview only. No production deployment, DNS/mail changes, search submissions or analytics integrations. | Separate authorization and verified host/domain/delivery settings |
 
-The preview source checkpoint is local commit `4a878cb`. Automatic approval review rejected the push because permission to read the supplied repository did not establish permission to upload the project files and generated media. The remote branch was not created by this build.
+The owner authorized pushing the Crossbrace preview to `codex/bilingual-preview` in the supplied GitHub repository. The preview receiver is local. The production domain and email delivery still need their own setup.
 
 ## Implemented
 
@@ -26,6 +26,8 @@ Working journeys include contextual service selection, private city or postal co
 
 ## Verification
 
+- Crossbrace passed 160 Chromium route and viewport checks across all 20 English and French page paths at eight widths from 320 to 1440 CSS pixels. At a 136 px logo width, the emblem and stacked words both measure 39 px tall with an 8 px gap. The header and footer use the same geometry. Keyboard menu access and the language switch passed at phone widths.
+- The branded build passed ten regression tests and three end-to-end quote journeys with the temporary local receiver.
 - The static build generated 18 regular route documents and two localized 404 documents. The sitemap has 18 production-canonical example URLs. Every preview response carries a noindex header. The private preview binds only to loopback.
 - Checked English and French at 320, 390, 768, 1024 and 1440 CSS pixels in Chromium. Corrected a stylesheet parsing problem and a narrow French header wrap during review. Keyboard dismissal was exercised on the mobile menu. The five concepts were checked at phone, tablet and desktop widths, including navigation and vector downloads.
 - The English two-day storefront enquiry arrived with two photos and the shop-entrance request. The French phone-only atrium enquiry arrived without photos, height, date or email. After a file-size error and a simulated failed delivery, the form preserved its text and selected photo, and a retry succeeded. Three browser journeys produced three private test records with 2, 0 and 1 attachments.
@@ -34,4 +36,4 @@ Working journeys include contextual service selection, private city or postal co
 
 ## Resume
 
-Record the chosen study name and editable SVG in the brand guide. Apply its palette, typography, lockups and compact assets to both languages, then repeat visual, accessibility and form checks. Confirm live delivery and public domain control as part of a separately authorized release. The [README](README.md) describes build, local testing and the remaining host-specific work.
+Confirm the production host, operator contact, private delivery destination and domain control as part of a separately authorized release. The [README](README.md) describes build, local testing and the remaining host-specific work.

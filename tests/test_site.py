@@ -105,6 +105,23 @@ class BilingualSite(unittest.TestCase):
                         else:
                             self.assertTrue((self.dist / url.path.lstrip("/")).is_file())
 
+    def test_crossbrace_lockups_keep_the_vector_proportions_in_both_languages(self):
+        marks = {"header": "crossbrace-reverse.svg", "footer": "crossbrace.svg"}
+        for route, (_, locale_index, root) in self.pages.items():
+            for landmark, filename in marks.items():
+                with self.subTest(route=route, landmark=landmark):
+                    link = root.find(f".//{landmark}//a[@class='wordmark']")
+                    self.assertIsNotNone(link)
+                    self.assertEqual(link.get("href"), ROUTES["home"][locale_index])
+                    image = link.find("img")
+                    self.assertIsNotNone(image)
+                    self.assertEqual(image.get("alt"), "Scaffold Services")
+                    self.assertEqual(image.get("src"), f"/assets/brand/{filename}")
+                    drawing = ET.parse(self.dist / image.get("src").lstrip("/")).getroot()
+                    _, _, width, height = map(float, drawing.get("viewBox").split())
+                    self.assertAlmostEqual(int(image.get("width")) / int(image.get("height")),
+                                           width / height)
+
     def test_sitemap_and_structured_data_reflect_public_pages(self):
         urls = ET.parse(self.dist / "sitemap.xml").findall(".//{*}loc")
         expected = {DOMAIN + route for route, (key, _, _) in self.pages.items() if key != "404"}

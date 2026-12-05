@@ -1,6 +1,6 @@
 # ScaffoldServices.ca
 
-A local bilingual preview for the two services in the [project master prompt](ScaffoldServices-Codex-Master-Prompt.md). The identity review is at `/design/`. English starts at `/` and Canadian French at `/fr/`.
+A local bilingual preview for the two services in the [project master prompt](ScaffoldServices-Codex-Master-Prompt.md). Both languages use the approved Crossbrace identity. The original design studies are at `/design/`. English starts at `/` and Canadian French at `/fr/`.
 
 ## Run the preview
 
@@ -20,7 +20,7 @@ The build uses the Python standard library and self-hosted fonts. Photo processi
 - [site_data.py](site_data.py) holds the brand name, locale routes, page metadata, scope, descriptions and estimating answers.
 - [build.py](build.py) pre-renders the pages, sitemap, language alternates and structured data. [Public assets](public/assets/) provide styles, scripts, responsive illustrations and fonts.
 - [quote_flow.py](quote_flow.py) renders the localized form. [preview.py](preview.py) provides a server-validated local test receiver.
-- [Identity board](design/index.html) and [brand record](design/BRAND_GUIDE.md) preserve the editable concepts. [Media record](docs/MEDIA.md) documents the generated illustrations.
+- [Identity board](design/index.html) and [brand record](design/BRAND_GUIDE.md) document the five concepts and the approved Crossbrace artwork. [Media record](docs/MEDIA.md) documents the generated illustrations.
 - [Research and bilingual sitemap](docs/RESEARCH.md) records the five-competitor comparison, factual baseline, page purposes and prioritized opportunities.
 - [Project status](PROJECT_STATUS.md) records release constraints, decisions and verification.
 
@@ -42,4 +42,4 @@ The build output in `dist/` is a private review bundle, including the owner’s 
 
 Before release, choose the host and verify the domain, implement its server-side `POST /api/quote` adapter, configure a verified sender and private recipient, set provider credentials in the host’s secret store, and establish private attachment storage, access and retention. The preview validates these payloads with a local receiver. `python3 preview.py --mode production` serves local pages and returns HTTP 503 for quote submissions, including when the local test receiver would otherwise be available.
 
-Prepare a separate release build after brand selection. Exclude the owner board and raw media, set up HTTPS and clean directory routes, preserve real 404 statuses and language-specific responses, confirm the final canonical origin, and update the preview-only form, receipt and privacy copy to describe the verified production flow. Recheck real delivery and attachment retrieval against an authorized test recipient before enabling customer intake. Change indexing controls only in the authorized public release. DNS, mail routing, publication and search submissions require separate owner authorization.
+Prepare a separate build for an authorized production release. Exclude the owner board and raw media, set up HTTPS and clean directory routes, preserve real 404 statuses and language-specific responses, confirm the final canonical origin, and update the preview-only form, receipt and privacy copy to describe the verified production flow. Recheck real delivery and attachment retrieval against an authorized test recipient before enabling customer intake. Change indexing controls only in the authorized public release. DNS, mail routing, publication and search submissions require separate owner authorization.
