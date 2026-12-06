@@ -26,18 +26,11 @@
   min-height: 2.75rem;
   padding: .5rem 1rem;
   border: 1px solid var(--ink);
-  border-radius: 999px;
   color: var(--ink);
   font-size: .81rem;
   font-weight: 650;
   line-height: 1.25;
   text-decoration: none;
-}
-
-.scope-jump a:hover,
-.scope-jump a:focus-visible {
-  background: var(--ink);
-  color: #fff;
 }
 
 .scope-group {
@@ -169,14 +162,15 @@
   justify-content: center;
   min-height: 2.95rem;
   padding: .65rem 1.25rem;
-  border-radius: 999px;
   color: #fff;
   background: var(--ink);
   text-decoration: none;
 }
 
-.example-actions .textlink:first-child:hover {
-  text-decoration: underline;
+.scope-jump a:is(:hover, :focus-visible),
+.example-actions .textlink:first-child:is(:hover, :focus-visible) {
+  color: var(--ink);
+  background: var(--orange);
 }
 
 .package-intro h1 {

@@ -59,7 +59,7 @@ PAGES = {
                ("Plan a scaffold rental with Ontario construction requirements, references for other Canadian jurisdictions and a downloadable safety guide.",
                 "Préparez une location d’échafaudage grâce aux exigences des chantiers ontariens, aux références pour les autres provinces et territoires et au guide à télécharger.")),
     "about": (("About Scaffold Services", "À propos de Scaffold Services"),
-              ("Scaffold Services is a Canadian brand. We coordinate commercial scaffold rentals for contractors and property managers across Canada.", "Scaffold Services est une marque créée au Canada. Nous coordonnons la location d’échafaudages commerciaux pour les entrepreneurs et les gestionnaires immobiliers partout au pays.")),
+              ("We coordinate commercial scaffold rentals for contractors and property managers across Canada.", "Nous coordonnons la location d’échafaudages commerciaux pour les entrepreneurs et les gestionnaires immobiliers partout au Canada.")),
     "quote": (("Request a scaffold quote", "Demander une soumission"),
               ("Describe your site, access needs and preferred timing. Add photos if available to request a scaffold estimate.", "Décrivez le chantier, les accès nécessaires et les dates souhaitées. Vous pouvez joindre des photos à votre demande de soumission.")),
     "privacy": (("Privacy and project photos", "Confidentialité et photos de chantier"),

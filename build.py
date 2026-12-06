@@ -276,7 +276,7 @@ class Page:
         faqs = ''.join(f'<details><summary>{q[self.i]}</summary><p>{a[self.i]}</p></details>' for q, a in FAQ)
         return f'''{panorama}<section class="home-selector" id="services" aria-labelledby="home-question"><div class="home-width">
 <div class="home-intro"><h2 id="home-question">{t("Where do you need access?", "Où faut-il un échafaudage?")}</h2>
-<p>{t("We rent commercial scaffolding across Canada. Our service includes delivery, installation, dismantling and pickup.", "Nous louons des échafaudages commerciaux partout au Canada. Notre service comprend la livraison, le montage, le démontage et la reprise.")}<br>{self.link("about", t("Proudly made in Canada", "Une marque fièrement créée au Canada"))}</p></div>
+<p>{t("We rent commercial scaffolding across Canada. Our service includes delivery, installation, dismantling and pickup.", "Nous louons des échafaudages commerciaux partout au Canada. Notre service comprend la livraison, le montage, le démontage et la reprise.")}</p></div>
 <div class="home-services">{"".join(cards)}</div></div></section>
 <section class="home-planning" aria-labelledby="home-planning-title"><div class="home-width home-planning-grid">
 <h2 id="home-planning-title">{t("Plan your rental.", "Préparez votre location.")}</h2>

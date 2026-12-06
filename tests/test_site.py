@@ -401,6 +401,9 @@ class BilingualSite(unittest.TestCase):
         for route, (key, index, root) in self.pages.items():
             with self.subTest(route=route):
                 footer = root.find(".//body/footer")
+                origin = ("Proudly made in Canada", "Une marque fièrement créée au Canada")[index]
+                self.assertEqual(footer.findtext(".//p[@class='footer-divider']"), origin)
+                self.assertEqual(ET.tostring(root, encoding="unicode").casefold().count(origin.casefold()), 1)
                 lettering = footer.find(".//img[@class='footer-lettering']")
                 self.assertEqual(lettering.get("src"), build.asset_url("brand/crossbrace-footer-type.svg"))
                 self.assertEqual(lettering.get("alt"), "")

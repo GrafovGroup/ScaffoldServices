@@ -33,6 +33,7 @@ body { line-height: 1.5; }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-underline-offset: .22em; }
 button, input, select, textarea { font: inherit; }
+button { border-radius: 0; }
 a, button, summary { touch-action: manipulation; }
 :focus-visible { outline: 3px solid #2675b9; outline-offset: 4px; }
 h1, h2, h3 {
@@ -68,6 +69,7 @@ p { max-width: 68ch; }
   border-bottom: 1px solid #464b46;
   background: #161917;
   color: #f4f3ed;
+  font-size: 120%;
 }
 .mast-inner {
   position: relative;
@@ -95,7 +97,8 @@ p { max-width: 68ch; }
   padding: 0;
   border: 0;
   color: inherit;
-  font: 600 .83rem/1.15 var(--body);
+  font: 600 .83em/1.15 var(--body);
+  text-transform: uppercase;
   text-decoration: none;
 }
 .utilities {
@@ -108,19 +111,21 @@ p { max-width: 68ch; }
 }
 .languages a { min-width: 2rem; }
 .languages a[aria-current], .menu-toggle { display: none; }
+.menu-toggle { background: transparent; cursor: pointer; }
 .utilities .nav-quote {
   padding-inline: 1.05rem;
-  background: #ff6d2a;
-  color: #21180f;
-  font-size: .89rem;
+  border-radius: 0;
+  background: var(--button-fill, #ff6d2a);
+  color: var(--button-ink, #21180f);
+  font-size: .89em;
   font-weight: 730;
   white-space: nowrap;
 }
-.utilities .nav-quote:hover { background: #ff8852; }
-.site-nav a:is(:hover, .current, [aria-current]), .languages a:hover, .menu-toggle:hover {
+.site-nav a:is(:hover, .current, [aria-current]), .languages a:hover {
   text-decoration: underline;
   text-underline-offset: .3em;
 }
+.site-nav a:is(:hover, :focus-visible), .languages a:is(:hover, :focus-visible) { color: var(--orange); }
 .mast :focus-visible { outline: 3px solid #ff995a; outline-offset: 2px; }
 .button {
   display: inline-flex;
@@ -130,9 +135,9 @@ p { max-width: 68ch; }
   min-height: 3.25rem;
   padding: .85rem 1.65rem;
   border: 1px solid var(--ink);
-  border-radius: 100vmax;
-  color: #fff;
-  background: var(--ink);
+  border-radius: 0;
+  color: var(--button-ink, var(--white));
+  background: var(--button-fill, var(--ink));
   font: 900 .8rem/1.2 var(--heading);
   letter-spacing: .005em;
   text-transform: uppercase;
@@ -140,7 +145,13 @@ p { max-width: 68ch; }
   text-decoration: none;
   cursor: pointer;
 }
-.button:hover { background: #333330; }
+.button:not(:disabled):is(:hover, :focus-visible),
+button:enabled:is(:hover, :focus-visible),
+.utilities .nav-quote:is(:hover, :focus-visible) {
+  background: var(--orange);
+  color: var(--ink);
+}
+.button:is(:hover, :focus-visible)::before { background: currentColor; }
 .eyebrow {
   display: flex;
   gap: .8rem;
@@ -202,7 +213,7 @@ p { max-width: 68ch; }
 .action-strip h2 { max-width: 23ch; }
 .action-strip .frame > div { min-width: 0; max-width: 100%; }
 .action-strip p { margin-top: 1rem; color: #d2d2ce; }
-.action-strip .button { flex: none; color: var(--ink); background: white; }
+.action-strip .button { flex: none; --button-ink: var(--ink); --button-fill: var(--white); }
 .business-phone { white-space: nowrap; }
 .site-footer { --footer-rule: #393939; padding-top: 1rem; color: #bcbcbc; background: var(--ink); }
 .footer-columns {
@@ -308,8 +319,6 @@ p { max-width: 68ch; }
     display: inline-flex;
     margin-left: auto;
     padding-inline: .4rem;
-    background: transparent;
-    cursor: pointer;
   }
   .enhanced .utilities { margin-left: 0; }
   .enhanced .site-nav {
@@ -327,15 +336,16 @@ p { max-width: 68ch; }
 }
 @media (max-width: 39rem) {
   .mast-inner { gap: .4rem; }
-  .mast .wordmark img { width: 8.5rem; }
-  .utilities { gap: .35rem; padding-left: .45rem; }
-  .menu-toggle, .languages a { font-size: .78rem; }
-  .utilities .nav-quote { padding-inline: .75rem; font-size: .82rem; }
+  .mast .wordmark { flex-shrink: 1; min-width: 0; }
+  .mast .wordmark img { width: min(8.5rem, 33vw); }
+  .utilities { gap: .35rem; padding-left: 0; border-left: 0; }
+  .menu-toggle, .languages a { font-size: .78em; }
+  .utilities .nav-quote { padding-inline: .75rem; font-size: .82em; }
 }
-@media (max-width: 22rem) {
+@media (max-width: 24rem) {
   .mast-inner { padding-inline: .5rem; gap: .15rem; }
   .enhanced .menu-toggle { padding-inline: .15rem; }
-  .utilities { gap: .12rem; padding-left: .15rem; }
+  .utilities { gap: .12rem; }
   .languages a { min-width: 1.75rem; }
   .utilities .nav-quote { padding-inline: .4rem; }
 }
