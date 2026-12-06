@@ -9,6 +9,7 @@ from offerings import OFFERINGS, package_quote_link
 def render_city(page):
     guide = CITY_PAGES[page.key]
     i = page.i
+    heading_attrs = ' class="compact-city-title"' if page.lang == "fr" and guide.get("compact_french_heading") else ""
     t = page.t
     city = escape(guide["city"])
     french_location = escape(guide.get("in_city_fr", "à " + city_name(guide, "fr")))
@@ -31,7 +32,7 @@ def render_city(page):
     for resource in (guide["resource"], *guide.get("additional_resources", ())):
         resources.append(f'<p>{escape(resource["body"][i])}</p><a class="textlink" href="{escape(resource["url"][i])}">{escape(resource["title"][i])}</a>')
     return f'''<section class="frame detail-hero city-hero"{context}>
-<div class="page-intro"><h1>{escape(guide["title"][i])}</h1><p>{escape(guide["intro"][i])}</p>{page.quote()}</div>
+<div class="page-intro"><h1{heading_attrs}>{escape(guide["title"][i])}</h1><p>{escape(guide["intro"][i])}</p>{page.quote()}</div>
 {page.photo(guide["asset"], hero=True)}</section>
 <section class="city-examples"><div class="frame">
 <h2>{t(f"Project examples in {city}", f"Exemples de projets {french_location}")}</h2>

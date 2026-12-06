@@ -19,6 +19,12 @@
   overflow-wrap: anywhere;
 }
 
+@media (max-width: 24rem) {
+  .city-hero .compact-city-title {
+    font-size: clamp(1.5rem, 7.5vw, 1.85rem);
+  }
+}
+
 .city-hero .page-intro p {
   grid-area: intro;
   color: var(--ink);
