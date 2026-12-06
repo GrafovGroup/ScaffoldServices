@@ -80,7 +80,7 @@
 @page { margin: 12mm 14mm; }
 @media print {
   html, body { background: #fff; color: #000; }
-  .mast, .skip, .crumb, body > footer, .visit-head .button, .visit-head noscript { display: none; }
+  .mast, .skip, .crumb, body > footer, .visit-head .button, .visit-head noscript, .visit-guide { display: none; }
   .visit-sheet { margin: 0; width: 100%; font: 10pt/1.25 Arial, sans-serif; }
   .visit-sheet h1, .visit-sheet h2 { color: #000; text-wrap: wrap; }
   .visit-sheet h1 { max-width: none; font-size: 21pt; }

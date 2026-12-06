@@ -51,6 +51,7 @@ def render_checklist(page):
 <p>{t("Print this sheet to take on site. Record what you can see from the floor or ground and mark estimates as approximate.", "Imprimez cette fiche pour la visite. Notez ce que vous pouvez observer depuis le sol ou le plancher et indiquez les mesures approximatives.")}</p>
 <button id="visit-print" class="button" type="button" hidden>{t("Print checklist", "Imprimer la liste")}</button>
 <noscript><p>{t("Use your browser’s Print command to print this sheet.", "Utilisez la commande Imprimer de votre navigateur pour imprimer cette fiche.")}</p></noscript>
+<p class="visit-guide">{page.link("safety", t("Read the scaffold safety guide before the visit", "Consulter le guide de sécurité avant la visite"), "textlink")}</p>
 </header>
 <div class="visit-body">
 <section><h2>{t("Project and timing", "Projet et horaire")}</h2>

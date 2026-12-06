@@ -5,7 +5,7 @@ import json
 from assets import asset_url
 from city_content import quote_city_locations
 from offerings import OFFERINGS
-from site_data import FORMSPREE_ENDPOINT, QUOTE_EMAIL, RELEASE_PAGES, ROUTES
+from site_data import FORMSPREE_ENDPOINT, PHONE_DISPLAY, PHONE_E164, QUOTE_EMAIL, RELEASE_PAGES, ROUTES
 
 
 def render_quote(lang, release_candidate=False):
@@ -93,7 +93,8 @@ def render_quote(lang, release_candidate=False):
   <div class="q-layout">
     <form id="quote-form" method="post" enctype="multipart/form-data" {form_attributes} data-locale="{locale}" data-city-locations="{escape(json.dumps(city_locations))}">
       <input type="hidden" name="locale" value="{locale}">{provider_language}
-      <p class="q-required-guide">{t("To request a quote, enter your name, an email or phone number, the city or postal code, and a short description. All other details are optional.", "Pour demander une soumission, indiquez votre nom, un courriel ou un numéro de téléphone, la ville ou le code postal et une courte description. Les autres renseignements sont facultatifs.")}</p>
+      <p class="q-required-guide">{t("To request a quote, enter your name, an email or phone number, the city or postal code, and a short description. All other details are optional.", "Pour demander une soumission, indiquez votre nom, un courriel ou un numéro de téléphone, la ville ou le code postal et une courte description. Les autres renseignements sont facultatifs.")}
+        {t("To discuss your project,", "Pour discuter de votre projet,")} <a class="business-phone" href="tel:{PHONE_E164}">{t("call", "appelez le")} {PHONE_DISPLAY}</a>.</p>
       <div id="q-alert" class="q-alert" role="alert" tabindex="-1" hidden></div>
       <fieldset>
         <legend>{t("Your project", "Votre projet")}</legend>

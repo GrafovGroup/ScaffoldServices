@@ -4,6 +4,17 @@ from offerings import OFFERINGS
 
 BRAND = "Scaffold Services"
 DOMAIN = "https://scaffoldservices.ca"
+PARENT_COMPANY = "High Intent Inc."
+DIVISION_DISCLOSURE = f"ScaffoldingServices.ca - division of {PARENT_COMPANY}"
+PHONE_DISPLAY = "(833) 696 - 9996"
+PHONE_E164 = "+18336969996"
+MAILING_ADDRESS = {
+    "streetAddress": "200 Green Lane East, Unit 5, PMB # 222",
+    "addressLocality": "East Gwillimbury",
+    "addressRegion": "ON",
+    "postalCode": "L9N 0V2",
+    "addressCountry": "CA",
+}
 QUOTE_EMAIL = "info@scaffoldservices.ca"
 FORMSPREE_ENDPOINT = "https://formspree.io/f/xoewqdng"
 CONFIRMED_AREAS = ()
@@ -20,6 +31,7 @@ ROUTES = {
     "catalogue": ("/services/access-packages/", "/fr/services/forfaits-acces/"),
     "checklist": ("/site-visit-checklist/", "/fr/liste-de-visite-de-chantier/"),
     "worksheet": ("/quote-comparison-worksheet/", "/fr/grille-comparative-des-soumissions/"),
+    "safety": ("/scaffold-safety-ontario-canada/", "/fr/securite-echafaudages-ontario-canada/"),
     "examples": ("/project-examples/", "/fr/exemples-de-projets/"),
     "about": ("/about/", "/fr/a-propos/"),
     "quote": ("/quote/", "/fr/soumission/"),
@@ -51,6 +63,9 @@ PAGES = {
     "worksheet": (("Scaffolding quote comparison worksheet", "Grille comparative des soumissions d’échafaudage"),
                   ("Print a side-by-side worksheet to compare two scaffold quotes, from delivery and rental dates to dismantling, exclusions and total cost.",
                    "Imprimez cette grille pour comparer deux soumissions d’échafaudage, de la livraison au démontage, y compris la durée de location, les exclusions et le prix total.")),
+    "safety": (("Scaffold safety in Ontario and Canada", "Sécurité des échafaudages en Ontario et au Canada"),
+               ("Plan a scaffold rental with Ontario construction requirements, references for other Canadian jurisdictions and a downloadable safety guide.",
+                "Préparez une location d’échafaudage grâce aux exigences des chantiers ontariens, aux références pour les autres provinces et territoires et au guide à télécharger.")),
     "about": (("About Scaffold Services", "À propos de Scaffold Services"),
               ("See how Scaffold Services reviews the scope, coordinates the rental and agrees a delivery and removal schedule with you.", "Découvrez comment nous étudions les besoins, coordonnons la location et convenons avec vous des dates de livraison et de démontage.")),
     "quote": (("Request a scaffold quote", "Demander une soumission"),

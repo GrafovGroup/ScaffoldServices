@@ -11,9 +11,13 @@ from xml.etree import ElementTree as ET
 from assets import asset_url
 from city_content import CITY_PAGES, city_name
 from city_landing import render_city
-from site_data import BRAND, DOMAIN, FAQ, LANGUAGES, PAGES, PROCESS, QUOTE_EMAIL, RELEASE_PAGES, ROUTES, SERVICES
+from site_data import (
+    BRAND, DIVISION_DISCLOSURE, DOMAIN, FAQ, LANGUAGES, MAILING_ADDRESS, PAGES, PARENT_COMPANY,
+    PHONE_DISPLAY, PHONE_E164, PROCESS, QUOTE_EMAIL, RELEASE_PAGES, ROUTES, SERVICES,
+)
 from quote_flow import render_quote
 from quote_worksheet import render_quote_worksheet
+from safety_guide import render_safety_guide, safety_article
 from site_checklist import render_checklist
 from geography import render_area, render_ontario
 from offerings import OFFERINGS, package_quote_url, render_catalogue, render_examples, render_package, render_related
@@ -117,9 +121,14 @@ class Page:
         links = (self.link("services", "Services"), self.link("catalogue", self.t("Access packages", "Forfaits d’accès")),
                  self.link("examples", self.t("Project examples", "Exemples de projets")),
                  self.link("buyers", self.t("Contractors & property managers", "Entrepreneurs et gestionnaires")),
+                 self.link("safety", self.t("Scaffold safety", "Sécurité des échafaudages")),
                  self.link("ontario", "Ontario"), self.link("area", self.t("Service area", "Territoire desservi")),
                  self.link("about", self.t("About", "À propos")), self.link("privacy", self.t("Privacy", "Confidentialité")))
-        return f'''<footer><div class="frame footer-row"><div>{self.wordmark()}<p>ScaffoldServices.ca</p></div>
+        return f'''<footer><div class="frame footer-row"><div>{self.wordmark()}<p lang="en">{DIVISION_DISCLOSURE}</p>
+<address><a class="business-phone" href="tel:{PHONE_E164}">{self.t("Call", "Appelez le")} {PHONE_DISPLAY}</a>
+<div class="footer-mail"><strong>{self.t("Mailing address", "Adresse postale")}</strong><br>
+{MAILING_ADDRESS["streetAddress"]}<br>
+{MAILING_ADDRESS["addressLocality"]}, {MAILING_ADDRESS["addressRegion"]} {MAILING_ADDRESS["postalCode"]}</div></address></div>
 <nav aria-label="{self.t("Footer","Pied de page")}">{"".join(links)}</nav></div></footer>'''
 
     def service_cards(self):
@@ -231,7 +240,7 @@ class Page:
         return f'''<section class="detail-hero frame"><div>{self.intro()}<p>{ex}</p>{self.quote(self.key)}</div>{self.photo("facade" if exterior else "interior",True)}</section>
 <section class="frame text-grid"><div><h2>{self.t("What to include","Renseignements à fournir")}</h2><ul>{body}</ul>{self.link("checklist", style="textlink")}</div><div><h2>{self.t("What affects the quote","Ce qui influence le prix")}</h2><p>{self.t("Transport depends on the delivery location and unloading route. Erection and dismantling depend on the access layout and the time available on site. Rental duration is listed separately. If the job runs longer, ask us to review the extension and pickup date.","Le transport dépend du lieu de livraison et du trajet de déchargement. Le montage et le démontage dépendent de la configuration et des heures d’accès. La durée de location est indiquée séparément. Si les travaux se prolongent, nous révisons avec vous la durée et la date de reprise.")}</p></div></section>
 {render_related(self,self.key)}
-<section class="frame reading"><h2>{self.t("What happens next","Après votre demande")}</h2><p>{self.t("We check the site details and crew availability, follow up on open questions and prepare a written scope. Your trade carries out the repair or maintenance. Installation dates are agreed after you review the quote.","Nous vérifions les détails et la disponibilité de l’équipe, précisons les points en suspens et préparons une soumission écrite. Votre entrepreneur effectue la réparation ou l’entretien. Nous convenons des dates de montage après l’examen de la soumission.")}</p>{self.quote(self.key)}</section>'''
+<section class="frame reading"><h2>{self.t("What happens next","Après votre demande")}</h2><p>{self.t("We check the site details and crew availability, follow up on open questions and prepare a written scope. Your trade carries out the repair or maintenance. Installation dates are agreed after you review the quote.","Nous vérifions les détails et la disponibilité de l’équipe, précisons les points en suspens et préparons une soumission écrite. Votre entrepreneur effectue la réparation ou l’entretien. Nous convenons des dates de montage après l’examen de la soumission.")}</p><p>{self.link("safety", self.t("Review scaffold safety requirements before booking", "Consulter les exigences de sécurité avant de réserver"), "textlink")}</p>{self.quote(self.key)}</section>'''
 
     def buyers(self):
         groups = [
@@ -249,6 +258,7 @@ class Page:
                              "https://www.ontario.ca/fr/page/dangers-dans-le-secteur-de-la-construction")
         resources = f'''<section class="frame reading" aria-labelledby="buyer-resources">
 <h2 id="buyer-resources">{t("Site planning resources", "Ressources pour préparer le chantier")}</h2>
+<p>{self.link("safety", style="textlink")}<br>{t("Check which rules apply to your project and download the guide to use at your next site meeting.", "Vérifiez les règles applicables à votre projet et téléchargez le guide pour votre prochaine réunion de chantier.")}</p>
 <p>{self.link("checklist", style="textlink")}<br>{t("Take this sheet on site to record the unloading route, entrances, working hours and views the estimator needs.", "Apportez cette fiche sur place pour noter le trajet de déchargement, les entrées, les heures de travail et les photos utiles à l’estimation.")}</p>
 <p>{self.link("worksheet", style="textlink")}<br>{t("Print the worksheet when you have two written quotes. Compare what each supplier includes, when extra charges apply and who arranges pickup.", "Imprimez la grille lorsque vous avez deux soumissions. Comparez ce que chaque fournisseur inclut, les frais supplémentaires possibles et qui organise la reprise du matériel.")}</p>
 <p>{self.link("catalogue", t("Installed scaffold options", "Options d’échafaudage avec montage"), "textlink")}<br>{t("Compare access for a single storefront bay, a longer façade or a work area inside the building.", "Comparez les options pour une seule vitrine, une longue façade ou une zone de travail à l’intérieur.")}</p>
@@ -290,11 +300,14 @@ class Page:
             return render_checklist(self)
         if self.key == "worksheet":
             return render_quote_worksheet(self)
+        if self.key == "safety":
+            return render_safety_guide(self)
         if self.key == "services":
             resources = (
                 self.link("catalogue", self.t("Compare access packages and equipment", "Comparer les forfaits d’accès et le matériel"), "textlink"),
                 self.link("examples", self.t("Browse project examples", "Consulter les exemples de projets"), "textlink"),
                 self.link("checklist", style="textlink"),
+                self.link("safety", style="textlink"),
             )
             return '<section class="frame service-index">'+self.intro()+self.service_cards()+'<div class="service-resources">'+''.join(resources)+'</div></section>'+self.steps()+self.cta()
         if self.key == "about":
@@ -322,10 +335,13 @@ class Page:
         if self.key != "404":
             meta = f'<link rel="canonical" href="{canonical}">'+''.join(f'<link rel="alternate" hreflang="{LANGUAGES[code]}" href="{DOMAIN}{path}">' for code,path in zip(LANGUAGES,ROUTES[self.key]))
             org = {"@type":"Organization","@id":DOMAIN+"/#organization","name":BRAND,"url":DOMAIN+"/",
-                   "logo": DOMAIN + "/assets/brand/crossbrace.png"}
+                   "logo": DOMAIN + "/assets/brand/crossbrace.png", "telephone": PHONE_E164,
+                   "parentOrganization": {"@type": "Organization", "name": PARENT_COMPANY,
+                                          "address": {"@type": "PostalAddress", "name": self.t("Mailing address", "Adresse postale"),
+                                                      **MAILING_ADDRESS}}}
             graph = [org]
             if self.key != "home":
-                parents = {"ontario": "area", "catalogue": "services", "checklist": "services", "worksheet": "buyers", **dict.fromkeys(SERVICES, "services"), **dict.fromkeys(CITY_PAGES, "ontario")}
+                parents = {"ontario": "area", "catalogue": "services", "checklist": "services", "worksheet": "buyers", "safety": "buyers", **dict.fromkeys(SERVICES, "services"), **dict.fromkeys(CITY_PAGES, "ontario")}
                 parents.update(dict.fromkeys(OFFERINGS, "catalogue"))
                 parts = [self.key]
                 while parts[0] in parents:
@@ -339,6 +355,8 @@ class Page:
                 crumb = '<nav class="crumb frame" aria-label="'+self.t("Breadcrumb","Fil d’Ariane")+'">'+'<span aria-hidden="true">/</span>'.join(self.link(k,label) if k!=self.key else f'<span aria-current="page">{label}</span>' for k,label in zip(parts,labels))+'</nav>'
             if self.key in SERVICES or self.key in OFFERINGS:
                 graph.append({"@type":"Service","name":self.title(self.key),"provider":{"@id":org["@id"]},"url":canonical})
+            if self.key == "safety":
+                graph.append(safety_article(self, org["@id"]))
             if self.key in CITY_PAGES:
                 guide = CITY_PAGES[self.key]
                 cities = [{"@type": "City", "name": name} for name in guide.get("municipalities", (city_name(guide, self.lang),))]
@@ -359,6 +377,8 @@ class Page:
             scoped_css = "checklist.css"
         elif self.key == "worksheet":
             scoped_css = "quote-worksheet.css"
+        elif self.key == "safety":
+            scoped_css = "safety-guide.css"
         elif self.key in (*SERVICES, "catalogue", "examples") or self.key in OFFERINGS:
             scoped_css = "offerings.css"
         if scoped_css:

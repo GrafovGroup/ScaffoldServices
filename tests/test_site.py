@@ -246,7 +246,7 @@ class BilingualSite(unittest.TestCase):
             with self.subTest(route=route):
                 images = root.findall(".//main//img")
                 meta = {el.get("property"): el.get("content") for el in root.findall("head/meta[@property]")}
-                if key in {"checklist", "worksheet", "quote", "privacy", "404"}:
+                if key in {"checklist", "worksheet", "safety", "quote", "privacy", "404"}:
                     self.assertFalse(images)
                     self.assertEqual(meta["og:image"], DOMAIN + "/assets/brand/social.png")
                     continue
@@ -340,6 +340,32 @@ class BilingualSite(unittest.TestCase):
                 for row in rows:
                     self.assertIsNotNone(row.find("th[@scope='row']"))
                     self.assertEqual(len(row.findall("td")), 2)
+
+    def test_safety_guides_link_to_their_edition_and_cite_each_topic(self):
+        for i, route in enumerate(ROUTES["safety"]):
+            with self.subTest(route=route):
+                guide = self.pages[route][2]
+                pdf = guide.find(".//article//a[@download]")
+                expected = ("/resources/scaffold-safety-ontario-canada.pdf",
+                            "/resources/securite-echafaudages-ontario-canada.pdf")[i]
+                self.assertEqual(pdf.get("href"), expected)
+                self.assertTrue((self.dist / expected.lstrip("/")).read_bytes().startswith(b"%PDF-"))
+                sources = guide.findall(".//ol[@class='guide-sources']/li/a")
+                cited = guide.findall(".//span[@class='guide-cites']/a")
+                self.assertTrue(cited)
+                self.assertEqual({a.get("href") for a in sources}, {a.get("href") for a in cited})
+                for parent in ("buyers", "services", "exterior", "interior", "checklist", "ontario"):
+                    self.assertIsNotNone(self.pages[ROUTES[parent][i]][2].find(f".//main//a[@href='{route}']"))
+
+    def test_footer_contains_division_phone_and_mailing_address(self):
+        for route, (_, _, root) in self.pages.items():
+            with self.subTest(route=route):
+                footer = root.find(".//body/footer")
+                copy = " ".join(visitor_text(footer).split())
+                self.assertIn("ScaffoldingServices.ca - division of High Intent Inc.", copy)
+                for address in ("200 Green Lane East", "Unit 5", "PMB # 222", "East Gwillimbury", "L9N 0V2"):
+                    self.assertIn(address, copy)
+                self.assertIsNotNone(footer.find(".//a[@href='tel:+18336969996']"))
 
     def test_catalogue_links_to_localized_package_pages_with_quote_context(self):
         for index, catalogue_route in enumerate(ROUTES["catalogue"]):

@@ -209,6 +209,10 @@ footer { color: var(--paper); background: var(--ink); }
 .footer-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; padding-block: 3rem; border-top: 1px solid #464642; }
 .footer-row .wordmark img { width: 11rem; }
 .footer-row p { font-size: .8rem; margin-top: 1rem; color: #c7c7c1; }
+.footer-row address { margin-top: .85rem; font-size: .91rem; font-style: normal; }
+.business-phone { white-space: nowrap; }
+.footer-row .business-phone { display: inline-block; padding-block: .3rem; font-weight: 600; }
+.footer-mail { margin-top: .65rem; color: #d8d8d3; }
 .footer-row nav { display: grid; grid-template-columns: repeat(2,auto); gap: .75rem 2.5rem; }
 .crumb { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .5rem; padding-top: 2.4rem; font-size: .8rem; color: var(--sub); }
 .crumb > a:first-child::before { content: ""; display: inline-block; width: .43rem; height: .43rem; margin-right: .7rem; border-radius: 50%; background: var(--orange); }

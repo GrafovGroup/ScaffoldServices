@@ -158,4 +158,5 @@ def render_ontario(page):
 <section class="frame geo-section"><h2>{t("If the work reaches the street", "Si les travaux empiètent sur la voie publique")}</h2>
 <p>{t("Share the municipality, the space involved and any existing permit reference. These city resources can help the building owner or contractor check the local process.", "Indiquez la municipalité, l’espace concerné et le numéro du permis si vous en avez un. Ces ressources municipales aident le propriétaire ou l’entrepreneur à vérifier la démarche locale.")}</p>
 <div class="geo-region-grid">{"".join(sources)}</div>
+<p>{page.link("safety", t("Review Ontario scaffold safety requirements", "Consulter les exigences de sécurité des échafaudages en Ontario"), "textlink")}</p>
 {page.link("area", t("Find a project city elsewhere in Canada", "Trouver une ville ailleurs au Canada"), "textlink")}</section>'''
