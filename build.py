@@ -83,7 +83,7 @@ class Page:
         return (f'<a class="wordmark" href="{self.url("home")}" aria-label="{label}">'
                 f'<img src="{asset_url(artwork)}" width="389" height="89" alt="{BRAND}"></a>')
 
-    def photo(self, asset, hero=False):
+    def photo(self, asset, hero=False, panorama=False):
         if self.key in CITY_PAGES:
             slot = f"{self.key}-guide"
         elif asset == f"package-{self.key}":
@@ -102,7 +102,11 @@ class Page:
         base = f'/assets/scenes/{scene}'
         loading = 'fetchpriority="high" loading="eager"' if hero else 'loading="lazy"'
         sizes = "(max-width: 760px) 100vw, (max-width: 1250px) 65vw, 830px" if hero else "(max-width: 760px) 100vw, (max-width: 1250px) 50vw, 600px"
-        return f'<figure class="photo {asset}"><img src="{base}.webp" srcset="{base}-720.webp 720w, {base}.webp 1440w" sizes="{sizes}" {loading} width="1440" height="960" alt="{escape(label, quote=True)}"></figure>'
+        classes = f"photo {asset}"
+        if panorama:
+            sizes = "100vw"
+            classes += " panorama-photo"
+        return f'<figure class="{classes}"><img src="{base}.webp" srcset="{base}-720.webp 720w, {base}.webp 1440w" sizes="{sizes}" {loading} width="1440" height="960" alt="{escape(label, quote=True)}"></figure>'
 
     def header(self):
         locales = [f'<a lang="{code}-CA" hreflang="{code}-CA" data-locale-switch href="{ROUTES[self.key][j]}"' +
@@ -193,10 +197,39 @@ class Page:
     def cta(self):
         return f'<section class="action-strip"><div class="frame"><h2>{self.t("Tell us what you need to reach.","Qu’avez-vous besoin d’atteindre?")}</h2>{self.quote()}</div></section>'
 
+    def panorama(self):
+        t = self.t
+        photo = self.photo(t("storefront", "facade"), hero=True, panorama=True)
+        packages = (
+            ("glazing-bay", t("Storefront glazing", "Vitrines"),
+             '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M10 9v11"/>'),
+            ("masonry-repointing", t("Masonry access", "Maçonnerie"),
+             '<rect x="2" y="5" width="20" height="14" rx="1"/><path d="M2 12h20M8 5v7m7 0v7"/>'),
+            ("atrium-lighting", t("Atrium lighting", "Éclairage d’atrium"),
+             '<path d="M9 17c0-3-3.5-4-3.5-8a6.5 6.5 0 0 1 13 0c0 4-3.5 5-3.5 8zM9.5 20h5m-4 2h3"/>'),
+            ("stairwell-painting", t("Stairwell painting", "Cages d’escalier"),
+             '<rect x="3" y="3" width="14" height="6" rx="1.5"/><path d="M17 6h3v6l-8 2v2"/><rect x="10" y="16" width="4" height="6" rx="1"/>'),
+        )
+        links = ''.join(
+            f'<a href="{self.url(slug)}"><span class="panorama-icon"><svg aria-hidden="true" viewBox="0 0 24 24" '
+            f'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{icon}</svg></span><span>{label}</span></a>'
+            for slug, label, icon in packages
+        )
+        return f'''<section class="panorama-hero" aria-labelledby="panorama-title">{photo}
+<div class="home-width panorama-inner"><div class="panorama-copy">
+<p class="panorama-kicker">{t("Commercial rental · Canada", "Location commerciale · Canada")}</p>
+<h1 id="panorama-title"><span class="panorama-line">{t("Scaffold access", "Un échafaudage")}</span>
+<span class="panorama-line">{t("for storefronts", "pour vos façades")}</span>
+<em class="panorama-line">{t("and interiors.", "et vos intérieurs.")}</em></h1>
+<p class="panorama-lede">{t("From delivery to dismantling, we plan access around your trade and the doors that need to stay open.", "De la livraison au démontage, nous planifions l’accès selon vos travaux et les entrées à garder ouvertes.")}</p>
+{self.quote()}</div>
+<nav class="panorama-scopes" aria-label="{t("Access packages", "Forfaits d’accès")}">{links}</nav></div></section>'''
+
     def home(self):
         t = self.t
+        panorama = self.panorama()
         services = (
-            ("exterior", "facade", t("Exterior access", "Accès extérieur"),
+            ("exterior", t("facade", "exterior-service"), t("Exterior access", "Accès extérieur"),
              t("Reach a storefront or low-rise façade while planning around entrances and deliveries.",
                "Accédez à une devanture ou à une façade de faible hauteur en tenant compte des entrées et des livraisons."),
              (("glazing-bay", t("Storefront glazing", "Vitrines")),
@@ -213,8 +246,8 @@ class Page:
         for key, asset, label, summary, tasks in services:
             task_links = "".join(f"<li>{self.link(slug, task)}</li>" for slug, task in tasks)
             cards.append(f'''<div class="home-service-choice"><a class="home-service" href="{self.url(key)}" aria-labelledby="home-{key}" aria-describedby="home-{key}-summary">
-{self.photo(asset, hero=key == "exterior")}
-<div class="home-service-caption"><h2 id="home-{key}">{label}</h2><p id="home-{key}-summary">{summary}</p></div></a>
+{self.photo(asset)}
+<div class="home-service-caption"><h3 id="home-{key}">{label}</h3><p id="home-{key}-summary">{summary}</p></div></a>
 <ul class="home-service-tasks" aria-labelledby="home-{key}">{task_links}</ul></div>''')
         resources = (
             ("catalogue", t("Compare access packages", "Comparer les forfaits"),
@@ -228,7 +261,7 @@ class Page:
         )
         links = ''.join(f'<li><a href="{self.url(key)}"><strong>{label}</strong><span>{summary}</span></a></li>'
                         for key, label, summary in resources)
-        planning_photo = self.photo("storefront")
+        planning_photo = self.photo(t("planning", "storefront"))
         examples = (
             ("glazing-bay", t("Upper windows of a Toronto shop", "Vitrines en hauteur à Toronto"),
              t("A glazier needs two days to replace two panes while customers use the adjoining entrance.",
@@ -242,8 +275,8 @@ class Page:
             stories.append(f'''<a class="home-project" href="{self.url("examples")}#{asset}" aria-labelledby="home-{asset}">
 {self.photo(asset)}<div><h3 id="home-{asset}">{label}</h3><p>{summary}</p></div></a>''')
         faqs = ''.join(f'<details><summary>{q[self.i]}</summary><p>{a[self.i]}</p></details>' for q, a in FAQ)
-        return f'''<section class="home-selector" id="services" aria-labelledby="home-question"><div class="home-width">
-<div class="home-intro"><h1 id="home-question">{t("Where do you need access?", "Où faut-il un échafaudage?")}</h1>
+        return f'''{panorama}<section class="home-selector" id="services" aria-labelledby="home-question"><div class="home-width">
+<div class="home-intro"><h2 id="home-question">{t("Where do you need access?", "Où faut-il un échafaudage?")}</h2>
 <p>{t("We rent commercial scaffolding across Canada. Our service includes delivery, installation, dismantling and pickup.", "Nous louons des échafaudages commerciaux partout au Canada. Notre service comprend la livraison, le montage, le démontage et la reprise.")}<br>{self.link("about", t("Proudly made in Canada", "Une marque fièrement créée au Canada"))}</p></div>
 <div class="home-services">{"".join(cards)}</div></div></section>
 <section class="home-planning" aria-labelledby="home-planning-title"><div class="home-width home-planning-grid">
@@ -428,13 +461,15 @@ class Page:
             scoped_css += f'<link rel="stylesheet" href="{asset_url("examples.css")}">'
         robots = "index,follow" if self.release_candidate and self.key not in SEARCH_EXCLUDED else "noindex,nofollow"
         referrer = "strict-origin-when-cross-origin" if self.release_candidate and self.key == "quote" else "no-referrer"
+        body_class = ' class="panorama-home"' if self.key == "home" else ''
+        home_script = f'<script src="{asset_url("panorama.js")}" defer></script>' if self.key == "home" else ''
         return f'''<!doctype html>
 <html lang="{LANGUAGES[self.lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="{robots}"><meta name="referrer" content="{referrer}">
 <title>{title}</title><meta name="description" content="{desc}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:locale" content="{LANGUAGES[self.lang].replace('-','_')}"><meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{DOMAIN}{image}"><meta property="og:image:width" content="{width}"><meta property="og:image:height" content="{height}"><meta property="og:image:alt" content="{escape(alt, quote=True)}">{meta}
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{asset_url('site.css')}">{scoped_css}<link rel="preload" href="/assets/fonts/zalando-sans-expanded-900.woff2" as="font" type="font/woff2" crossorigin><script src="{asset_url('site.js')}" defer></script></head>
-<body>{self.header()}<main id="main" tabindex="-1">{crumb}{content}</main>{self.footer()}</body></html>'''
+<link rel="stylesheet" href="{asset_url('site.css')}">{scoped_css}<link rel="preload" href="/assets/fonts/zalando-sans-expanded-900.woff2" as="font" type="font/woff2" crossorigin><script src="{asset_url('site.js')}" defer></script>{home_script}</head>
+<body{body_class}>{self.header()}<main id="main" tabindex="-1">{crumb}{content}</main>{self.footer()}</body></html>'''
 
 
 def add_sitemap_entry(sitemap, page):

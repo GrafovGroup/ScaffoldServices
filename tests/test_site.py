@@ -238,6 +238,29 @@ class BilingualSite(unittest.TestCase):
                     )
                     self.assertTrue(name.strip(), f"Link needs a descriptive name: {link.get('href')}")
 
+    def test_panorama_homepage_links_and_image_priority(self):
+        scopes = ("glazing-bay", "masonry-repointing", "atrium-lighting", "stairwell-painting")
+        for index, route in enumerate(ROUTES["home"]):
+            with self.subTest(route=route):
+                root = self.pages[route][2]
+                hero = root.find(".//main/section")
+                self.assertEqual(hero.get("class"), "panorama-hero")
+                self.assertEqual(root.findall(".//h1"), hero.findall(".//h1"))
+                self.assertEqual(len(hero.findall(".//h1")), 1)
+                first_image = hero.find("figure/img")
+                self.assertEqual(first_image.get("sizes"), "100vw")
+                self.assertEqual(first_image.get("loading"), "eager")
+                self.assertEqual(root.findall(".//img[@fetchpriority='high']"), [first_image])
+                self.assertEqual([a.get("href") for a in hero.findall(".//nav/a")],
+                                 [ROUTES[key][index] for key in scopes])
+                quote = ROUTES["quote"][index]
+                self.assertEqual(hero.find(".//a[@class='button primary']").get("href"), quote)
+                self.assertEqual(root.find(".//header//div[@class='utilities']/a").get("href"), quote)
+                self.assertIsNone(root.find(".//nav[@id='site-navigation']//a[@href='%s']" % quote))
+                services = root.find(".//section[@id='services']")
+                self.assertEqual([a.get("href") for a in services.findall(".//a[@class='home-service']")],
+                                 [ROUTES[key][index] for key in ("exterior", "interior")])
+
     def test_localized_editorial_images_are_exclusive_responsive_and_shareable(self):
         descriptions = build.scene_descriptions()
         scenes = set()
