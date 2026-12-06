@@ -7,5 +7,6 @@ ASSETS = Path(__file__).resolve().parent / "public" / "assets"
 
 
 def asset_url(filename):
-    version = sha256((ASSETS / filename).read_bytes()).hexdigest()[:16]
-    return f"/assets/{filename}?v={version}"
+    source = ASSETS / filename
+    version = sha256(source.read_bytes()).hexdigest()[:16]
+    return f"/assets/{source.stem}.{version}{source.suffix}"

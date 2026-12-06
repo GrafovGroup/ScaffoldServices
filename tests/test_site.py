@@ -183,7 +183,9 @@ class BilingualSite(unittest.TestCase):
                             self.assertTrue(file.is_file())
                             if file.suffix in {".css", ".js"}:
                                 version = sha256(file.read_bytes()).hexdigest()[:16]
-                                self.assertEqual(parse_qs(url.query), {"v": [version]})
+                                self.assertTrue(file.stem.endswith("." + version))
+                                original = file.with_name(file.stem.rsplit(".", 1)[0] + file.suffix)
+                                self.assertEqual(original.read_bytes(), file.read_bytes())
 
     def test_crossbrace_lockups_keep_the_vector_proportions_in_both_languages(self):
         for route, (key, locale_index, root) in self.pages.items():

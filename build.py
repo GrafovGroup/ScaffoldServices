@@ -368,6 +368,9 @@ def build(release_candidate=False):
     with TemporaryDirectory(prefix="scaffold-build-",dir=ROOT) as tmp:
         stage = Path(tmp)
         shutil.copytree(ROOT / 'public', stage, dirs_exist_ok=True)
+        for source in (ROOT / "public" / "assets").iterdir():
+            if source.suffix in {".css", ".js"}:
+                shutil.copy2(source, stage / asset_url(source.name).lstrip("/"))
         if not release_candidate:
             shutil.copytree(ROOT / 'design', stage / 'design')
         namespaces = {"xmlns": "http://www.sitemaps.org/schemas/sitemap/0.9"}
