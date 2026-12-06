@@ -61,7 +61,9 @@ CENTRAL_EAST_GUIDES = {
     },
     "barrie": {
         "city": "Barrie",
-        "title": ("Commercial scaffolding in Barrie", "Échafaudages commerciaux à Barrie"),
+        "title": ("Commercial Scaffold Rental & Installation in Barrie",
+                  "Location d’échafaudages commerciaux avec montage à Barrie"),
+        "compact_french_heading": True,
         "description": (
             "Explore scaffold rental for Dunlop Street window work and an Allandale studio staircase. Request a Barrie quote with the work height and access details.",
             "Planifiez l’accès à une vitrine de la rue Dunlop ou à l’escalier d’un studio d’Allandale. Demandez une soumission pour votre chantier à Barrie.",
@@ -105,7 +107,9 @@ CENTRAL_EAST_GUIDES = {
     },
     "kingston": {
         "city": "Kingston",
-        "title": ("Commercial scaffolding in Kingston", "Échafaudages commerciaux à Kingston"),
+        "title": ("Commercial Scaffold Rental & Installation in Kingston",
+                  "Location d’échafaudages commerciaux avec montage à Kingston"),
+        "compact_french_heading": True,
         "description": (
             "Plan scaffold access for Princess Street masonry or a timber ceiling over café booths in Portsmouth Village. Request a quote for your Kingston project.",
             "Prévoyez l’accès à un mur de la rue Princess ou au plafond en bois d’un café de Portsmouth Village. Demandez une soumission pour votre chantier à Kingston.",
