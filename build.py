@@ -91,6 +91,16 @@ class Page:
     def header(self):
         locales = [f'<a lang="{code}-CA" hreflang="{code}-CA" data-locale-switch href="{ROUTES[self.key][j]}"' +
                    (' aria-current="true"' if self.i == j else '') + f'>{code.upper()}</a>' for j, code in enumerate(LANGUAGES)]
+        skip = f'<a class="skip" href="#main">{self.t("Skip to content","Aller au contenu")}</a>'
+        if self.key == "home":
+            return f'''{skip}
+<header class="mast home-mast"><div class="home-bar">
+{self.wordmark(dark_background=True)}
+<button class="menu-toggle home-menu" type="button" aria-controls="site-navigation" aria-expanded="false">Menu</button>
+<nav id="site-navigation" class="site-nav home-links" aria-label="{self.t("Main navigation","Navigation principale")}"><a href="#services">Services</a>{self.link("examples", self.t("Projects","Projets"))}{self.link("area", self.t("Service area","Territoire desservi"))}</nav>
+<div class="home-tools"><nav class="home-languages" aria-label="{self.t("Language","Langue")}">{''.join(locales)}</nav>
+<a class="home-quote nav-quote" href="{self.url("quote")}" aria-label="{self.t("Request a quote","Demander une soumission")}">{self.t("Get a quote","Soumission")}</a></div>
+</div></header>'''
         brand = self.wordmark()
         labels = {"home": self.t("Home", "Accueil"), "services": "Services", "examples": self.t("Projects", "Projets"), "area": self.t("Service area", "Territoire"), "about": self.t("About", "À propos")}
         active = {"catalogue": "services", "ontario": "area"}.get(self.key, self.key)
@@ -99,7 +109,7 @@ class Page:
         elif self.key in CITY_PAGES:
             active = "area"
         nav = ''.join(f'<a href="{self.url(k)}"'+(' aria-current="page"' if k == self.key else ' class="current"' if k == active else '')+f'>{v}</a>' for k,v in labels.items())
-        return f'''<a class="skip" href="#main">{self.t("Skip to content","Aller au contenu")}</a>
+        return f'''{skip}
 <div class="notice"><span>{self.t("Planning a scaffold rental in Ontario?", "Un projet d’échafaudage en Ontario?")}</span> {self.link("ontario",self.t("Find your city guide","Consultez le guide de votre ville"))}</div>
 <header class="mast"><div class="mast-inner"><div class="mast-brand">{brand}</div><nav id="site-navigation" class="site-nav" aria-label="{self.t("Main navigation","Navigation principale")}">{nav}</nav>
 <div class="utilities"><nav class="languages" aria-label="{self.t("Language","Langue")}">{locales[0]}<span aria-hidden="true">/</span>{locales[1]}</nav>
@@ -147,27 +157,57 @@ class Page:
         return f'<section class="action-strip"><div class="frame"><h2>{self.t("Tell us what you need to reach.","Qu’avez-vous besoin d’atteindre?")}</h2>{self.quote()}</div></section>'
 
     def home(self):
-        faqs = ''.join(f'<details><summary>{q[self.i]}</summary><p>{a[self.i]}</p></details>' for q,a in FAQ)
-        headline = self.t(("Commercial", "scaffolding", "inside & out"), ("Échafaudages", "intérieurs et", "extérieurs"))
-        facts = [
-            (self.t("Exterior", "Extérieur"), self.t("Storefronts & façades", "Devantures et façades")),
-            (self.t("Interior", "Intérieur"), self.t("Atriums & stairwells", "Atriums et escaliers")),
-            (self.t("Rental", "Location"), self.t("Setup to pickup", "Du montage à la reprise"))]
-        rows = ''.join(f'<div><dt>{label}</dt><dd>{value}</dd></div>' for label,value in facts)
-        return f'''<section class="home-hero frame">
-<div class="hero-meta"><p class="eyebrow">{self.t("Scaffold rental & installation", "Location et montage d’échafaudages")}</p><p class="hero-region">{self.t("Commercial projects · Ontario, Canada", "Projets commerciaux · Ontario, Canada")}</p></div>
-<h1><span>{headline[0]} </span><span>{headline[1]} </span><span>{headline[2]}<b>.</b></span></h1>
-<div class="hero-detail">{self.photo("storefront",True)}<div class="hero-panel">
-<p>{self.t("Rent scaffolding for the work above a shop entrance or high inside an atrium. We coordinate delivery, installation and removal around your site and schedule.", "Louez un échafaudage pour travailler au-dessus d’une devanture ou dans un atrium. Nous coordonnons la livraison, le montage et le démontage selon votre chantier et votre horaire.")}</p>
-<dl class="hero-facts">{rows}</dl>{self.quote()}</div></div></section>
-{self.steps()}
-<section class="frame services-block" id="services"><div class="section-heading"><h2>{self.t("Scaffolding services","Services d’échafaudage")}</h2>{self.link("services",self.t("Explore all services","Voir tous les services"),"textlink")}</div>{self.service_cards()}</section>
-<section class="frame example-feature">{self.photo("atrium-lighting")}<div><p class="eyebrow">{self.t("Project example · Ottawa", "Exemple de projet · Ottawa")}</p>
-<h2>{self.t("After hours in an Ottawa atrium","En soirée dans un atrium à Ottawa")}</h2>
-<p>{self.t("In this fictional scenario, an electrician needs to reach pendant lights before the lobby reopens. Two photos help scope the quote. One shows the fixtures overhead. The other shows the route from the service entrance.", "Dans ce scénario fictif, un électricien doit atteindre des luminaires suspendus avant la réouverture du hall. Pour préparer la soumission, il fournit une vue des luminaires et une autre du trajet depuis l’entrée de service.")}</p>
-{self.link("examples",self.t("Explore the project examples","Voir les exemples de projets"),"textlink")}</div></section>
-<section class="market-nav"><div class="frame"><div><p class="eyebrow">{self.t("Service area","Territoire desservi")}</p><h2>{self.t("Where is your project?", "Où se trouve votre chantier?")}</h2></div><div>{self.link("ontario",self.t("Find your Ontario city guide","Trouver votre guide en Ontario"),"textlink")}{self.link("area",self.t("Find another Canadian city","Trouver une autre ville canadienne"),"textlink")}</div></div></section>
-<section class="faq"><div class="frame faq-inner"><h2>{self.t("Before you request a quote","Avant de demander une soumission")}</h2><div>{faqs}</div></div></section>{self.cta()}'''
+        t = self.t
+        services = (
+            ("exterior", "facade", t("Exterior access", "Accès extérieur"),
+             t("Storefront glazing, brickwork and façade repairs.", "Vitrines, maçonnerie et réparations de façade.")),
+            ("interior", "interior", t("Interior access", "Accès intérieur"),
+             t("Atrium lighting, lobby ceilings and stairwells.", "Éclairage d’atrium, plafonds de hall et cages d’escalier.")),
+        )
+        cards = []
+        for key, asset, label, summary in services:
+            cards.append(f'''<a class="home-service" href="{self.url(key)}" aria-labelledby="home-{key}" aria-describedby="home-{key}-summary">
+{self.photo(asset, hero=key == "exterior")}
+<div class="home-service-caption"><h2 id="home-{key}">{label}</h2><p id="home-{key}-summary">{summary}</p></div></a>''')
+        resources = (
+            ("catalogue", t("Compare access packages", "Comparer les forfaits"),
+             t("Match the platform to the trade and the work area.", "Choisissez une configuration selon les travaux et la zone à atteindre.")),
+            ("ontario", t("Find your Ontario city", "Trouver ma ville en Ontario"),
+             t("Use local examples to plan entrances and deliveries.", "Planifiez les accès et les livraisons à partir d’exemples locaux.")),
+            ("area", t("Check another Canadian city", "Vérifier une autre ville au Canada"),
+             t("Check delivery and crew availability for your site.", "Vérifiez les disponibilités pour la livraison et le montage sur votre chantier.")),
+            ("buyers", t("Prepare your quote request", "Préparer ma demande"),
+             t("Gather site measurements, access hours and rental dates.", "Rassemblez les mesures, les heures d’accès et les dates de location souhaitées.")),
+        )
+        links = ''.join(f'<li><a href="{self.url(key)}"><strong>{label}</strong><span>{summary}</span></a></li>'
+                        for key, label, summary in resources)
+        planning_photo = self.photo("storefront")
+        examples = (
+            ("glazing-bay", t("Upper windows of a Toronto shop", "Vitrines en hauteur à Toronto"),
+             t("A glazier needs two days to replace two panes while customers use the adjoining entrance.",
+               "Un vitrier prévoit deux jours pour remplacer deux vitres. La clientèle continue d’utiliser l’entrée voisine.")),
+            ("atrium-lighting", t("After hours in an Ottawa atrium", "En soirée dans un atrium à Ottawa"),
+             t("An electrician needs to reach pendant lights above reception before the lobby reopens.",
+               "Un électricien doit atteindre les luminaires suspendus au-dessus de l’accueil avant la réouverture du hall.")),
+        )
+        stories = []
+        for asset, label, summary in examples:
+            stories.append(f'''<a class="home-project" href="{self.url("examples")}#{asset}" aria-labelledby="home-{asset}">
+{self.photo(asset)}<div><h3 id="home-{asset}">{label}</h3><p>{summary}</p></div></a>''')
+        faqs = ''.join(f'<details><summary>{q[self.i]}</summary><p>{a[self.i]}</p></details>' for q, a in FAQ)
+        return f'''<section class="home-selector" id="services" aria-labelledby="home-question"><div class="home-width">
+<div class="home-intro"><h1 id="home-question">{t("Where do you need access?", "Où faut-il un échafaudage?")}</h1>
+<p>{t("Commercial scaffold rental, from delivery and installation to dismantling and pickup.", "Location d’échafaudages commerciaux, de la livraison et du montage jusqu’au démontage et à la reprise.")}</p></div>
+<div class="home-services">{"".join(cards)}</div></div></section>
+<section class="home-planning" aria-labelledby="home-planning-title"><div class="home-width home-planning-grid">
+<h2 id="home-planning-title">{t("Plan your rental.", "Préparez votre location.")}</h2>
+<ul class="home-resources">{links}</ul>{planning_photo}</div></section>
+<section class="home-examples" aria-labelledby="home-examples-title"><div class="home-width">
+<div class="home-examples-intro"><div><h2 id="home-examples-title">{t("Project examples", "Exemples de projets")}</h2>
+<p>{t("These fictional projects show how opening hours and the delivery route shape a scaffold request.", "Ces projets fictifs montrent comment les heures d’ouverture et le trajet de livraison influencent la demande de soumission.")}</p></div>
+{self.link("examples", t("See all project examples", "Voir tous les exemples"), "textlink")}</div>
+<div class="home-projects">{"".join(stories)}</div></div></section>
+<section class="faq"><div class="home-width faq-inner"><h2>{t("Before you request a quote", "Avant de demander une soumission")}</h2><div>{faqs}</div></div></section>{self.cta()}'''
 
     def intro(self, key=None):
         key = key or self.key
@@ -296,6 +336,8 @@ class Page:
         scoped_css = '<link rel="stylesheet" href="/assets/offerings.css">' if self.key in (*SERVICES, "catalogue", "examples") or self.key in OFFERINGS else ""
         if self.key in CITY_PAGES:
             scoped_css = '<link rel="stylesheet" href="/assets/cities.css">'
+        elif self.key == "home":
+            scoped_css = '<link rel="stylesheet" href="/assets/home-selector.css">'
         robots = "index,follow" if self.release_candidate and self.key not in SEARCH_EXCLUDED else "noindex,nofollow"
         referrer = "strict-origin-when-cross-origin" if self.release_candidate and self.key == "quote" else "no-referrer"
         return f'''<!doctype html>

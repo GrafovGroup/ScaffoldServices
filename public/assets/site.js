@@ -21,7 +21,8 @@ document.addEventListener('click', event => {
 document.addEventListener('focusin', event => {
   if (!event.target.closest('.mast')) closeMenu();
 });
-window.matchMedia('(min-width:65.01rem)').addEventListener('change', () => closeMenu());
+const narrowHeader = window.matchMedia(toggle.closest('.home-mast') ? '(max-width:52rem)' : '(max-width:65rem)');
+narrowHeader.addEventListener('change', () => closeMenu());
 // Carry public city slugs across package, quote and translated pages.
 const cityScope = document.querySelector('[data-city-options]');
 if (cityScope) {

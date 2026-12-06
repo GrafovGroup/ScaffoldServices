@@ -44,6 +44,27 @@ async function guideQuoteUrls(page) {
   return links.map(link => new URL(link)).filter(link => ["/quote/", "/fr/soumission/"].includes(link.pathname));
 }
 
+async function checkMobileHomepageQuotes(browser, origin) {
+  const page = await browser.newPage({viewport: {width: 320, height: 640}, hasTouch: true});
+  for (const [homePath, quotePath] of [["/", "/quote/"], ["/fr/", "/fr/soumission/"]]) {
+    await page.goto(origin + homePath);
+    const quote = page.locator(`header a[href="${quotePath}"]`);
+    await page.locator("footer").scrollIntoViewIfNeeded();
+    for (const open of [false, true]) {
+      if (open) await page.getByRole("button", {name: "Menu", exact: true}).tap();
+      // Test the visible hit target before tapping: Playwright can otherwise scroll it into view.
+      assert(await quote.evaluate(link => {
+        const rect = link.getBoundingClientRect();
+        return rect.width > 0 && rect.top >= 0 && rect.bottom <= innerHeight &&
+          rect.left >= 0 && rect.right <= innerWidth &&
+          link.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+      }), `Mobile quote must stay on screen and tappable on ${homePath} (menu open: ${open})`);
+    }
+    await Promise.all([page.waitForURL(origin + quotePath), quote.tap()]);
+  }
+  await page.close();
+}
+
 async function checkPackageCityJourneys(browser, origin) {
   const page = await browser.newPage();
   const journeys = [
@@ -234,6 +255,7 @@ async function run() {
     const receiver = (await lines.next()).value?.match(/receiver: (.+?) \(cleared/)?.[1];
     assert.ok(url && receiver, "Build the site before running the browser journeys.");
     browser = await chromium.launch({ executablePath: chrome, headless: true });
+    await checkMobileHomepageQuotes(browser, url);
     await checkPackageCityJourneys(browser, url);
     await checkCityLinks(browser, url);
     const en = await browser.newPage({ viewport: { width: 1440, height: 1000 }, locale: "en-CA" });

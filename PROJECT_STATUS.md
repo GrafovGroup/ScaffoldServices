@@ -1,8 +1,10 @@
 # Scaffold Services project status
 
+**6 December 2026 · Homepage preview.** The owner selected the Service selector for the English and Canadian French homepages. A compact dark header and two direct service choices put exterior and interior access first. The quote action stays pinned on mobile. Each homepage’s original building render appears farther down the page. Other pages use the shared masthead. This selection applies to the preview.
+
 **5 December 2026 · Published on WHC.** Release `594c2ff06f6a313add0cd596a45eb899ca935aa6` adds 22 localized package pages and distinct English and French editorial scenes. All 470 public resources matched the tested build over HTTPS. [Public site](https://scaffoldservices.ca/) · [Git revision](https://github.com/GrafovGroup/ScaffoldServices/commit/594c2ff06f6a313add0cd596a45eb899ca935aa6)
 
-The owner selected **Crossbrace** for Scaffold Services. The bilingual design pairs the original outlined wordmark and braced emblem with a light masthead, black ink, an off-white ground and construction orange. The Climvora reference informs the three-line headline and photo-and-details composition. Headings use self-hosted Zalando Sans Expanded Black and body copy uses Inter. The [brand guide](design/BRAND_GUIDE.md) identifies the artwork, font sources and sizing rules.
+The owner selected **Crossbrace** for Scaffold Services. Both languages use the original outlined wordmark and braced emblem, black ink, an off-white ground and construction orange. The December 5 release paired a light masthead with a three-line headline and a storefront scene inspired by the Climvora layout. Headings use self-hosted Zalando Sans Expanded Black and body copy uses Inter. The [brand guide](design/BRAND_GUIDE.md) identifies the artwork, font sources and sizing rules.
 
 ## Scope and evidence
 
@@ -12,7 +14,7 @@ The owner selected **Crossbrace** for Scaffold Services. The bilingual design pa
 | Buyers | Commercial trades, contractors, facility and property managers | Project brief |
 | Location | Ontario has first priority. The two guides cover 96 Canadian enquiry locations, including 45 in Ontario. Delivery, dates and crews are checked for each site. | Operator to confirm any geographic claims |
 | Contact | The release uses Formspree for English and French quote requests. The private preview has its own test receiver. | Confirm notification delivery at the intended recipient |
-| Project imagery | The redesign assigns one editorial scene to each of 148 placements, 74 per language. This includes two original homepage heroes. The 44 city guides contain 88 fictional local briefs, available in both languages. | [Media provenance](docs/MEDIA.md) and [brand guide](design/BRAND_GUIDE.md) |
+| Project imagery | The redesign assigns one editorial scene to each of 148 placements, 74 per language, including two original homepage building renders. The 44 city guides contain 88 fictional local briefs, available in both languages. | [Media provenance](docs/MEDIA.md) and [brand guide](design/BRAND_GUIDE.md) |
 | Existing domain | The public apex served a Spaceship sale page at the research baseline. The owner’s existing WHC plan now serves the release from a dedicated document root. The apex A record in the WHC registrar zone points to the new origin, with www following its existing CNAME. | [Original baseline](docs/RESEARCH.md) and [release checks](docs/WHC_DEPLOY.md) |
 | Exclusions | Equipment-only hire, covered walkways, engineering, shoring, swing stages and emergency dispatch | Outside the two approved launch offers |
 | Source | GitHub repository GrafovGroup/ScaffoldServices, branch codex/bilingual-preview, based on `36cea3b372b93e8b4b619bffacf5d1d14405bad1`. Run `git rev-parse HEAD` for the exact current checkout revision. | Original prompt blob `7d5c49ddb70477314ba5caca0b048609d18551a4` |

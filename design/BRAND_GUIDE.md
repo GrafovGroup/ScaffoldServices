@@ -32,7 +32,9 @@ At a rendered width of 136 px, the light and reverse versions both have 39 px of
 
 Set display headings in **Zalando Sans Expanded Black (900)** and body copy, navigation and forms in **Inter**. The self-hosted display webfont contains the publisher’s full French character repertoire. Its outlines, metrics, font names and licence metadata are preserved from the static Expanded Black release. [Publisher’s source](https://github.com/zalando/sans/blob/4e44d0864c4e37ab67fa549cd188aec8776dc948/fonts/ttf/ZalandoSans-ExpandedBlack.ttf) · [Webfont](../public/assets/fonts/zalando-sans-expanded-900.woff2) · [SIL Open Font License](../public/assets/fonts/Zalando-Sans-Expanded-OFL.txt)
 
-The Climvora reference informs the wide headline, generous spacing and photo-and-details composition. Use the light masthead above the three-line headline. Place the storefront photo beside the short scope, exterior/interior/rental facts and quote action. At phone widths, preserve the entrance in the image crop. Use the reverse lockup on the dark footer. Keep image production details in the [media record](../docs/MEDIA.md).
+The Service selector, chosen on 6 December 2026 for the bilingual homepage preview, uses the reverse lockup in a compact dark header. Give exterior and interior access equal prominence, with a distinct scene and a direct link to each service. Keep the quote action pinned on mobile and clear of the page content. Below the selector, use the original corner-building render in English and the architectural model in French. Other pages use the shared light masthead. The dark footer uses the reverse lockup throughout. [Media record](../docs/MEDIA.md)
+
+The 5 December public release used the Climvora-inspired three-line headline and a light masthead above its storefront image and service details.
 
 ## Updating artwork
 
