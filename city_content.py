@@ -70,7 +70,9 @@ CITY_PAGES = {
     },
     "mississauga": {
         "city": "Mississauga",
-        "title": ("Commercial scaffolding in Mississauga", "Échafaudages commerciaux à Mississauga"),
+        "title": ("Commercial Scaffold Rental & Installation in Mississauga",
+                  "Location d’échafaudages commerciaux avec montage à Mississauga"),
+        "compact_french_heading": True,
         "description": (
             "Scope scaffold access for occupied office lobbies and retail ceilings in Mississauga. See example briefs and request a project quote.",
             "Prévoyez l’accès par échafaudage aux plafonds de halls et de commerces occupés à Mississauga. Voyez des exemples et demandez une soumission.",
@@ -114,7 +116,9 @@ CITY_PAGES = {
     },
     "hamilton": {
         "city": "Hamilton",
-        "title": ("Commercial scaffolding in Hamilton", "Échafaudages commerciaux à Hamilton"),
+        "title": ("Commercial Scaffold Rental & Installation in Hamilton",
+                  "Location d’échafaudages commerciaux avec montage à Hamilton"),
+        "compact_french_heading": True,
         "description": (
             "Plan scaffold access for brick repointing and commercial façade repairs in Hamilton. Review two local examples and request a quote.",
             "Planifiez l’accès aux façades commerciales à Hamilton pour le rejointoiement ou la réfection du parement. Voyez deux exemples et demandez une soumission.",
