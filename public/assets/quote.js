@@ -3,6 +3,8 @@
   const form = document.getElementById("quote-form");
   if (!form) return;
   const locale = form.dataset.locale;
+  const live = form.dataset.transport === "formspree" || new URL(form.action).origin === "https://formspree.io";
+  const transport = live ? "formspree" : "preview";
   const t = (en, fr) => locale === "fr" ? fr : en;
   const input = name => form.elements.namedItem(name);
   const submit = document.getElementById("q-submit");
@@ -12,11 +14,12 @@
   const draftKey = "scaffold.quote.switch";
   const locationKey = "scaffold.quote.location";
   const photos = [];
+  const photoInput = input("photos");
   const fieldNames = ["name", "email", "phone", "company", "location", "scope", "access",
     "service", "package", "preferred_language", "target_date", "duration", "height", "height_unit"];
-  let requestId = crypto.randomUUID();
+  let requestId = live ? "" : crypto.randomUUID();
   let busy = false;
-  let acceptedReference = "";
+  let acceptedReference = null;
 
   // City guide links carry public slugs. Addresses typed into the form stay private.
   const cityLocations = JSON.parse(form.dataset.cityLocations || "{}");
@@ -47,15 +50,16 @@
     sessionStorage.removeItem(draftKey);
     if (saved) {
       const draft = JSON.parse(saved);
-      if ((draft.citySlug || "") === citySlug && draft.locale !== locale && Date.now() - draft.time < 120000) {
-        if (draft.reference) showReceipt(draft.reference);
+      if ((draft.transport || "preview") === transport && (draft.citySlug || "") === citySlug &&
+          draft.locale !== locale && Date.now() - draft.time < 120000) {
+        if (draft.accepted || draft.reference) showReceipt(draft.reference || "");
         for (const name of fieldNames) input(name).value = draft.fields?.[name] || "";
         // The guide's default has a local name in each language. Preserve every manual edit.
         if (citySlug && draft.useGuideLocation) input("location").value = cityLocations[citySlug];
         locationEdited = !draft.useGuideLocation;
         if (/^[a-f0-9-]{36}$/.test(draft.requestId)) requestId = draft.requestId;
         if (draft.optionalOpen) form.querySelector("details").open = true;
-        if (draft.hadPhotos) photoStatus.textContent = t(
+        if (draft.hadPhotos && photoStatus) photoStatus.textContent = t(
           "Choose your photos again in this language.", "Sélectionnez de nouveau vos photos dans cette langue.");
       }
     }
@@ -128,9 +132,9 @@
     const fields = Object.fromEntries(fieldNames.map(name => [name, input(name).value]));
     try {
       const useGuideLocation = Boolean(citySlug) && !locationEdited && fields.location === cityLocations[citySlug];
-      const transfer = acceptedReference ? {reference: acceptedReference} : {fields, requestId, useGuideLocation,
+      const transfer = acceptedReference !== null ? {accepted: true, reference: acceptedReference} : {fields, requestId, useGuideLocation,
         optionalOpen: form.querySelector("details").open, hadPhotos: photos.length > 0};
-      sessionStorage.setItem(draftKey, JSON.stringify({...transfer, locale, citySlug, time: Date.now()}));
+      sessionStorage.setItem(draftKey, JSON.stringify({...transfer, transport, locale, citySlug, time: Date.now()}));
     } catch {
       if (!Object.values(fields).some((v, i) => fieldNames[i] !== "height_unit" && v)) return;
       const message = t("Your browser cannot keep these fields when switching languages. Continue and re-enter them?",
@@ -161,9 +165,9 @@
     }
     photoStatus.textContent = photos.length ? t("Photos selected: ", "Photos sélectionnées : ") + photos.length : "";
   }
-  input("photos").addEventListener("change", () => {
-    const added = Array.from(input("photos").files);
-    input("photos").value = "";
+  photoInput?.addEventListener("change", () => {
+    const added = Array.from(photoInput.files);
+    photoInput.value = "";
     let message = "";
     if (added.length + photos.length > 3) {
       message = t("Choose up to 3 photos in total.", "Choisissez un maximum de 3 photos au total.");
@@ -207,35 +211,75 @@
     alertBox.hidden = false;
     first.focus();
   }
-  function showReceipt(reference) {
+  function showReceipt(reference = "") {
     acceptedReference = reference;
     form.closest(".q-layout").hidden = true;
     document.getElementById("q-receipt").hidden = false;
-    document.getElementById("q-reference").textContent = t("Test reference: ", "Référence d’essai : ") + reference;
+    const referenceLine = document.getElementById("q-reference");
+    referenceLine.hidden = !reference;
+    const prefix = live ? t("Reference: ", "Référence : ") : t("Test reference: ", "Référence d’essai : ");
+    referenceLine.textContent = reference ? prefix + reference : "";
     document.getElementById("q-receipt-heading").focus();
   }
   form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (busy) return;
+    if (busy || acceptedReference !== null) return;
     alertBox.hidden = true;
     const errors = validation();
     if (Object.keys(errors).length) { showErrors(errors); return; }
     const data = new FormData(form);
-    data.delete("photos");
-    data.set("request_id", requestId);
+    if (photoInput) data.delete("photos");
+    if (!live) data.set("request_id", requestId);
     for (const file of photos) data.append("photos", file, file.name);
     busy = true;
     submit.disabled = true;
     form.setAttribute("aria-busy", "true");
-    progress.textContent = t("Sending test request…", "Envoi de la demande d’essai…");
+    progress.textContent = live ? t("Sending request…", "Envoi de la demande…") :
+      t("Sending test request…", "Envoi de la demande d’essai…");
     try {
-      const response = await fetch(form.action, {method: "POST", body: data,
-        headers: {"Accept": "application/json", "X-Quote-Locale": locale}, credentials: "same-origin"});
-      const result = await response.json();
-      if (response.ok && result.status === "preview_received" && result.reference) {
-        showReceipt(result.reference);
+      const headers = {Accept: "application/json"};
+      if (!live) headers["X-Quote-Locale"] = locale;
+      const response = await fetch(form.action, {method: "POST", body: data, headers,
+        credentials: live ? "omit" : "same-origin", redirect: "error",
+        referrerPolicy: live ? "strict-origin-when-cross-origin" : "no-referrer"});
+      if (live && response.status === 429) {
+        focusAlert(t("Too many requests. Wait a moment and try again. Your details are still here.",
+          "Trop de demandes. Patientez un moment et réessayez. Vos renseignements sont conservés."));
+        return;
+      }
+      const result = response.status === 204 ? {} : await response.json();
+      const issues = Array.isArray(result.errors) ? result.errors : [];
+      const reference = typeof result.reference === "string" ? result.reference.trim() : "";
+      const requiresVerification = live && (/captcha|challenge/i.test(result.next || "") ||
+        [result.error, ...issues.map(issue => [issue.code, issue.field, issue.message].join(" "))].some(value => /captcha/i.test(value)));
+      if (requiresVerification) {
+        focusAlert(t("The form service needs additional verification. Your details are still here.",
+          "Le service de formulaire demande une vérification supplémentaire. Vos renseignements sont conservés."));
+        const verify = document.createElement("button");
+        verify.type = "button";
+        verify.textContent = t("Continue on Formspree", "Continuer sur Formspree");
+        verify.addEventListener("click", () => {
+          const errors = validation();
+          if (Object.keys(errors).length) showErrors(errors);
+          else form.submit();
+        });
+        alertBox.append(" ", verify);
+        return;
+      }
+      const confirmed = live ? !result.error && !issues.length && result.ok !== false &&
+        (result.ok === true || typeof result.next === "string" || response.status === 204) :
+        result.status === "preview_received" && reference;
+      if (response.ok && confirmed) {
+        showReceipt(reference);
         form.reset();
         photos.length = 0;
+      } else if (live) {
+        const fieldErrors = Object.fromEntries(issues
+          .filter(issue => fieldNames.includes(issue.field) && document.getElementById("q-error-" + issue.field))
+          .map(issue => [issue.field, t(issue.message || "Check this field.", "Vérifiez ce renseignement.")]));
+        if (Object.keys(fieldErrors).length) showErrors(fieldErrors);
+        else focusAlert(t("The form service could not confirm your request. Your details are still here. Try again or contact us by email.",
+          "Le service de formulaire n’a pas pu confirmer votre demande. Vos renseignements sont conservés. Réessayez ou écrivez-nous par courriel."));
       } else if (result.fields && Object.keys(result.fields).length) {
         showErrors(result.fields);
       } else {
@@ -243,8 +287,10 @@
           "L’envoi n’a pu être confirmé. Vos renseignements sont conservés dans le formulaire. Réessayez."));
       }
     } catch {
-      focusAlert(t("Delivery could not be confirmed. Your fields and selected photos are still here. Try again.",
-        "L’envoi n’a pu être confirmé. Vos renseignements et vos photos sont encore dans le formulaire. Réessayez."));
+      focusAlert(live ? t("Delivery could not be confirmed. Your details are still here. Try again or contact us by email.",
+        "L’envoi n’a pu être confirmé. Vos renseignements sont conservés. Réessayez ou écrivez-nous par courriel.") :
+        t("Delivery could not be confirmed. Your fields and selected photos are still here. Try again.",
+          "L’envoi n’a pu être confirmé. Vos renseignements et vos photos sont encore dans le formulaire. Réessayez."));
     } finally {
       progress.textContent = "";
       busy = false;
@@ -252,5 +298,12 @@
       form.removeAttribute("aria-busy");
     }
   });
+  const nativeContact = document.getElementById("q-native-contact");
+  if (nativeContact) {
+    nativeContact.disabled = true;
+    nativeContact.hidden = true;
+    document.getElementById("q-contact-fields").hidden = false;
+  }
+  form.noValidate = true;
   submit.disabled = false;
 })();

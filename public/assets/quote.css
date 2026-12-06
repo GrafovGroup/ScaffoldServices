@@ -78,6 +78,15 @@
   margin: 0 0 2rem;
 }
 
+.quote-page #q-native-contact {
+  display: block;
+  margin: 0;
+}
+
+.quote-page a[href^="mailto:"] {
+  overflow-wrap: anywhere;
+}
+
 .quote-page legend {
   padding: 0;
   margin: 0 0 .2rem;
@@ -307,11 +316,11 @@
 }
 
 .q-receipt p,
-.q-receipt a {
+.q-receipt > a {
   margin-top: 1rem;
 }
 
-.q-receipt a {
+.q-receipt > a {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;

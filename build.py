@@ -1,4 +1,4 @@
-"""Build the private, static bilingual preview. Run from any working directory."""
+"""Build the bilingual static site for local preview or public hosting."""
 import argparse
 from html import escape
 import json
@@ -10,7 +10,7 @@ from xml.etree import ElementTree as ET
 
 from city_content import CITY_PAGES, city_name
 from city_landing import render_city
-from site_data import BRAND, DOMAIN, FAQ, LANGUAGES, MEDIA, PAGES, PROCESS, ROUTES, SERVICES
+from site_data import BRAND, DOMAIN, FAQ, LANGUAGES, MEDIA, PAGES, PROCESS, QUOTE_EMAIL, RELEASE_PAGES, ROUTES, SERVICES
 from quote_flow import render_quote
 from geography import render_area, render_ontario
 from offerings import OFFERINGS, render_catalogue, render_examples, render_related
@@ -27,6 +27,7 @@ class Page:
         self.lang = lang
         self.i = int(lang == "fr")
         self.release_candidate = release_candidate
+        self.pages = RELEASE_PAGES if release_candidate else PAGES
 
     def t(self, en, fr):
         return fr if self.i else en
@@ -35,7 +36,7 @@ class Page:
         return ROUTES[key][self.i]
 
     def title(self, key):
-        return PAGES[key][0][self.i]
+        return self.pages[key][0][self.i]
 
     def link(self, key, label=None, style="", query=""):
         return f'<a class="{style}" href="{self.url(key)}{query}">{escape(label or self.title(key))}</a>'
@@ -147,7 +148,7 @@ class Page:
 
     def intro(self, key=None):
         key = key or self.key
-        return f'<div class="page-intro"><h1>{self.title(key)}</h1><p>{PAGES[key][1][self.i]}</p></div>'
+        return f'<div class="page-intro"><h1>{self.title(key)}</h1><p>{self.pages[key][1][self.i]}</p></div>'
 
     def detail(self):
         exterior = self.key == "exterior"
@@ -183,6 +184,19 @@ class Page:
         return '<section class="frame">'+self.intro()+f'<div class="text-grid buyers-grid">{cards}</div></section>'+self.cta()
 
     def privacy(self):
+        if self.release_candidate:
+            email = f'<a href="mailto:{QUOTE_EMAIL}">{QUOTE_EMAIL}</a>'
+            policy = f'<a href="https://formspree.io/legal/privacy-policy/">{self.t("Formspree’s privacy policy", "Politique de confidentialité de Formspree (en anglais)")}</a>'
+            return f'''<section class="frame reading">{self.intro()}
+<h2>{self.t("What you send", "Renseignements transmis")}</h2>
+<p>{self.t("We ask for your name, email address or phone number, the project city or postal code and a description of the work. You can also include your company, preferred contact language, service or access package, site constraints, timing, rental duration and approximate work height.", "Nous vous demandons votre nom, votre courriel ou numéro de téléphone, la ville ou le code postal du chantier et une description des travaux. Vous pouvez préciser le nom de votre entreprise, votre langue de communication, le service ou le forfait souhaité, les contraintes d’accès, les dates, la durée de location et la hauteur de travail approximative.")}</p>
+<h2>{self.t("Who receives the request?", "Qui reçoit la demande?")}</h2>
+<p>{self.t("When you submit the form, your browser sends the information you entered and the form language to Formspree. Formspree processes the submission for Scaffold Services. We use it to review access and availability, prepare your quote and contact you about the project.", "Lorsque vous envoyez le formulaire, votre navigateur transmet les renseignements saisis et la langue du formulaire à Formspree. Formspree traite la demande pour Scaffold Services. Nous utilisons ces renseignements pour évaluer les accès, vérifier les disponibilités, préparer votre soumission et communiquer avec vous au sujet du chantier.")}</p>
+<p>{self.t("Formspree may collect technical information such as your IP address and browser type to operate and protect its service. It may process information in the United States and other countries where it operates.", "Formspree peut recueillir des renseignements techniques, comme votre adresse IP et le type de navigateur, pour assurer le fonctionnement et la sécurité de son service. Le traitement des renseignements peut avoir lieu aux États-Unis et dans d’autres pays où Formspree exerce ses activités.")} {policy}.</p>
+<h2>{self.t("Changing the form language", "Changement de langue")}</h2>
+<p>{self.t("If you switch languages while filling out the form, your browser temporarily keeps a draft in this tab so you can continue in the other language.", "Si vous changez de langue pendant que vous remplissez le formulaire, votre navigateur conserve temporairement un brouillon dans cet onglet pour vous permettre de poursuivre dans l’autre langue.")}</p>
+<h2>{self.t("Project photos and privacy questions", "Photos du chantier et questions de confidentialité")}</h2>
+<p>{self.t("You can email photos separately after submitting your request. Include your name and project city so we can match them to your enquiry. Choose photos that show the work area and leave out identifiable people and confidential documents. For questions about your information or to request a correction, email", "Après l’envoi du formulaire, vous pouvez nous transmettre des photos par courriel. Indiquez votre nom et la ville du chantier pour que nous puissions les associer à votre demande. Choisissez des photos de la zone de travail en évitant les personnes identifiables et les documents confidentiels. Pour toute question sur vos renseignements ou pour demander une correction, écrivez à")} {email}.</p></section>'''
         pairs = [
             (self.t("What the preview receives","Renseignements reçus dans l’aperçu"),self.t("Use sample details and photos when trying the form. A submission includes the name, contact method, location and scope you enter, together with any optional details and photos you choose to send. Avoid identifiable people and confidential site documents.","Utilisez des coordonnées et des photos fictives pour essayer le formulaire. La demande comprend le nom, le moyen de contact, le lieu et la description du projet ainsi que les précisions et photos que vous choisissez de joindre. Évitez les personnes identifiables et les documents confidentiels.")),
             (self.t("Where test requests go","Destination des demandes d’essai"),self.t("The local preview receiver saves each accepted test request and its attachments in a private temporary folder outside the website. Only someone with access to that folder on the preview computer can review it. No email is sent to a scaffold operator.","L’aperçu local enregistre les demandes acceptées et leurs pièces jointes dans un dossier temporaire privé, à l’extérieur du site. Seule une personne ayant accès à ce dossier sur l’ordinateur d’essai peut les consulter. Aucun courriel n’est envoyé à un exploitant.")),
@@ -195,7 +209,7 @@ class Page:
         if self.key in SERVICES:
             return self.detail()
         if self.key == "quote":
-            return render_quote(self.lang)
+            return render_quote(self.lang, self.release_candidate)
         if self.key == "services":
             return '<section class="frame service-index">'+self.intro()+self.service_cards()+'<div class="service-resources">'+self.link("catalogue",self.t("Compare access packages and equipment","Comparer les forfaits d’accès et le matériel"),"textlink")+self.link("examples",self.t("Browse project examples","Consulter les exemples de projets"),"textlink")+'</div></section>'+self.steps()+self.cta()
         if self.key == "about":
@@ -209,7 +223,7 @@ class Page:
 
     def render(self):
         title = escape(self.title(self.key)) + " | " + BRAND
-        desc = escape(PAGES[self.key][1][self.i],quote=True)
+        desc = escape(self.pages[self.key][1][self.i],quote=True)
         canonical = DOMAIN+self.url(self.key)
         meta = ''
         crumb = ''
@@ -247,8 +261,9 @@ class Page:
         if self.key in CITY_PAGES:
             scoped_css = '<link rel="stylesheet" href="/assets/cities.css">'
         robots = "index,follow" if self.release_candidate and self.key not in SEARCH_EXCLUDED else "noindex,nofollow"
+        referrer = "strict-origin-when-cross-origin" if self.release_candidate and self.key == "quote" else "no-referrer"
         return f'''<!doctype html>
-<html lang="{LANGUAGES[self.lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="{robots}"><meta name="referrer" content="no-referrer">
+<html lang="{LANGUAGES[self.lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="{robots}"><meta name="referrer" content="{referrer}">
 <title>{title}</title><meta name="description" content="{desc}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:locale" content="{LANGUAGES[self.lang].replace('-','_')}"><meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{DOMAIN}/assets/brand/social.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{BRAND}">{meta}
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
@@ -261,7 +276,6 @@ def build(release_candidate=False):
     with TemporaryDirectory(prefix="scaffold-build-",dir=ROOT) as tmp:
         stage = Path(tmp)
         shutil.copytree(ROOT / 'public', stage, dirs_exist_ok=True)
-        # Owner review materials are included only in this local preview target.
         if not release_candidate:
             shutil.copytree(ROOT / 'design', stage / 'design')
         ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
@@ -278,6 +292,9 @@ def build(release_candidate=False):
         ET.ElementTree(sitemap).write(stage/"sitemap.xml",encoding="utf-8",xml_declaration=True)
         rules = f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n" if release_candidate else "User-agent: *\nDisallow: /\n"
         (stage/"robots.txt").write_text(rules,encoding="utf-8")
+        if release_candidate:
+            for config in (Path('.htaccess'), Path('fr/.htaccess')):
+                shutil.copy2(ROOT / 'deploy' / 'whc' / config, stage / config)
         if output.exists():
             shutil.rmtree(output)
         stage.rename(output)

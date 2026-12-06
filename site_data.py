@@ -1,11 +1,10 @@
-"""Scaffold Services' bilingual catalogue and approved preview settings."""
+"""Scaffold Services' bilingual catalogue and quote intake settings."""
 from city_content import CITY_PAGES
 
 BRAND = "Scaffold Services"
 DOMAIN = "https://scaffoldservices.ca"
-# The brief supplies a default phone and proposes an email. Neither is verified for
-# this service. Only populate public channels after testing them with the operator.
-VERIFIED_CONTACTS = {}
+QUOTE_EMAIL = "info@scaffoldservices.ca"
+FORMSPREE_ENDPOINT = "https://formspree.io/f/xoewqdng"
 CONFIRMED_AREAS = ()
 SERVICES = ("exterior", "interior")
 LANGUAGES = {"en": "en-CA", "fr": "fr-CA"}
@@ -56,6 +55,16 @@ for city_slug, guide in CITY_PAGES.items():
     ROUTES[city_slug] = (f"{en_parent}{city_slug}/", f"{fr_parent}{guide.get('slug_fr', city_slug)}/")
     PAGES[city_slug] = (guide["title"], guide["description"])
 
+RELEASE_PAGES = {
+    **PAGES,
+    "quote": (("Request a commercial scaffold quote", "Demander une soumission pour un échafaudage commercial"),
+              ("Send Scaffold Services your city, project details and contact information for a commercial scaffold rental quote.",
+               "Indiquez à Scaffold Services où se trouve votre chantier, décrivez les travaux et laissez vos coordonnées pour obtenir une soumission de location d’échafaudage commercial.")),
+    "privacy": (("Privacy for quote requests", "Confidentialité des demandes de soumission"),
+                ("Learn how Scaffold Services and Formspree handle the contact and project details you submit when requesting a quote.",
+                 "Découvrez comment Scaffold Services et Formspree traitent les coordonnées et les renseignements sur votre projet lorsque vous demandez une soumission.")),
+}
+
 MEDIA = {
     "glazing-bay": ("A single scaffold bay in front of a high storefront window, beside a separate glass entrance.", "Une travée d’échafaudage devant une vitrine en hauteur, à côté d’une entrée vitrée distincte."),
     "masonry-access": ("A scaffold platform follows a brick wall with arched windows and a section of fresh mortar.", "Une plateforme d’échafaudage longe un mur en brique percé de fenêtres cintrées, avec une section de joints refaits."),
@@ -72,7 +81,7 @@ FAQ = [
     (("Do I need the exact work height?", "Dois-je connaître la hauteur exacte?"), ("An estimate in feet or metres is enough to start. If the height is unknown, describe what the trade needs to reach.", "Une estimation en pieds ou en mètres suffit pour commencer. Si vous ignorez la hauteur, décrivez ce que l’entrepreneur doit atteindre."))
 ]
 PROCESS = [
-    (("Send the site details", "Décrivez le chantier"), ("Tell us where the work is, what your trade needs to reach and when the space is in use. Add photos if you have them.", "Indiquez le lieu, les éléments à atteindre et les périodes d’occupation. Joignez des photos si vous en avez.")),
+    (("Send the site details", "Décrivez le chantier"), ("Tell us where the work is, what your trade needs to reach and when the space is in use.", "Indiquez le lieu, les éléments à atteindre et les périodes d’occupation.")),
     (("Review the written quote", "Examinez la soumission"), ("We review access and availability, then set out the rental period, transport, setup and removal for your approval.", "Nous vérifions l’accès et les disponibilités, puis nous détaillons la durée de location, le transport, le montage et le démontage.")),
     (("Coordinate the work", "Convenez du calendrier"), ("Once the scope is agreed, we schedule delivery and erection. When your trade is finished, we arrange dismantling and pickup.", "Une fois les modalités acceptées, nous planifions la livraison et le montage. Après vos travaux, nous organisons le démontage et la reprise."))
 ]

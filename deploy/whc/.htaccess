@@ -1,0 +1,13 @@
+# Install in the dedicated scaffoldservices.ca document root.
+DirectoryIndex index.html
+RewriteEngine On
+
+# Keep certificate validation and any host-managed API on their original paths.
+RewriteCond %{REQUEST_URI} !^/(?:\.well-known|api)(?:/|$)
+RewriteCond %{HTTP_HOST} ^(?:www\.)?scaffoldservices\.ca(?::[0-9]+)?$ [NC]
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://scaffoldservices.ca%{REQUEST_URI} [R=308,L,NE]
+
+# The French directory sets its own localized error document.
+ErrorDocument 404 /404/index.html
