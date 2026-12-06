@@ -218,9 +218,8 @@ class Page:
         return f'''<section class="panorama-hero" aria-labelledby="panorama-title">{photo}
 <div class="home-width panorama-inner"><div class="panorama-copy">
 <p class="panorama-kicker">{t("Commercial rental · Canada", "Location commerciale · Canada")}</p>
-<h1 id="panorama-title"><span class="panorama-line">{t("Scaffold access", "Un échafaudage")}</span>
-<span class="panorama-line">{t("for storefronts", "pour vos façades")}</span>
-<em class="panorama-line">{t("and interiors.", "et vos intérieurs.")}</em></h1>
+<h1 id="panorama-title"><span class="panorama-line">{t("Your crew does the work.", "À vous les travaux.")}</span>
+<em class="panorama-line">{t("We set the scaffold.", "À nous l’échafaudage.")}</em></h1>
 <p class="panorama-lede">{t("From delivery to dismantling, we plan access around your trade and the doors that need to stay open.", "De la livraison au démontage, nous planifions l’accès selon vos travaux et les entrées à garder ouvertes.")}</p>
 {self.quote()}</div>
 <nav class="panorama-scopes" aria-label="{t("Access packages", "Forfaits d’accès")}">{links}</nav></div></section>'''
@@ -401,7 +400,9 @@ class Page:
             image, width, height = f"/assets/scenes/{cover}.webp", 1440, 960
         else:
             image, width, height, alt = asset_url(SOCIAL_CARD), 1200, 630, BRAND
-        title = escape(self.title(self.key)) + " | " + BRAND
+        title = escape(self.title(self.key))
+        if self.key != "home":
+            title += " | " + BRAND
         desc = escape(self.pages[self.key][1][self.i],quote=True)
         canonical = DOMAIN+self.url(self.key)
         meta = ''

@@ -30,7 +30,7 @@ ROUTES = {
     "404": ("/404/", "/fr/404/")
 }
 PAGES = {
-    "home": (("Commercial scaffold rental enquiries in Ontario and Canada", "Location d’échafaudages en Ontario et au Canada"),
+    "home": (("Commercial Scaffold Rental & Installation", "Location et montage d’échafaudages commerciaux"),
              ("Planning scaffold access for a storefront or commercial interior? Explore Ontario project planning, compare installed rental packages and check availability by city across Canada.", "Préparez un projet d’échafaudage pour une devanture ou un intérieur commercial. Consultez le guide ontarien, comparez les options de location avec montage et vérifiez la disponibilité par ville au Canada.")),
     "services": (("Scaffolding services", "Services d’échafaudage"),
                  ("Compare exterior and interior scaffold access by work area, delivery route and what needs to stay open.", "Comparez les services pour l’extérieur et l’intérieur selon le lieu des travaux, le trajet de livraison et les accès à maintenir.")),
