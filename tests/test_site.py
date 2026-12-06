@@ -357,15 +357,22 @@ class BilingualSite(unittest.TestCase):
                 for parent in ("buyers", "services", "exterior", "interior", "checklist", "ontario"):
                     self.assertIsNotNone(self.pages[ROUTES[parent][i]][2].find(f".//main//a[@href='{route}']"))
 
-    def test_footer_contains_division_phone_and_mailing_address(self):
-        for route, (_, _, root) in self.pages.items():
+    def test_footer_and_organization_publish_phone_only_contact_details(self):
+        for route, (key, index, root) in self.pages.items():
             with self.subTest(route=route):
                 footer = root.find(".//body/footer")
                 copy = " ".join(visitor_text(footer).split())
-                self.assertIn("ScaffoldingServices.ca - division of High Intent Inc.", copy)
-                for address in ("200 Green Lane East", "Unit 5", "PMB # 222", "East Gwillimbury", "L9N 0V2"):
-                    self.assertIn(address, copy)
-                self.assertIsNotNone(footer.find(".//a[@href='tel:+18336969996']"))
+                self.assertNotRegex(copy, r"(?i)High Intent Inc|mailing address|adresse postale|200 Green Lane|PMB # 222|L9N 0V2")
+                phone_links = [link for link in footer.findall(".//a[@href]") if link.get("href").startswith("tel:")]
+                self.assertEqual([link.get("href") for link in phone_links], ["tel:+18336969996"])
+                self.assertEqual(" ".join(visitor_text(phone_links[0]).split()),
+                                 ("Call", "Appelez le")[index] + " (833) 696 - 9996")
+                if key != "404":
+                    graph = json.loads(root.findtext(".//script[@type='application/ld+json']"))["@graph"]
+                    org = next(node for node in graph if node["@type"] == "Organization")
+                    self.assertEqual(org["telephone"], "+18336969996")
+                    self.assertNotIn("address", org)
+                    self.assertNotIn("parentOrganization", org)
 
     def test_catalogue_links_to_localized_package_pages_with_quote_context(self):
         for index, catalogue_route in enumerate(ROUTES["catalogue"]):

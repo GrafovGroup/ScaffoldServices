@@ -4,17 +4,8 @@ from offerings import OFFERINGS
 
 BRAND = "Scaffold Services"
 DOMAIN = "https://scaffoldservices.ca"
-PARENT_COMPANY = "High Intent Inc."
-DIVISION_DISCLOSURE = f"ScaffoldingServices.ca - division of {PARENT_COMPANY}"
 PHONE_DISPLAY = "(833) 696 - 9996"
 PHONE_E164 = "+18336969996"
-MAILING_ADDRESS = {
-    "streetAddress": "200 Green Lane East, Unit 5, PMB # 222",
-    "addressLocality": "East Gwillimbury",
-    "addressRegion": "ON",
-    "postalCode": "L9N 0V2",
-    "addressCountry": "CA",
-}
 QUOTE_EMAIL = "info@scaffoldservices.ca"
 FORMSPREE_ENDPOINT = "https://formspree.io/f/xoewqdng"
 CONFIRMED_AREAS = ()

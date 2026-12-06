@@ -12,8 +12,8 @@ from assets import asset_url
 from city_content import CITY_PAGES, city_name
 from city_landing import render_city
 from site_data import (
-    BRAND, DIVISION_DISCLOSURE, DOMAIN, FAQ, LANGUAGES, MAILING_ADDRESS, PAGES, PARENT_COMPANY,
-    PHONE_DISPLAY, PHONE_E164, PROCESS, QUOTE_EMAIL, RELEASE_PAGES, ROUTES, SERVICES,
+    BRAND, DOMAIN, FAQ, LANGUAGES, PAGES, PHONE_DISPLAY, PHONE_E164, PROCESS, QUOTE_EMAIL,
+    RELEASE_PAGES, ROUTES, SERVICES,
 )
 from quote_flow import render_quote
 from quote_worksheet import render_quote_worksheet
@@ -124,11 +124,8 @@ class Page:
                  self.link("safety", self.t("Scaffold safety", "Sécurité des échafaudages")),
                  self.link("ontario", "Ontario"), self.link("area", self.t("Service area", "Territoire desservi")),
                  self.link("about", self.t("About", "À propos")), self.link("privacy", self.t("Privacy", "Confidentialité")))
-        return f'''<footer><div class="frame footer-row"><div>{self.wordmark()}<p lang="en">{DIVISION_DISCLOSURE}</p>
-<address><a class="business-phone" href="tel:{PHONE_E164}">{self.t("Call", "Appelez le")} {PHONE_DISPLAY}</a>
-<div class="footer-mail"><strong>{self.t("Mailing address", "Adresse postale")}</strong><br>
-{MAILING_ADDRESS["streetAddress"]}<br>
-{MAILING_ADDRESS["addressLocality"]}, {MAILING_ADDRESS["addressRegion"]} {MAILING_ADDRESS["postalCode"]}</div></address></div>
+        return f'''<footer><div class="frame footer-row"><div>{self.wordmark()}
+<p><a class="business-phone" href="tel:{PHONE_E164}">{self.t("Call", "Appelez le")} {PHONE_DISPLAY}</a></p></div>
 <nav aria-label="{self.t("Footer","Pied de page")}">{"".join(links)}</nav></div></footer>'''
 
     def service_cards(self):
@@ -335,10 +332,7 @@ class Page:
         if self.key != "404":
             meta = f'<link rel="canonical" href="{canonical}">'+''.join(f'<link rel="alternate" hreflang="{LANGUAGES[code]}" href="{DOMAIN}{path}">' for code,path in zip(LANGUAGES,ROUTES[self.key]))
             org = {"@type":"Organization","@id":DOMAIN+"/#organization","name":BRAND,"url":DOMAIN+"/",
-                   "logo": DOMAIN + "/assets/brand/crossbrace.png", "telephone": PHONE_E164,
-                   "parentOrganization": {"@type": "Organization", "name": PARENT_COMPANY,
-                                          "address": {"@type": "PostalAddress", "name": self.t("Mailing address", "Adresse postale"),
-                                                      **MAILING_ADDRESS}}}
+                   "logo": DOMAIN + "/assets/brand/crossbrace.png", "telephone": PHONE_E164}
             graph = [org]
             if self.key != "home":
                 parents = {"ontario": "area", "catalogue": "services", "checklist": "services", "worksheet": "buyers", "safety": "buyers", **dict.fromkeys(SERVICES, "services"), **dict.fromkeys(CITY_PAGES, "ontario")}

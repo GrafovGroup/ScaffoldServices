@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scaffold_safety import REVIEWED, SECTIONS, SOURCES
 from safety_guide import PDF_PATHS
-from site_data import DIVISION_DISCLOSURE, DOMAIN, LANGUAGES, PAGES, PHONE_DISPLAY, PHONE_E164, ROUTES
+from site_data import DOMAIN, LANGUAGES, PAGES, PHONE_DISPLAY, PHONE_E164, ROUTES
 
 
 TITLES = PAGES["safety"][0]
@@ -91,14 +91,13 @@ def draw_frame(canvas, doc, index):
     canvas.line(left, PAGE_HEIGHT - 72, left + 30, PAGE_HEIGHT - 72)
     canvas.setFillColor(INK)
     canvas.setFont("Vera", 8.2)
-    canvas.drawString(left, 40, DIVISION_DISCLOSURE)
     canvas.drawRightString(right, 40, PHONE_DISPLAY)
     canvas.linkURL("tel:" + PHONE_E164, (right - 80, 36, right, 49))
     canvas.setFillColor(MUTED)
     route = ROUTES["safety"][index]
     printed_url = PUBLICATION_NAME + route
-    canvas.drawString(left, 25, printed_url)
-    canvas.linkURL(DOMAIN + route, (left, 22, left + pdfmetrics.stringWidth(printed_url, "Vera", 8.2), 34))
+    canvas.drawString(left, 40, printed_url)
+    canvas.linkURL(DOMAIN + route, (left, 37, left + pdfmetrics.stringWidth(printed_url, "Vera", 8.2), 49))
     canvas.drawRightString(right, 25, f"{doc.page}")
     canvas.restoreState()
 
