@@ -12,7 +12,9 @@ NEWMARKET_PERMIT = "https://www.newmarket.ca/roads-transportation/roads-sidewalk
 YORK_PEEL_GUIDES = {
     "brampton": {
         "city": "Brampton",
-        "title": ("Commercial scaffolding in Brampton", "Échafaudages commerciaux à Brampton"),
+        "title": ("Commercial Scaffold Rental & Installation in Brampton",
+                  "Location d’échafaudages commerciaux avec montage à Brampton"),
+        "compact_french_heading": True,
         "description": (
             "Request scaffold access for a brick storefront in downtown Brampton or an interior repair in Bramalea. See what to include in your quote request.",
             "Demandez une soumission pour un échafaudage en façade au centre-ville de Brampton ou pour des travaux intérieurs à Bramalea. Voyez quels détails fournir.",
@@ -56,7 +58,9 @@ YORK_PEEL_GUIDES = {
     },
     "vaughan": {
         "city": "Vaughan",
-        "title": ("Commercial scaffolding in Vaughan", "Échafaudages commerciaux à Vaughan"),
+        "title": ("Commercial Scaffold Rental & Installation in Vaughan",
+                  "Location d’échafaudages commerciaux avec montage à Vaughan"),
+        "compact_french_heading": True,
         "description": (
             "Plan scaffold access for an office atrium in Vaughan Metropolitan Centre or a storefront sign on Woodbridge Avenue. Request a quote for your site.",
             "Planifiez l’accès à un atrium au Vaughan Metropolitan Centre ou à une enseigne sur l’avenue Woodbridge. Demandez une soumission pour votre chantier.",
