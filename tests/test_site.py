@@ -196,13 +196,13 @@ class BilingualSite(unittest.TestCase):
                     "#services" if key == "home" else ROUTES["services"][locale_index],
                     ROUTES["examples"][locale_index], ROUTES["area"][locale_index],
                 ])
-            for landmark in ("header", "footer"):
+            for landmark, asset in (("header", "brand/crossbrace-reverse.svg"), ("footer", "brand/crossbrace.svg")):
                 with self.subTest(route=route, landmark=landmark):
                     home = ROUTES["home"][locale_index]
                     marks = root.findall(f".//{landmark}//a[@href='{home}']//img")
                     self.assertEqual(len(marks), 1)
                     image = marks[0]
-                    self.assertEqual(image.get("src"), build.asset_url("brand/crossbrace-reverse.svg"))
+                    self.assertEqual(image.get("src"), build.asset_url(asset))
                     self.assertEqual(image.get("alt"), "Scaffold Services")
                     drawing = ET.parse(self.dist / image.get("src").lstrip("/")).getroot()
                     _, _, width, height = map(float, drawing.get("viewBox").split())
@@ -361,6 +361,11 @@ class BilingualSite(unittest.TestCase):
         for route, (key, index, root) in self.pages.items():
             with self.subTest(route=route):
                 footer = root.find(".//body/footer")
+                lettering = footer.find(".//img[@class='footer-lettering']")
+                self.assertEqual(lettering.get("src"), build.asset_url("brand/crossbrace-footer-type.svg"))
+                self.assertEqual(lettering.get("alt"), "")
+                contact_quote = footer.find(".//div[@class='footer-contact']//li[last()]/a")
+                self.assertEqual(contact_quote.get("href"), root.find(".//header//a[@class='nav-quote']").get("href"))
                 copy = " ".join(visitor_text(footer).split())
                 self.assertNotRegex(copy, r"(?i)High Intent Inc|mailing address|adresse postale|200 Green Lane|PMB # 222|L9N 0V2")
                 phone_links = [link for link in footer.findall(".//a[@href]") if link.get("href").startswith("tel:")]
@@ -594,13 +599,15 @@ class BilingualSite(unittest.TestCase):
                 self.assertEqual(len(ids), len(set(ids)))
                 labels = {label.get("for") for label in root.findall(".//label")
                           if "".join(label.itertext()).strip()}
+                decorative_wordmark = root.find(".//footer//img[@class='footer-lettering']")
                 for el in root.iter():
                     if el.tag in {"input", "select", "textarea"} and el.get("type") != "hidden":
                         self.assertIn(el.get("id"), labels)
                     for attr in ("aria-controls", "aria-describedby", "aria-labelledby"):
                         self.assertTrue(set(el.get(attr, "").split()).issubset(ids))
                     if el.tag == "img":
-                        self.assertTrue(el.get("alt") and el.get("width") and el.get("height"))
+                        self.assertTrue(el.get("alt") or el is decorative_wordmark)
+                        self.assertTrue(el.get("width") and el.get("height"))
                 hrefs = {link.get("href") for link in root.findall(".//a")}
                 required = ("home", "services", "buyers", "area", "quote", "about", "privacy")
                 paths = {urlsplit(href).path for href in hrefs}

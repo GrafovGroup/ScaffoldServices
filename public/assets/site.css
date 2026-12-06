@@ -203,15 +203,55 @@ p { max-width: 68ch; }
 .action-strip .frame > div { min-width: 0; max-width: 100%; }
 .action-strip p { margin-top: 1rem; color: #d2d2ce; }
 .action-strip .button { flex: none; color: var(--ink); background: white; }
-footer nav a { font-size: .91rem; font-weight: 550; text-decoration: none; }
-footer nav a:hover { text-decoration: underline; text-underline-offset: .35em; }
-footer { color: var(--paper); background: var(--ink); }
-.footer-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; padding-block: 3rem; border-top: 1px solid #464642; }
-.footer-row .wordmark img { width: 11rem; }
-.footer-row p { margin-top: .85rem; font-size: .91rem; }
 .business-phone { white-space: nowrap; }
-.footer-row .business-phone { display: inline-block; padding-block: .3rem; font-weight: 600; }
-.footer-row nav { display: grid; grid-template-columns: repeat(2,auto); gap: .75rem 2.5rem; }
+.site-footer { --footer-rule: #393939; padding-top: 1rem; color: #bcbcbc; background: var(--ink); }
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.25rem 2rem;
+  align-items: start;
+  padding-top: clamp(2rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--footer-rule);
+}
+.footer-brand .wordmark { width: 9.5rem; min-height: 0; padding: .3rem .65rem; background: white; }
+.footer-brand .wordmark img { width: 100%; }
+.footer-brand p { max-width: 28ch; margin-top: 1rem; color: #a7a7a7; line-height: 1.5; }
+.footer-columns h2 { margin-bottom: .7rem; color: var(--orange); font: 600 .79rem/1.3 var(--body); letter-spacing: .09em; }
+.footer-columns ul { display: grid; gap: .2rem; margin: 0; padding: 0; list-style: none; }
+.footer-columns li a { display: inline-block; padding-block: .25rem; text-decoration: none; }
+.site-footer a:hover { color: white; text-decoration: underline; text-underline-offset: .25em; }
+.site-footer a:focus-visible { outline-color: var(--orange); }
+.footer-divider {
+  display: flex;
+  align-items: center;
+  gap: clamp(.65rem, 1.6vw, 1.3rem);
+  max-width: none;
+  margin-top: clamp(2.75rem, 4.6vw, 4.25rem);
+  color: #a3a3a3;
+  font: 600 .75rem/1.4 var(--body);
+  letter-spacing: .1em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.footer-divider::before, .footer-divider::after { content: ""; flex: 1; min-width: 1rem; border-top: 1px solid var(--footer-rule); }
+.footer-lettering { width: 100%; height: auto; margin-block: clamp(2.6rem, 6.4vw, 5.6rem) clamp(2.75rem, 5.6vw, 5rem); }
+.footer-fineprint { display: flex; flex-wrap: wrap; align-items: baseline; gap: .65rem 1.4rem; padding-bottom: 1rem; color: #a3a3a3; font-size: .84rem; }
+.footer-fineprint small { font-size: inherit; }
+.footer-fineprint small:last-child { margin-inline-start: auto; }
+@media (max-width: 58rem) {
+  .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 40rem) {
+  .footer-columns { gap: 1.8rem 1rem; }
+  .footer-brand, .footer-contact { grid-column: 1 / -1; }
+  .footer-columns ul { gap: 0; }
+  .footer-columns li a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .footer-fineprint { align-items: start; flex-direction: column; gap: .4rem; }
+  .footer-fineprint small:last-child { margin-inline-start: 0; }
+}
+@media (max-width: 23rem) {
+  .footer-columns { grid-template-columns: minmax(0, 1fr); }
+}
 .crumb { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .5rem; padding-top: 2.4rem; font-size: .8rem; color: var(--sub); }
 .crumb > a:first-child::before { content: ""; display: inline-block; width: .43rem; height: .43rem; margin-right: .7rem; border-radius: 50%; background: var(--orange); }
 .page-intro { padding-block: clamp(2.2rem,4vw,4rem) clamp(2.5rem,4vw,4rem); }
@@ -307,11 +347,10 @@ footer { color: var(--paper); background: var(--ink); }
   .process li, .process li + li { border: none; border-top: 1px solid #474744; padding: 1.4rem 0; }
   .process li:last-child { padding-bottom: 0; }
   .process li svg { margin-bottom: .85rem; }
-  .action-strip .frame, .footer-row { flex-direction: column; align-items: start; }
+  .action-strip .frame { flex-direction: column; align-items: start; }
   .service-card > div { padding: 1.4rem; }
   .service-index .service-card { gap: .5rem; }
   .action-strip .button { width: 100%; }
-  .footer-row nav { grid-template-columns: 1fr 1fr; gap: .8rem 1.25rem; }
   .crumb { padding-top: 1.6rem; }
   .detail-hero:not(.city-hero) > .photo { aspect-ratio: 1.3; }
   .geo-intro { padding-block: 2.25rem var(--section-space); }

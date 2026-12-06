@@ -27,6 +27,8 @@ OUT = ROOT / 'dist'
 CANDIDATE_OUT = ROOT / 'dist-release'
 SEARCH_EXCLUDED = {'quote', 'privacy', '404'}
 WORDMARK = "brand/crossbrace-reverse.svg"
+FOOTER_LOGO = "brand/crossbrace.svg"
+FOOTER_LETTERING = "brand/crossbrace-footer-type.svg"
 ORGANIZATION_LOGO = "brand/crossbrace.png"
 SOCIAL_CARD = "brand/social.png"
 
@@ -71,10 +73,15 @@ class Page:
         label = self.t("Request a quote", "Demander une soumission")
         return f'<a class="button primary" href="{escape(self.quote_url(service))}">{label}</a>'
 
-    def wordmark(self):
+    def navigation_quote_url(self):
+        if self.key == "quote":
+            return "#main"
+        return self.quote_url(self.key if self.key in SERVICES else "")
+
+    def wordmark(self, artwork=WORDMARK):
         label = self.t(f"{BRAND} home", f"{BRAND} – Accueil")
         return (f'<a class="wordmark" href="{self.url("home")}" aria-label="{label}">'
-                f'<img src="{asset_url(WORDMARK)}" width="389" height="89" alt="{BRAND}"></a>')
+                f'<img src="{asset_url(artwork)}" width="389" height="89" alt="{BRAND}"></a>')
 
     def photo(self, asset, hero=False):
         if self.key in CITY_PAGES:
@@ -111,25 +118,49 @@ class Page:
             href = "#services" if self.key == "home" and key == "services" else self.url(key)
             current = ' aria-current="page"' if key == self.key else ' class="current"' if key == active else ''
             links.append(f'<a href="{href}"{current}>{label}</a>')
-        quote = "#main" if self.key == "quote" else self.quote_url(self.key if self.key in SERVICES else "")
         return f'''<a class="skip" href="#main">{self.t("Skip to content","Aller au contenu")}</a>
 <header class="mast"><div class="mast-inner">{self.wordmark()}
 <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu</button>
 <nav id="site-navigation" class="site-nav" aria-label="{self.t("Main navigation","Navigation principale")}">{''.join(links)}</nav>
 <div class="utilities"><nav class="languages" aria-label="{self.t("Language","Langue")}">{''.join(locales)}</nav>
-<a class="nav-quote" href="{escape(quote, quote=True)}" aria-label="{self.t("Request a quote","Demander une soumission")}">{self.t("Get a quote","Soumission")}</a>
+<a class="nav-quote" href="{escape(self.navigation_quote_url())}" aria-label="{self.t("Request a quote","Demander une soumission")}">{self.t("Get a quote","Soumission")}</a>
 </div></div></header>'''
 
     def footer(self):
-        links = (self.link("services", "Services"), self.link("catalogue", self.t("Access packages", "Forfaits d’accès")),
-                 self.link("examples", self.t("Project examples", "Exemples de projets")),
-                 self.link("buyers", self.t("Contractors & property managers", "Entrepreneurs et gestionnaires")),
-                 self.link("safety", self.t("Scaffold safety", "Sécurité des échafaudages")),
-                 self.link("ontario", "Ontario"), self.link("area", self.t("Service area", "Territoire desservi")),
-                 self.link("about", self.t("About", "À propos")), self.link("privacy", self.t("Privacy", "Confidentialité")))
-        return f'''<footer><div class="frame footer-row"><div>{self.wordmark()}
-<p><a class="business-phone" href="tel:{PHONE_E164}">{self.t("Call", "Appelez le")} {PHONE_DISPLAY}</a></p></div>
-<nav aria-label="{self.t("Footer","Pied de page")}">{"".join(links)}</nav></div></footer>'''
+        t = self.t
+        quick_links = (("home", t("Home", "Accueil")), ("about", t("About us", "À propos")),
+                       ("examples", t("Project examples", "Exemples de projets")),
+                       ("buyers", t("Buyer guide", "Guide d’achat")),
+                       ("area", t("Service area", "Territoire desservi")),
+                       ("ontario", t("Ontario city guides", "Villes de l’Ontario")))
+        service_links = (("services", t("All services", "Tous les services")),
+                         ("exterior", t("Storefronts & façades", "Devantures et façades")),
+                         ("interior", t("Interior scaffolding", "Échafaudages intérieurs")),
+                         ("catalogue", t("Access packages", "Forfaits d’accès")),
+                         ("checklist", t("Site visit checklist", "Liste de visite de chantier")),
+                         ("safety", t("Scaffold safety", "Sécurité des échafaudages")))
+
+        def link_list(links):
+            return "".join(f"<li>{self.link(key, label)}</li>" for key, label in links)
+
+        return f'''<footer id="footer" class="site-footer"><div class="frame">
+<div class="footer-columns">
+<div class="footer-brand">{self.wordmark(FOOTER_LOGO)}
+<p>{t("Commercial scaffold rentals across Canada, with delivery, installation, dismantling and pickup.", "Location d’échafaudages commerciaux partout au Canada, avec livraison, montage, démontage et reprise.")}</p></div>
+<nav aria-labelledby="footer-quick"><h2 id="footer-quick">{t("Quick links", "Liens rapides")}</h2>
+<ul>{link_list(quick_links)}</ul></nav>
+<nav aria-labelledby="footer-services"><h2 id="footer-services">Services</h2>
+<ul>{link_list(service_links)}</ul></nav>
+<div class="footer-contact"><h2>Contact</h2><ul>
+<li><a class="business-phone" href="tel:{PHONE_E164}">{t("Call", "Appelez le")} {PHONE_DISPLAY}</a></li>
+<li><a href="{escape(self.navigation_quote_url())}">{t("Request a quote", "Demander une soumission")}</a></li></ul></div>
+</div>
+<p class="footer-divider">{t("Proudly made in Canada", "Une marque fièrement créée au Canada")}</p>
+<img class="footer-lettering" src="{asset_url(FOOTER_LETTERING)}" width="589" height="41" alt="" loading="lazy">
+<div class="footer-fineprint"><small>{t("© 2026 Scaffold Services. All rights reserved.", "© 2026 Scaffold Services. Tous droits réservés.")}</small>
+{self.link("privacy", t("Privacy", "Confidentialité"))}
+<small>{t("Canada · Commercial scaffolding", "Canada · Échafaudages commerciaux")}</small></div>
+</div></footer>'''
 
     def service_cards(self):
         options = [
@@ -415,7 +446,8 @@ def build(release_candidate=False):
         stage = Path(tmp)
         shutil.copytree(ROOT / 'public', stage, dirs_exist_ok=True)
         versioned_assets = [*ASSETS.glob("*.css"), *ASSETS.glob("*.js"),
-                            ASSETS / WORDMARK, ASSETS / ORGANIZATION_LOGO, ASSETS / SOCIAL_CARD]
+                            ASSETS / WORDMARK, ASSETS / FOOTER_LOGO, ASSETS / FOOTER_LETTERING,
+                            ASSETS / ORGANIZATION_LOGO, ASSETS / SOCIAL_CARD]
         for source in versioned_assets:
             shutil.copy2(source, stage / asset_url(source.relative_to(ASSETS)).lstrip("/"))
         if not release_candidate:

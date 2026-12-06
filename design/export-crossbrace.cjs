@@ -21,6 +21,22 @@ ${background}${group}
 `;
 }
 
+function footerWordmark(primary) {
+  const words = ["SCAFFOLD", "SERVICES"].map(word => {
+    const path = primary.match(new RegExp('<path aria-label="' + word + '" d="[^"]+"\\s*/>'));
+    if (!path) throw new Error("Missing word outline: " + word);
+    return path[0];
+  });
+  // Lift the second line to the first baseline and leave half a cap height between words.
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="102 1 589 41" role="img" aria-labelledby="title" fill="${inks.ground}">
+  <title id="title">Scaffold Services</title>
+  ${primary.match(/<metadata>[\s\S]*?<\/metadata>/)?.[0] || ""}
+  ${words[0]}
+  <g transform="translate(303 -45.66)">${words[1]}</g>
+</svg>
+`;
+}
+
 async function save(name, svg) {
   await fs.writeFile(path.join(directory, name), svg);
 }
@@ -34,6 +50,7 @@ async function exportAssets() {
 
   await save("crossbrace-reverse.svg", reverse);
   await save("crossbrace-mono.svg", mono);
+  await save("crossbrace-footer-type.svg", footerWordmark(primary));
   await save("crossbrace-compact.svg", emblemDocument(emblem));
   const tile = '  <rect x="-4.23" y="-3.67" width="96" height="96" rx="8" fill="' + inks.ink + '"/>\n';
   await save("favicon.svg", emblemDocument(paint(emblem, "emblem", inks.orange), tile));

@@ -6,8 +6,9 @@ The owner selected the Crossbrace emblem on 5 December 2026 and Russo One letter
 
 | Use | File |
 | --- | --- |
-| Light backgrounds | [Primary editable SVG](../public/assets/brand/crossbrace.svg) |
-| Dark backgrounds, including the shared header and footer | [Reverse SVG](../public/assets/brand/crossbrace-reverse.svg) |
+| Light backgrounds, including the white footer badge | [Primary editable SVG](../public/assets/brand/crossbrace.svg) |
+| Dark backgrounds, including the shared header | [Reverse SVG](../public/assets/brand/crossbrace-reverse.svg) |
+| Full-width footer lettering | [Single-line white wordmark](../public/assets/brand/crossbrace-footer-type.svg) |
 | Single-ink reproduction | [Monochrome SVG](../public/assets/brand/crossbrace-mono.svg) |
 | Small square placements where the name already appears nearby | [Compact emblem](../public/assets/brand/crossbrace-compact.svg) |
 | Browser tab | [Favicon](../public/assets/brand/favicon.svg) |
@@ -34,7 +35,9 @@ Set the main headings in **Zalando Sans Expanded 900**. Use **Inter** for menus,
 
 Earlier lettering studies paired the emblem with three other typefaces. [Barlow Semi Condensed](logos/type-options/barlow-semi-condensed.svg) · [Archivo Black](logos/type-options/archivo-black.svg) · [Space Mono](logos/type-options/space-mono.svg)
 
-Use the reverse lockup in the compact dark header on every public-facing English and French route. Its three primary links are Services, Projects and Service area, localized as Services, Projets and Territoire desservi. On a homepage, Services jumps to the service selector. Elsewhere it opens the Services overview in the current language. Keep the language switch visible and the mobile quote action pinned, including when the menu is open. The dark footer also uses the reverse lockup.
+Use the reverse lockup in the compact dark header on every public-facing English and French route. Its three primary links are Services, Projects and Service area, localized as Services, Projets and Territoire desservi. On a homepage, Services jumps to the service selector. Elsewhere it opens the Services overview in the current language. Keep the language switch visible and the mobile quote action pinned, including when the menu is open.
+
+In the footer, place the primary logo on a white badge beside the navigation and contact details. Set the two Russo One words on one line below the Canadian origin statement. Scale the lettering to the width of the content while preserving its 589 × 41 proportions.
 
 The Service selector gives exterior and interior access equal prominence on each homepage, with a distinct scene and a direct link to each service. Below the selector, use the original corner-building render in English and the architectural model in French. [Media record](../docs/MEDIA.md)
 
