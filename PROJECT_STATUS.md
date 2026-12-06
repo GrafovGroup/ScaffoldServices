@@ -8,7 +8,7 @@
 
 **5 December 2026 · Published on WHC.** Release `594c2ff06f6a313add0cd596a45eb899ca935aa6` adds 22 localized package pages and distinct English and French editorial scenes. All 470 public resources matched the tested build over HTTPS. [Public site](https://scaffoldservices.ca/) · [Git revision](https://github.com/GrafovGroup/ScaffoldServices/commit/594c2ff06f6a313add0cd596a45eb899ca935aa6)
 
-The owner selected **Crossbrace** for Scaffold Services. Both languages use the original outlined wordmark and braced emblem, black ink, an off-white ground and construction orange. The December 5 release paired a light masthead with a three-line headline and a storefront scene inspired by the Climvora layout. The current preview uses self-hosted Barlow Semi Condensed for the menus and headings, with Barlow for running text. The [brand guide](design/BRAND_GUIDE.md) identifies the artwork, font sources and sizing rules.
+The owner selected **Russo One** for the two-line Scaffold Services wordmark on 6 December 2026. The English and French previews align the original orange Crossbrace emblem to the full height of the lettering. Menus and headings use self-hosted Barlow Semi Condensed, with Barlow for running text. [Brand guide and sizing rules](design/BRAND_GUIDE.md)
 
 ## Scope and evidence
 

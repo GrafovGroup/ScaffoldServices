@@ -78,7 +78,7 @@ p { max-width: 68ch; }
   border-radius: 50%;
   background: var(--orange);
 }
-.wordmark { display: inline-flex; align-items: center; vertical-align: middle; }
+.wordmark { display: inline-flex; min-height: 2.75rem; align-items: center; vertical-align: middle; }
 .wordmark img { height: auto; }
 .mast {
   position: sticky;

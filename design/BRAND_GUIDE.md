@@ -1,6 +1,6 @@
 # Scaffold Services · Crossbrace
 
-The owner selected Crossbrace on 5 December 2026 for the English and Canadian French previews. Use the same outlined name, **Scaffold Services**, in both languages. The customer-facing header and footer link the logo to the home page in the visitor’s language.
+The owner selected the Crossbrace emblem on 5 December 2026 and Russo One lettering on 6 December. Both the English and Canadian French previews use the same two-line name, **Scaffold Services**. The header and footer logos link to the home page in the visitor’s language.
 
 ## Artwork
 
@@ -11,16 +11,16 @@ The owner selected Crossbrace on 5 December 2026 for the English and Canadian Fr
 | Single-ink reproduction | [Monochrome SVG](../public/assets/brand/crossbrace-mono.svg) |
 | Small square placements where the name already appears nearby | [Compact emblem](../public/assets/brand/crossbrace-compact.svg) |
 | Browser tab | [Favicon](../public/assets/brand/favicon.svg) |
-| Raster applications on light backgrounds | [Transparent PNG, 894 × 267](../public/assets/brand/crossbrace.png) |
+| Raster applications on light backgrounds | [Transparent PNG, 894 × 205](../public/assets/brand/crossbrace.png) |
 | Shared English and French link previews | [Social image, 1200 × 630](../public/assets/brand/social.png) |
 
-The primary SVG contains both outlined words and the original diagonal brace silhouette. The uprights and diagonal share one continuous outline to avoid fine seams when reduced. The lettering is adapted from Barlow Condensed Semibold. The vector paths preserve the approved forms on devices without that font.
+The original uprights and diagonal form one continuous outline. Both words use outlines from Russo One by Jovanny Lemonad, so the logo renders independently of the browser’s installed fonts. [Selected lettering study](logos/type-options/russo-one.svg) · [Russo One licence](https://github.com/google/fonts/blob/main/ofl/russoone/OFL.txt)
 
 ## Alignment and spacing
 
-Use the entire lockup at its intrinsic 298 × 89 ratio. Its emblem and two-line word block both run from y = 2 to y = 86.66. The gap between the painted emblem and the first letter is 17.20 units, about one-fifth of the emblem height. Keep one such gap clear around the visible mark. At the 136 CSS px minimum, allow 8 px of clear space on each side. Use the compact emblem for smaller square applications.
+Scale the complete logo uniformly from its 389 × 89 viewBox. The emblem and stacked words share the same top and bottom edges, from y = 2 to y = 86.66. Both words start at x = 102.731, leaving a 17.20-unit gap from the emblem.
 
-At a rendered width of 136 px, the light and reverse versions both have 39 px of visible height for the brace and lettering, with 8 px between them. At 298 px, both parts have 85 px of visible height, with a 17 px gap. Measurements use half-opacity as the painted-edge threshold. Resize the complete SVG uniformly so these relationships hold in both languages.
+At the 136 CSS px mobile header width, the emblem and stacked words are each about 30 px tall, with about 6 px between them. Keep at least one emblem-to-word gap clear around the mark, with a minimum of 8 px on each side at mobile size. Use the compact emblem for smaller square placements.
 
 ## Colour and type
 
@@ -32,7 +32,7 @@ At a rendered width of 136 px, the light and reverse versions both have 39 px of
 
 Set menus in **Barlow Semi Condensed 600**, headings in **Barlow Semi Condensed 700**, and running text and form fields in **Barlow**. Self-host the Latin webfonts for both languages and keep the Crossbrace wordmark as outlined artwork. [Font files and licences](../public/assets/fonts/)
 
-Three lettering studies pair the existing emblem with different outlined typefaces for review. [Barlow Semi Condensed](logos/type-options/barlow-semi-condensed.svg) · [Archivo Black](logos/type-options/archivo-black.svg) · [Space Mono](logos/type-options/space-mono.svg)
+Earlier lettering studies paired the emblem with three other typefaces. [Barlow Semi Condensed](logos/type-options/barlow-semi-condensed.svg) · [Archivo Black](logos/type-options/archivo-black.svg) · [Space Mono](logos/type-options/space-mono.svg)
 
 Use the reverse lockup in the compact dark header on every public-facing English and French route. Its three primary links are Services, Projects and Service area, localized as Services, Projets and Territoire desservi. On a homepage, Services jumps to the service selector. Elsewhere it opens the Services overview in the current language. Keep the language switch visible and the mobile quote action pinned, including when the menu is open. The dark footer also uses the reverse lockup.
 

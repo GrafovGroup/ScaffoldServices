@@ -75,7 +75,7 @@ def draw_frame(canvas, doc, index):
     right = PAGE_WIDTH - left
     canvas.saveState()
     canvas.drawImage(str(ROOT / "public/assets/brand/crossbrace.png"), left, PAGE_HEIGHT - 60,
-                     width=101, height=101 * 89 / 298, mask="auto")
+                     width=132, height=30, preserveAspectRatio=True, anchor="w", mask="auto")
     canvas.setFillColor(INK)
     canvas.setFont("Vera-Bold", 9)
     canvas.drawRightString(right, PAGE_HEIGHT - 41, PUBLICATION_NAME)

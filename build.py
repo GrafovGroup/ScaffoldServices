@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
 
-from assets import asset_url
+from assets import ASSETS, asset_url
 from city_content import CITY_PAGES, city_name
 from city_landing import render_city
 from site_data import (
@@ -26,6 +26,9 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'dist'
 CANDIDATE_OUT = ROOT / 'dist-release'
 SEARCH_EXCLUDED = {'quote', 'privacy', '404'}
+WORDMARK = "brand/crossbrace-reverse.svg"
+ORGANIZATION_LOGO = "brand/crossbrace.png"
+SOCIAL_CARD = "brand/social.png"
 
 
 def scene_descriptions():
@@ -71,7 +74,7 @@ class Page:
     def wordmark(self):
         label = self.t(f"{BRAND} home", f"{BRAND} – Accueil")
         return (f'<a class="wordmark" href="{self.url("home")}" aria-label="{label}">'
-                f'<img src="/assets/brand/crossbrace-reverse.svg" width="298" height="89" alt="{BRAND}"></a>')
+                f'<img src="{asset_url(WORDMARK)}" width="389" height="89" alt="{BRAND}"></a>')
 
     def photo(self, asset, hero=False):
         if self.key in CITY_PAGES:
@@ -323,7 +326,7 @@ class Page:
             cover, alt = next(iter(self.scenes.items()))
             image, width, height = f"/assets/scenes/{cover}.webp", 1440, 960
         else:
-            image, width, height, alt = "/assets/brand/social.png", 1200, 630, BRAND
+            image, width, height, alt = asset_url(SOCIAL_CARD), 1200, 630, BRAND
         title = escape(self.title(self.key)) + " | " + BRAND
         desc = escape(self.pages[self.key][1][self.i],quote=True)
         canonical = DOMAIN+self.url(self.key)
@@ -332,7 +335,7 @@ class Page:
         if self.key != "404":
             meta = f'<link rel="canonical" href="{canonical}">'+''.join(f'<link rel="alternate" hreflang="{LANGUAGES[code]}" href="{DOMAIN}{path}">' for code,path in zip(LANGUAGES,ROUTES[self.key]))
             org = {"@type":"Organization","@id":DOMAIN+"/#organization","name":BRAND,"url":DOMAIN+"/",
-                   "logo": DOMAIN + "/assets/brand/crossbrace.png", "telephone": PHONE_E164,
+                   "logo": DOMAIN + asset_url(ORGANIZATION_LOGO), "telephone": PHONE_E164,
                    "areaServed": {"@type": "Country", "name": SERVICE_COUNTRY}}
             graph = [org]
             if self.key != "home":
@@ -411,9 +414,10 @@ def build(release_candidate=False):
     with TemporaryDirectory(prefix="scaffold-build-",dir=ROOT) as tmp:
         stage = Path(tmp)
         shutil.copytree(ROOT / 'public', stage, dirs_exist_ok=True)
-        for source in (ROOT / "public" / "assets").iterdir():
-            if source.suffix in {".css", ".js"}:
-                shutil.copy2(source, stage / asset_url(source.name).lstrip("/"))
+        versioned_assets = [*ASSETS.glob("*.css"), *ASSETS.glob("*.js"),
+                            ASSETS / WORDMARK, ASSETS / ORGANIZATION_LOGO, ASSETS / SOCIAL_CARD]
+        for source in versioned_assets:
+            shutil.copy2(source, stage / asset_url(source.relative_to(ASSETS)).lstrip("/"))
         if not release_candidate:
             shutil.copytree(ROOT / 'design', stage / 'design')
         namespaces = {"xmlns": "http://www.sitemaps.org/schemas/sitemap/0.9"}

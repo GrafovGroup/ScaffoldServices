@@ -202,7 +202,7 @@ class BilingualSite(unittest.TestCase):
                     marks = root.findall(f".//{landmark}//a[@href='{home}']//img")
                     self.assertEqual(len(marks), 1)
                     image = marks[0]
-                    self.assertEqual(image.get("src"), "/assets/brand/crossbrace-reverse.svg")
+                    self.assertEqual(image.get("src"), build.asset_url("brand/crossbrace-reverse.svg"))
                     self.assertEqual(image.get("alt"), "Scaffold Services")
                     drawing = ET.parse(self.dist / image.get("src").lstrip("/")).getroot()
                     _, _, width, height = map(float, drawing.get("viewBox").split())
@@ -248,7 +248,7 @@ class BilingualSite(unittest.TestCase):
                 meta = {el.get("property"): el.get("content") for el in root.findall("head/meta[@property]")}
                 if key in {"checklist", "worksheet", "safety", "quote", "privacy", "404"}:
                     self.assertFalse(images)
-                    self.assertEqual(meta["og:image"], DOMAIN + "/assets/brand/social.png")
+                    self.assertEqual(meta["og:image"], DOMAIN + build.asset_url("brand/social.png"))
                     continue
                 self.assertTrue(images)
                 self.assertEqual(meta["og:image"], DOMAIN + images[0].get("src"))

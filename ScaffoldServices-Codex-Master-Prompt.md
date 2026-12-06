@@ -77,7 +77,7 @@ Use the same compact dark header on every public-facing route in English and Can
 
 #### Homepage copy and visual direction
 
-Use the Service selector chosen on 6 December 2026 for the English and Canadian French homepage preview. Retain the Crossbrace lockup and its original emblem-to-lettering ratio in both languages. Use ink `#0B0B0B`, ground `#EFEFEC` and construction orange `#FF5A1F`. Use self-hosted Barlow Semi Condensed for menus (600) and headings (700). Use Barlow for running text and form fields. The brand guide documents the artwork and font files.
+Use the Service selector chosen on 6 December 2026 for the English and Canadian French homepage preview. In both languages, use the original Crossbrace emblem beside the two lines of outlined Russo One lettering. Scale the complete logo uniformly so the emblem shares the top and bottom edges of the words. Use ink `#0B0B0B`, ground `#EFEFEC` and construction orange `#FF5A1F`. Use self-hosted Barlow Semi Condensed for menus (600) and headings (700). Use Barlow for running text and form fields. The brand guide documents the artwork and font files.
 
 Below the shared header, open with “Where do you need access?” in English and “Où faut-il un échafaudage?” in Canadian French. State that Scaffold Services provides commercial scaffold rentals across Canada and is a brand proudly made in Canada. Present two equally prominent choices, exterior access and interior access, each linking directly to its localized service page.
 
