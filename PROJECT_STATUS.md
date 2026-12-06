@@ -1,6 +1,6 @@
 # Scaffold Services project status
 
-**6 December 2026 · Homepage preview.** The owner selected the Service selector for the English and Canadian French homepages. A compact dark header and two direct service choices put exterior and interior access first. The quote action stays pinned on mobile. Each homepage’s original building render appears farther down the page. Other pages use the shared masthead. This selection applies to the preview.
+**6 December 2026 · Service selector published on WHC.** Both homepages open with exterior and interior access choices. The compact dark header keeps the quote action visible on mobile. WHC installed the six changed files from revision `613d5a40f44b2505f0935c920f7ae0fd3d9740d9` after verifying a private backup. All 472 public resources matched the release build over HTTPS. [English homepage](https://scaffoldservices.ca/) · [French homepage](https://scaffoldservices.ca/fr/) · [Published revision](https://github.com/GrafovGroup/ScaffoldServices/commit/613d5a40f44b2505f0935c920f7ae0fd3d9740d9)
 
 **5 December 2026 · Published on WHC.** Release `594c2ff06f6a313add0cd596a45eb899ca935aa6` adds 22 localized package pages and distinct English and French editorial scenes. All 470 public resources matched the tested build over HTTPS. [Public site](https://scaffoldservices.ca/) · [Git revision](https://github.com/GrafovGroup/ScaffoldServices/commit/594c2ff06f6a313add0cd596a45eb899ca935aa6)
 
@@ -29,6 +29,8 @@ The current build has 67 regular page pairs and a pair of localized 404s, for 13
 Customers can request nine types of trade access and two installed equipment configurations. The new scopes serve window perimeter sealant, low-rise cladding repairs and high-wall acoustic panels. Each package has its own page in each language, with planning guidance, two practical questions and a quote link that carries the package and service. The forms preserve the city from a local project enquiry and support same-tab language switching. User-entered addresses and postal codes stay out of URLs. The private test flow supports project photos. The public form submits directly to Formspree and displays a receipt after the provider confirms acceptance. Dates and an exact height may be left open.
 
 ## Current build checks
+
+On December 6, live Chromium checks covered both homepages at 320, 360, 390, 768 and 1440 CSS pixels. The quote button remained visible and unobstructed at the top, midpoint and bottom of the page, including with the mobile menu open. Sixteen emulated touchscreen taps and two desktop clicks reached the correct localized quote forms over HTTPS.
 
 The release sitemap includes 130 marketing URLs with language alternates and editorial image references. The preview sitemap includes all 134 regular paths. Each of the 148 editorial placements has a localized description and requires dedicated 1440 × 960 and 720 × 480 WebPs, for 296 scene files. The build checks missing derivatives, missing alt text and reused placement IDs. The regression suite checks actual WebP dimensions, duplicate image data across both languages, catalogue links, quote context and social preview metadata. [Scene briefs](source-media/scene-briefs.json) · [Alt text manifest](media-manifest.json) · [Site tests](tests/test_site.py)
 
