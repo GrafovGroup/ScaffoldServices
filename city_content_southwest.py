@@ -73,7 +73,9 @@ SOUTHWEST_GUIDES = {
     "kitchener-waterloo": {
         "city": "Kitchener–Waterloo",
         "municipalities": ("Kitchener", "Waterloo"),
-        "title": ("Commercial scaffolding in Kitchener–Waterloo", "Échafaudages commerciaux à Kitchener–Waterloo"),
+        "title": ("Commercial Scaffold Rental & Installation in Kitchener–Waterloo",
+                  "Location d’échafaudages commerciaux avec montage à Kitchener–Waterloo"),
+        "compact_french_heading": True,
         "description": (
             "Plan masonry access in Kitchener or interior lighting work in Waterloo. Find local permit links and request a scaffold quote for the city where you work.",
             "Prévoyez l’accès à un mur de briques à Kitchener ou aux luminaires d’un hall à Waterloo. Consultez les liens municipaux et demandez une soumission.",
@@ -129,7 +131,9 @@ SOUTHWEST_GUIDES = {
     },
     "windsor": {
         "city": "Windsor",
-        "title": ("Commercial scaffolding in Windsor", "Échafaudages commerciaux à Windsor"),
+        "title": ("Commercial Scaffold Rental & Installation in Windsor",
+                  "Location d’échafaudages commerciaux avec montage à Windsor"),
+        "compact_french_heading": True,
         "description": (
             "Explore access for a Walkerville shop window and a Ford City showroom ceiling. Request a Windsor scaffold quote with the dimensions and dates for your site.",
             "Prévoyez l’accès à une vitrine de Walkerville ou au plafond d’une salle d’exposition de Ford City. Demandez une soumission pour votre chantier à Windsor.",
