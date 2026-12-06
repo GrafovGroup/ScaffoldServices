@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
 
+from assets import asset_url
 from city_content import CITY_PAGES, city_name
 from city_landing import render_city
 from site_data import BRAND, DOMAIN, FAQ, LANGUAGES, PAGES, PROCESS, QUOTE_EMAIL, RELEASE_PAGES, ROUTES, SERVICES
@@ -327,11 +328,15 @@ class Page:
                     for n, (slug, item) in enumerate(OFFERINGS.items(), start=1)
                 ]})
             meta += '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False)+'</script>'
-        scoped_css = '<link rel="stylesheet" href="/assets/offerings.css">' if self.key in (*SERVICES, "catalogue", "examples") or self.key in OFFERINGS else ""
+        scoped_css = ""
         if self.key in CITY_PAGES:
-            scoped_css = '<link rel="stylesheet" href="/assets/cities.css">'
+            scoped_css = "cities.css"
         elif self.key == "home":
-            scoped_css = '<link rel="stylesheet" href="/assets/home-selector.css">'
+            scoped_css = "home-selector.css"
+        elif self.key in (*SERVICES, "catalogue", "examples") or self.key in OFFERINGS:
+            scoped_css = "offerings.css"
+        if scoped_css:
+            scoped_css = f'<link rel="stylesheet" href="{asset_url(scoped_css)}">'
         robots = "index,follow" if self.release_candidate and self.key not in SEARCH_EXCLUDED else "noindex,nofollow"
         referrer = "strict-origin-when-cross-origin" if self.release_candidate and self.key == "quote" else "no-referrer"
         return f'''<!doctype html>
@@ -339,7 +344,7 @@ class Page:
 <title>{title}</title><meta name="description" content="{desc}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:locale" content="{LANGUAGES[self.lang].replace('-','_')}"><meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{DOMAIN}{image}"><meta property="og:image:width" content="{width}"><meta property="og:image:height" content="{height}"><meta property="og:image:alt" content="{escape(alt, quote=True)}">{meta}
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css">{scoped_css}<link rel="preload" href="/assets/fonts/zalando-sans-expanded-900.woff2" as="font" type="font/woff2" crossorigin><script src="/assets/site.js" defer></script></head>
+<link rel="stylesheet" href="{asset_url('site.css')}">{scoped_css}<link rel="preload" href="/assets/fonts/zalando-sans-expanded-900.woff2" as="font" type="font/woff2" crossorigin><script src="{asset_url('site.js')}" defer></script></head>
 <body>{self.header()}<main id="main" tabindex="-1">{crumb}{content}</main>{self.footer()}</body></html>'''
 
 

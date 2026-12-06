@@ -2,6 +2,7 @@
 from html import escape
 import json
 
+from assets import asset_url
 from city_content import quote_city_locations
 from offerings import OFFERINGS
 from site_data import FORMSPREE_ENDPOINT, QUOTE_EMAIL, RELEASE_PAGES
@@ -92,7 +93,7 @@ def render_quote(lang, release_candidate=False):
         another = t("Start another test request", "Faire une autre demande d’essai")
 
     return f"""
-<link rel="stylesheet" href="/assets/quote.css">
+<link rel="stylesheet" href="{asset_url('quote.css')}">
 <section class="quote-page" aria-labelledby="quote-heading">
   <header class="quote-intro">
     <h1 id="quote-heading">{title}</h1>
@@ -152,5 +153,5 @@ def render_quote(lang, release_candidate=False):
     <p id="q-reference"></p>{receipt_photos}<a href="{t('/quote/', '/fr/soumission/')}">{another}</a>
   </section>
 </section>
-<script src="/assets/quote.js" defer></script>
+<script src="{asset_url('quote.js')}" defer></script>
 """

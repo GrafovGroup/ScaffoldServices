@@ -179,7 +179,11 @@ class BilingualSite(unittest.TestCase):
                                 other = self.pages[url.path][2]
                                 self.assertIsNotNone(other.find(f".//*[@id='{url.fragment}']"))
                         else:
-                            self.assertTrue((self.dist / url.path.lstrip("/")).is_file())
+                            file = self.dist / url.path.lstrip("/")
+                            self.assertTrue(file.is_file())
+                            if file.suffix in {".css", ".js"}:
+                                version = sha256(file.read_bytes()).hexdigest()[:16]
+                                self.assertEqual(parse_qs(url.query), {"v": [version]})
 
     def test_crossbrace_lockups_keep_the_vector_proportions_in_both_languages(self):
         for route, (key, locale_index, root) in self.pages.items():
