@@ -182,9 +182,10 @@
     } else if (added.some(file => !file.size || file.size > 5 * 1024 * 1024)) {
       message = t("Each photo must be between 1 byte and 5 MiB. Choose a smaller copy or continue without it.",
         "Chaque photo doit peser entre 1 octet et 5 Mio. Choisissez une version plus petite ou continuez sans cette photo.");
-    } else if (added.some(file => !/^(image\/(jpeg|png|hei[cf]))$/i.test(file.type) && !/\.(jpe?g|png|hei[cf])$/i.test(file.name))) {
-      message = t("Choose a JPEG, PNG or HEIC photo. Export other formats as JPEG or continue without them.",
-        "Choisissez une photo JPEG, PNG ou HEIC. Exportez les autres formats en JPEG ou continuez sans ces photos.");
+    } else if (added.some(file => file.type && file.type !== "application/octet-stream"
+      ? !/^image\/(jpeg|png|hei[cf])$/i.test(file.type) : !/\.(jpe?g|png|hei[cf])$/i.test(file.name))) {
+      message = t("Choose a JPEG, PNG, HEIC or HEIF photo. Export other formats as JPEG or continue without them.",
+        "Choisissez une photo JPEG, PNG, HEIC ou HEIF. Exportez les autres formats en JPEG ou continuez sans ces photos.");
     }
     if (message) {
       fieldError("photos", message);
@@ -229,6 +230,11 @@
     referenceLine.textContent = reference ? prefix + reference : "";
     document.getElementById("q-receipt-heading").focus();
   }
+  // Use the reviewed selection for both AJAX and a native Formspree verification handoff.
+  form.addEventListener("formdata", event => {
+    event.formData.delete("photos");
+    for (const file of photos) event.formData.append("photos", file, file.name);
+  });
   form.addEventListener("submit", async event => {
     event.preventDefault();
     if (busy || acceptedReference !== null) return;
@@ -236,9 +242,7 @@
     const errors = validation();
     if (Object.keys(errors).length) { showErrors(errors); return; }
     const data = new FormData(form);
-    if (photoInput) data.delete("photos");
     if (!live) data.set("request_id", requestId);
-    for (const file of photos) data.append("photos", file, file.name);
     busy = true;
     submit.disabled = true;
     form.setAttribute("aria-busy", "true");
@@ -253,6 +257,12 @@
       if (live && response.status === 429) {
         focusAlert(t("Too many requests. Wait a moment and try again. Your details are still here.",
           "Trop de demandes. Patientez un moment et réessayez. Vos renseignements sont conservés."));
+        return;
+      }
+      const photoRejection = t("The form service could not accept the photos. Remove them to send your request, or try fewer or smaller photos.",
+        "Le service de formulaire a refusé les photos. Retirez-les pour envoyer votre demande ou réessayez avec moins de photos ou des fichiers plus petits.");
+      if (live && photos.length && [413, 415].includes(response.status)) {
+        showErrors({photos: photoRejection});
         return;
       }
       const result = response.status === 204 ? {} : await response.json();
@@ -285,6 +295,12 @@
         const fieldErrors = Object.fromEntries(issues
           .filter(issue => fieldNames.includes(issue.field) && document.getElementById("q-error-" + issue.field))
           .map(issue => [issue.field, t(issue.message || "Check this field.", "Vérifiez ce renseignement.")]));
+        if (issues.some(issue => issue.code === "NO_FILE_UPLOADS")) {
+          fieldErrors.photos = t("Remove the photos and send your request. You can email the photos separately with your name and project city.",
+            "Retirez les photos et envoyez votre demande. Vous pouvez ensuite les transmettre par courriel en indiquant votre nom et la ville du chantier.");
+        } else if (issues.some(issue => issue.field === "photos" || ["TOO_MANY_FILES", "FILES_TOO_BIG"].includes(issue.code))) {
+          fieldErrors.photos = photoRejection;
+        }
         if (Object.keys(fieldErrors).length) showErrors(fieldErrors);
         else focusAlert(t("The form service could not confirm your request. Your details are still here. Try again or contact us by email.",
           "Le service de formulaire n’a pas pu confirmer votre demande. Vos renseignements sont conservés. Réessayez ou écrivez-nous par courriel."));

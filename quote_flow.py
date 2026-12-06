@@ -5,7 +5,7 @@ import json
 from assets import asset_url
 from city_content import quote_city_locations
 from offerings import OFFERINGS
-from site_data import FORMSPREE_ENDPOINT, QUOTE_EMAIL, RELEASE_PAGES
+from site_data import FORMSPREE_ENDPOINT, QUOTE_EMAIL, RELEASE_PAGES, ROUTES
 
 
 def render_quote(lang, release_candidate=False):
@@ -52,9 +52,6 @@ def render_quote(lang, release_candidate=False):
         form_attributes = f'action="{FORMSPREE_ENDPOINT}" data-transport="formspree"'
         title = RELEASE_PAGES["quote"][0][french]
         email_link = f'<a href="mailto:{QUOTE_EMAIL}">{QUOTE_EMAIL}</a>'
-        photo_note = t("After submitting, you can email project photos to", "Après l’envoi du formulaire, vous pouvez transmettre vos photos à")
-        photo_context = t("Include your name and project city so we can match the photos to your request.", "Indiquez votre nom et la ville du chantier pour que nous puissions associer les photos à votre demande.")
-        photo_fields = f'<div class="q-field q-photos"><p><strong>{t("Optional photos", "Photos facultatives")}</strong></p><p>{photo_note} {email_link}. {photo_context}</p></div>'
         contact_hidden = ' hidden'
         native_contact = f'''<fieldset id="q-native-contact">
           {input_field("reply_contact", t("Email address or phone number", "Courriel ou numéro de téléphone"), 'maxlength="254" required', False)}
@@ -62,7 +59,7 @@ def render_quote(lang, release_candidate=False):
         # Formspree uses this language for its native confirmation and verification screens.
         provider_language = f'<input type="hidden" name="_language" value="{locale}">'
         honeypot = "_gotcha"
-        privacy = t("Formspree delivers your contact and project details to Scaffold Services so we can review your request.", "Formspree transmet vos coordonnées et les renseignements sur votre chantier à Scaffold Services pour que nous puissions étudier votre demande.")
+        privacy = t("Formspree receives your contact details, project description and any photos you attach so Scaffold Services can review your request.", "Formspree reçoit vos coordonnées, la description du chantier et les photos que vous joignez pour que Scaffold Services puisse étudier votre demande.")
         noscript = t("Enter the project city and choose a service or package if you already have one in mind. After you send the form, Formspree will show its confirmation or verification page.", "Indiquez la ville du chantier et choisissez un service ou un forfait si vous en avez un en tête. Après l’envoi, Formspree affichera sa page de confirmation ou de vérification.")
         disabled = ''
         submit_label = t("Send quote request", "Envoyer la demande de soumission")
@@ -70,17 +67,11 @@ def render_quote(lang, release_candidate=False):
         aside_note = t("Send your name, project city and a short description of the work to", "Envoyez votre nom, la ville du chantier et une courte description des travaux à") + f" {email_link}."
         receipt_title = t("Quote request received", "Demande de soumission reçue")
         receipt_note = t("We’ll review your site details and contact you about access, availability and the written quote. Delivery and installation dates are agreed separately.", "Nous examinerons les renseignements sur le chantier et communiquerons avec vous au sujet des accès, des disponibilités et de la soumission écrite. Les dates de livraison et de montage seront convenues séparément.")
-        receipt_photos = f'<p>{photo_note} {email_link}. {photo_context}</p>'
         another = t("Start another quote request", "Faire une autre demande de soumission")
     else:
-        form_attributes = 'action="/api/quote" enctype="multipart/form-data" data-transport="preview" novalidate'
+        form_attributes = 'action="/api/quote" data-transport="preview" novalidate'
         title = t("Request a scaffold quote", "Demander une soumission")
-        photo_fields = f'''<div class="q-photos q-field"><label for="q-photos">{t("Project photos", "Photos du projet")} <small>({optional})</small></label>
-          <p id="q-photo-help">{t("A wide view, the route from unloading to the work area and any entrance that must stay open are useful. Add up to 3 JPEG, PNG or HEIC photos, 5 MiB each.", "Une vue d’ensemble, le trajet du point de déchargement à la zone de travail et toute entrée à garder ouverte nous aideront. Joignez jusqu’à 3 photos JPEG, PNG ou HEIC de 5 Mio chacune.")}</p>
-          <input type="file" name="photos" id="q-photos" multiple accept="image/jpeg,image/png,image/heic,image/heif,.heic,.heif" aria-describedby="q-photo-help q-error-photos">
-          {field_error("photos")}<ul id="q-files" aria-label="{t('Selected photos', 'Photos sélectionnées')}"></ul>
-          <p id="q-photo-status" class="q-note" role="status"></p></div>'''
-        contact_hidden = native_contact = provider_language = receipt_photos = ''
+        contact_hidden = native_contact = provider_language = ''
         honeypot = "website"
         privacy = t("We use your contact details, project description and photos to review the request.", "Vos coordonnées, la description et les photos servent à étudier votre demande.")
         noscript = t("Enable JavaScript to send a test request from this preview.", "Activez JavaScript pour envoyer une demande d’essai dans cet aperçu.")
@@ -100,7 +91,7 @@ def render_quote(lang, release_candidate=False):
     <p>{t("Tell us where you need access, what your trade will do and what needs to stay open.", "Indiquez où vous avez besoin d’accès, quels travaux sont prévus et quels espaces doivent rester ouverts.")}</p>
   </header>
   <div class="q-layout">
-    <form id="quote-form" method="post" {form_attributes} data-locale="{locale}" data-city-locations="{escape(json.dumps(city_locations))}">
+    <form id="quote-form" method="post" enctype="multipart/form-data" {form_attributes} data-locale="{locale}" data-city-locations="{escape(json.dumps(city_locations))}">
       <input type="hidden" name="locale" value="{locale}">{provider_language}
       <p class="q-required-guide">{t("To request a quote, enter your name, an email or phone number, the city or postal code, and a short description. All other details are optional.", "Pour demander une soumission, indiquez votre nom, un courriel ou un numéro de téléphone, la ville ou le code postal et une courte description. Les autres renseignements sont facultatifs.")}</p>
       <div id="q-alert" class="q-alert" role="alert" tabindex="-1" hidden></div>
@@ -116,7 +107,13 @@ def render_quote(lang, release_candidate=False):
           <textarea id="q-scope" name="scope" rows="4" required maxlength="4000" aria-describedby="q-error-scope"></textarea>{field_error("scope")}</div>
         <div class="q-field"><label for="q-access">{t("What needs to stay open while the work is underway?", "Quels espaces doivent rester ouverts pendant les travaux?")} <small>({optional})</small></label>
           <textarea id="q-access" name="access" rows="2" maxlength="1500" aria-describedby="q-error-access"></textarea>{field_error("access")}</div>
-        {photo_fields}
+        <div class="q-photos q-field"><label for="q-photos">{t("Project photos", "Photos du projet")} <small>({optional})</small></label>
+          <p id="q-photo-help">{t("Show the work area, the unloading route or an entrance that must stay open. Attach up to 3 photos, 5 MiB each, in JPEG, PNG, HEIC or HEIF format.", "Montrez la zone de travail, le trajet depuis le point de déchargement ou une entrée qui doit rester ouverte. Joignez jusqu’à 3 photos de 5 Mio chacune, au format JPEG, PNG, HEIC ou HEIF.")}</p>
+          <input type="file" name="photos" id="q-photos" multiple accept="image/jpeg,image/png,image/heic,image/heif,.heic,.heif" aria-describedby="q-photo-help q-error-photos">
+          {field_error("photos")}<ul id="q-files" aria-label="{t('Selected photos', 'Photos sélectionnées')}"></ul>
+          <p id="q-photo-status" class="q-note" role="status"></p>
+          <a href="{ROUTES['checklist'][french]}" target="_blank" rel="noopener">{t("Printable site visit checklist (opens in a new tab)", "Liste de visite de chantier à imprimer (s’ouvre dans un nouvel onglet)")}</a>
+        </div>
         <details class="q-details"><summary>{t("Add timing and dimensions", "Préciser le calendrier et les dimensions")} <small>({optional})</small></summary>
           <div class="q-optional">
             <p>{t("Share the details you know. You can request a quote before confirming dates or height.", "Indiquez ce que vous savez déjà. Vous pouvez demander une soumission même si la date ou la hauteur reste à préciser.")}</p>
@@ -150,7 +147,7 @@ def render_quote(lang, release_candidate=False):
   <section id="q-receipt" class="q-receipt" aria-labelledby="q-receipt-heading" hidden>
     <h2 id="q-receipt-heading" tabindex="-1">{receipt_title}</h2>
     <p>{receipt_note}</p>
-    <p id="q-reference"></p>{receipt_photos}<a href="{t('/quote/', '/fr/soumission/')}">{another}</a>
+    <p id="q-reference"></p><a href="{t('/quote/', '/fr/soumission/')}">{another}</a>
   </section>
 </section>
 <script src="{asset_url('quote.js')}" defer></script>

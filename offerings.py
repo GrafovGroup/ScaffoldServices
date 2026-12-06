@@ -339,7 +339,8 @@ def render_catalogue(page):
 <div class="frame scope-catalogue">
 <nav class="scope-jump" aria-label="{t("Catalogue sections", "Sections du catalogue")}">{jump}</nav>
 {"".join(sections)}
-{page.link("examples", t("See project examples", "Voir les exemples de projets"), "textlink")}
+<div class="service-resources">{page.link("examples", t("See project examples", "Voir les exemples de projets"), "textlink")}
+{page.link("checklist", style="textlink")}</div>
 </div>"""
 
 
@@ -365,7 +366,8 @@ def render_package(page):
     return f"""<section class="frame planning-intro package-intro" data-city-options="{escape(cities)}" data-city-quote-path="{page.url('quote')}">
 <div>{page.intro()}{page.quote()}</div>{page.photo("package-" + slug, hero=True)}</section>
 <section class="frame package-planning"><h2>{t("What to include in your request", "Renseignements à fournir")}</h2>
-<div><p>{escape(offering["details"][page.i])}</p><p>{escape(offering["planning"][page.i])}</p></div></section>
+<div><p>{escape(offering["details"][page.i])}</p><p>{escape(offering["planning"][page.i])}</p>
+{page.link("checklist", style="textlink")}</div></section>
 <section class="faq"><div class="frame faq-inner"><h2>{t("Planning questions", "Questions de planification")}</h2>
 <div>{questions}</div></div></section>
 <nav class="frame package-nav" aria-label="{t("Related scaffold services", "Services d’échafaudage connexes")}">

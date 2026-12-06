@@ -13,6 +13,7 @@ from city_content import CITY_PAGES, city_name
 from city_landing import render_city
 from site_data import BRAND, DOMAIN, FAQ, LANGUAGES, PAGES, PROCESS, QUOTE_EMAIL, RELEASE_PAGES, ROUTES, SERVICES
 from quote_flow import render_quote
+from site_checklist import render_checklist
 from geography import render_area, render_ontario
 from offerings import OFFERINGS, package_quote_url, render_catalogue, render_examples, render_package, render_related
 
@@ -92,7 +93,7 @@ class Page:
         locales = [f'<a lang="{code}-CA" hreflang="{code}-CA" data-locale-switch href="{ROUTES[self.key][j]}"' +
                    (' aria-current="true"' if self.i == j else '') + f'>{code.upper()}</a>' for j, code in enumerate(LANGUAGES)]
         active = self.key
-        if self.key in SERVICES or self.key in OFFERINGS or self.key == "catalogue":
+        if self.key in SERVICES or self.key in OFFERINGS or self.key in ("catalogue", "checklist"):
             active = "services"
         elif self.key in CITY_PAGES or self.key == "ontario":
             active = "area"
@@ -227,7 +228,7 @@ class Page:
             ex = self.t("Changing lights over an atrium? Include a photo looking up at the fixtures and one looking back toward the delivery entrance.","Vous remplacez des luminaires dans un atrium? Ajoutez une photo des appareils en hauteur et une vue du trajet vers l’entrée de livraison.")
         body = ''.join(f'<li>{s}</li>' for s in bullets)
         return f'''<section class="detail-hero frame"><div>{self.intro()}<p>{ex}</p>{self.quote(self.key)}</div>{self.photo("facade" if exterior else "interior",True)}</section>
-<section class="frame text-grid"><div><h2>{self.t("What to include","Renseignements à fournir")}</h2><ul>{body}</ul></div><div><h2>{self.t("What affects the quote","Ce qui influence le prix")}</h2><p>{self.t("Transport depends on the delivery location and unloading route. Erection and dismantling depend on the access layout and the time available on site. Rental duration is listed separately. If the job runs longer, ask us to review the extension and pickup date.","Le transport dépend du lieu de livraison et du trajet de déchargement. Le montage et le démontage dépendent de la configuration et des heures d’accès. La durée de location est indiquée séparément. Si les travaux se prolongent, nous révisons avec vous la durée et la date de reprise.")}</p></div></section>
+<section class="frame text-grid"><div><h2>{self.t("What to include","Renseignements à fournir")}</h2><ul>{body}</ul>{self.link("checklist", style="textlink")}</div><div><h2>{self.t("What affects the quote","Ce qui influence le prix")}</h2><p>{self.t("Transport depends on the delivery location and unloading route. Erection and dismantling depend on the access layout and the time available on site. Rental duration is listed separately. If the job runs longer, ask us to review the extension and pickup date.","Le transport dépend du lieu de livraison et du trajet de déchargement. Le montage et le démontage dépendent de la configuration et des heures d’accès. La durée de location est indiquée séparément. Si les travaux se prolongent, nous révisons avec vous la durée et la date de reprise.")}</p></div></section>
 {render_related(self,self.key)}
 <section class="frame reading"><h2>{self.t("What happens next","Après votre demande")}</h2><p>{self.t("We check the site details and crew availability, follow up on open questions and prepare a written scope. Your trade carries out the repair or maintenance. Installation dates are agreed after you review the quote.","Nous vérifions les détails et la disponibilité de l’équipe, précisons les points en suspens et préparons une soumission écrite. Votre entrepreneur effectue la réparation ou l’entretien. Nous convenons des dates de montage après l’examen de la soumission.")}</p>{self.quote(self.key)}</section>'''
 
@@ -242,7 +243,7 @@ class Page:
               self.t("List floor finishes, door clearances and any after-hours access request. Confirm who can admit the crew.","Précisez les revêtements de sol, la largeur libre des portes et les besoins en dehors des heures d’ouverture. Indiquez qui accueillera l’équipe."),
               self.t("Tell us if the work dates or sequence change before dismantling so we can review the schedule together.","Avisez-nous d’un changement de dates ou de séquence avant le démontage pour que nous puissions réviser le calendrier avec vous.")])]
         cards = ''.join('<article><h2>'+h+'</h2><ul>'+''.join('<li>'+b+'</li>' for b in items)+'</ul></article>' for h,items in groups)
-        return self.planning_intro()+f'<div class="frame text-grid buyers-grid">{cards}</div>'+self.cta()
+        return self.planning_intro(self.link("checklist", style="textlink"))+f'<div class="frame text-grid buyers-grid">{cards}</div>'+self.cta()
 
     def privacy(self):
         if self.release_candidate:
@@ -252,12 +253,12 @@ class Page:
 <h2>{self.t("What you send", "Renseignements transmis")}</h2>
 <p>{self.t("We ask for your name, email address or phone number, the project city or postal code and a description of the work. You can also include your company, preferred contact language, service or access package, site constraints, timing, rental duration and approximate work height.", "Nous vous demandons votre nom, votre courriel ou numéro de téléphone, la ville ou le code postal du chantier et une description des travaux. Vous pouvez préciser le nom de votre entreprise, votre langue de communication, le service ou le forfait souhaité, les contraintes d’accès, les dates, la durée de location et la hauteur de travail approximative.")}</p>
 <h2>{self.t("Who receives the request?", "Qui reçoit la demande?")}</h2>
-<p>{self.t("When you submit the form, your browser sends the information you entered and the form language to Formspree. Formspree processes the submission for Scaffold Services. We use it to review access and availability, prepare your quote and contact you about the project.", "Lorsque vous envoyez le formulaire, votre navigateur transmet les renseignements saisis et la langue du formulaire à Formspree. Formspree traite la demande pour Scaffold Services. Nous utilisons ces renseignements pour évaluer les accès, vérifier les disponibilités, préparer votre soumission et communiquer avec vous au sujet du chantier.")}</p>
+<p>{self.t("When you submit the form, your browser sends your entries, any photos you attach and the form language to Formspree. Formspree processes the submission for Scaffold Services. We use it to review access and availability, prepare your quote and contact you about the project.", "Lorsque vous envoyez le formulaire, votre navigateur transmet à Formspree vos réponses, les photos que vous joignez et la langue du formulaire. Formspree traite la demande pour Scaffold Services. Nous utilisons ces renseignements pour évaluer les accès, vérifier les disponibilités, préparer votre soumission et communiquer avec vous au sujet du chantier.")}</p>
 <p>{self.t("Formspree may collect technical information such as your IP address and browser type to operate and protect its service. It may process information in the United States and other countries where it operates.", "Formspree peut recueillir des renseignements techniques, comme votre adresse IP et le type de navigateur, pour assurer le fonctionnement et la sécurité de son service. Le traitement des renseignements peut avoir lieu aux États-Unis et dans d’autres pays où Formspree exerce ses activités.")} {policy}.</p>
 <h2>{self.t("Changing the form language", "Changement de langue")}</h2>
 <p>{self.t("If you switch languages while filling out the form, your browser temporarily keeps a draft in this tab so you can continue in the other language.", "Si vous changez de langue pendant que vous remplissez le formulaire, votre navigateur conserve temporairement un brouillon dans cet onglet pour vous permettre de poursuivre dans l’autre langue.")}</p>
 <h2>{self.t("Project photos and privacy questions", "Photos du chantier et questions de confidentialité")}</h2>
-<p>{self.t("You can email photos separately after submitting your request. Include your name and project city so we can match them to your enquiry. Choose photos that show the work area and leave out identifiable people and confidential documents. For questions about your information or to request a correction, email", "Après l’envoi du formulaire, vous pouvez nous transmettre des photos par courriel. Indiquez votre nom et la ville du chantier pour que nous puissions les associer à votre demande. Choisissez des photos de la zone de travail en évitant les personnes identifiables et les documents confidentiels. Pour toute question sur vos renseignements ou pour demander une correction, écrivez à")} {email}.</p></section>'''
+<p>{self.t("Attaching photos is optional. Choose photos that show the work area, and leave out identifiable people and confidential documents. For questions about your information or to request a correction, email", "L’ajout de photos est facultatif. Choisissez des photos de la zone de travail en évitant les personnes identifiables et les documents confidentiels. Pour toute question sur vos renseignements ou pour demander une correction, écrivez à")} {email}.</p></section>'''
         pairs = [
             (self.t("What the preview receives","Renseignements reçus dans l’aperçu"),self.t("Use sample details and photos when trying the form. A submission includes the name, contact method, location and scope you enter, together with any optional details and photos you choose to send. Avoid identifiable people and confidential site documents.","Utilisez des coordonnées et des photos fictives pour essayer le formulaire. La demande comprend le nom, le moyen de contact, le lieu et la description du projet ainsi que les précisions et photos que vous choisissez de joindre. Évitez les personnes identifiables et les documents confidentiels.")),
             (self.t("Where test requests go","Destination des demandes d’essai"),self.t("The local preview receiver saves each accepted test request and its attachments in a private temporary folder outside the website. Only someone with access to that folder on the preview computer can review it. No email is sent to a scaffold operator.","L’aperçu local enregistre les demandes acceptées et leurs pièces jointes dans un dossier temporaire privé, à l’extérieur du site. Seule une personne ayant accès à ce dossier sur l’ordinateur d’essai peut les consulter. Aucun courriel n’est envoyé à un exploitant.")),
@@ -273,8 +274,15 @@ class Page:
             return self.detail()
         if self.key == "quote":
             return render_quote(self.lang, self.release_candidate)
+        if self.key == "checklist":
+            return render_checklist(self)
         if self.key == "services":
-            return '<section class="frame service-index">'+self.intro()+self.service_cards()+'<div class="service-resources">'+self.link("catalogue",self.t("Compare access packages and equipment","Comparer les forfaits d’accès et le matériel"),"textlink")+self.link("examples",self.t("Browse project examples","Consulter les exemples de projets"),"textlink")+'</div></section>'+self.steps()+self.cta()
+            resources = (
+                self.link("catalogue", self.t("Compare access packages and equipment", "Comparer les forfaits d’accès et le matériel"), "textlink"),
+                self.link("examples", self.t("Browse project examples", "Consulter les exemples de projets"), "textlink"),
+                self.link("checklist", style="textlink"),
+            )
+            return '<section class="frame service-index">'+self.intro()+self.service_cards()+'<div class="service-resources">'+''.join(resources)+'</div></section>'+self.steps()+self.cta()
         if self.key == "about":
             return f'''{self.planning_intro()}<section class="frame reading"><h2>{self.t("What we coordinate","Ce que nous coordonnons")}</h2><p>{self.t("Scaffold Services is the point of contact for the rental, delivery, erection, dismantling and pickup of commercial scaffolding. Your contractor handles the glazing, painting, repair or maintenance work.","Scaffold Services coordonne la location, la livraison, le montage, le démontage et la reprise des échafaudages commerciaux. Votre entrepreneur effectue les travaux de vitrerie, de peinture, de réparation ou d’entretien.")}</p><p>{self.t("Share the work area, rental period and access constraints. We check whether the site can be served, clarify missing details and agree the scope with you in writing before scheduling.","Décrivez la zone de travail, la durée de location et les contraintes d’accès. Nous vérifions la possibilité de desservir le chantier, précisons les détails manquants et convenons par écrit de la portée des travaux avant de fixer les dates.")}</p></section>{self.steps()}{self.cta()}'''
         if self.key == "404":
@@ -303,7 +311,7 @@ class Page:
                    "logo": DOMAIN + "/assets/brand/crossbrace.png"}
             graph = [org]
             if self.key != "home":
-                parents = {"ontario": "area", "catalogue": "services", **dict.fromkeys(SERVICES, "services"), **dict.fromkeys(CITY_PAGES, "ontario")}
+                parents = {"ontario": "area", "catalogue": "services", "checklist": "services", **dict.fromkeys(SERVICES, "services"), **dict.fromkeys(CITY_PAGES, "ontario")}
                 parents.update(dict.fromkeys(OFFERINGS, "catalogue"))
                 parts = [self.key]
                 while parts[0] in parents:
@@ -333,6 +341,8 @@ class Page:
             scoped_css = "cities.css"
         elif self.key == "home":
             scoped_css = "home-selector.css"
+        elif self.key == "checklist":
+            scoped_css = "checklist.css"
         elif self.key in (*SERVICES, "catalogue", "examples") or self.key in OFFERINGS:
             scoped_css = "offerings.css"
         if scoped_css:

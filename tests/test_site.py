@@ -246,7 +246,7 @@ class BilingualSite(unittest.TestCase):
             with self.subTest(route=route):
                 images = root.findall(".//main//img")
                 meta = {el.get("property"): el.get("content") for el in root.findall("head/meta[@property]")}
-                if key in {"quote", "privacy", "404"}:
+                if key in {"checklist", "quote", "privacy", "404"}:
                     self.assertFalse(images)
                     self.assertEqual(meta["og:image"], DOMAIN + "/assets/brand/social.png")
                     continue
@@ -307,6 +307,17 @@ class BilingualSite(unittest.TestCase):
                     self.assertEqual(items[-1]["item"], DOMAIN + route)
                     self.assertEqual([item["position"] for item in items], list(range(1, len(items) + 1)))
                     self.assertTrue(all(item["item"] in expected for item in items))
+
+    def test_service_pages_and_quote_link_to_localized_printable_checklist(self):
+        for key in ("services", *SERVICES, "catalogue", *OFFERINGS, "buyers", "quote"):
+            for index, route in enumerate(ROUTES[key]):
+                with self.subTest(route=route):
+                    root = self.pages[route][2]
+                    link = root.find(f".//main//a[@href='{ROUTES['checklist'][index]}']")
+                    self.assertIsNotNone(link)
+                    if key == "quote":
+                        self.assertEqual(link.get("target"), "_blank")
+                        self.assertIn("noopener", link.get("rel", "").split())
 
     def test_catalogue_links_to_localized_package_pages_with_quote_context(self):
         for index, catalogue_route in enumerate(ROUTES["catalogue"]):

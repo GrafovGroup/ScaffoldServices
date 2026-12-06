@@ -95,10 +95,6 @@
   padding-top: 1.35rem;
 }
 
-.scope-catalogue > .textlink {
-  margin-top: 1.25rem;
-}
-
 .scope-related {
   padding-top: clamp(2rem, 4vw, 4rem);
 }

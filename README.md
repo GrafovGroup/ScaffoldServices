@@ -18,7 +18,7 @@ The build uses the Python standard library and self-hosted fonts. The private te
 ## Source
 
 - [site_data.py](site_data.py) holds the brand name, locale routes, page metadata, scope, descriptions and estimating answers.
-- [build.py](build.py) pre-renders 136 localized paths, their language alternates and structured data. The release sitemap includes 130 marketing URLs, with image references for each page.
+- [build.py](build.py) pre-renders 138 localized paths, including two printable site visit checklists, with language alternates and structured data. The release sitemap includes 132 indexable URLs and references to each page’s editorial images.
 - [geography.py](geography.py) maintains the Ontario and national enquiry guides. [city_content.py](city_content.py) assembles 44 bilingual guides covering all 45 Ontario directory entries. Kitchener and Waterloo share a guide that retains the selected municipality. Local project examples and municipal sources are grouped by [Durham](city_content_durham.py), [Halton](city_content_halton.py), [Peel and York](city_content_york_peel.py), [southwestern Ontario](city_content_southwest.py), [central and eastern Ontario](city_content_central_east.py), [Niagara](city_content_niagara.py) and [northern Ontario](city_content_north.py). [Coverage evidence](docs/COVERAGE.md) records the market definition and sources. [offerings.py](offerings.py) supplies the same package IDs to the catalogue, examples, quote form and receiver.
 - [quote_flow.py](quote_flow.py) renders the localized form. [preview.py](preview.py) provides a server-validated local test receiver.
 - The catalogue has 11 dedicated package pages in each language. Window perimeter sealant, low-rise cladding repair and high-wall acoustic panels are the latest trade-access scopes. Each package explains what to prepare and links to a quote with the service and package filled in.
@@ -45,6 +45,6 @@ Run `python3 build.py --release-candidate` to generate the public site in `dist-
 
 With the public build generated, run `node tests/formspree-browser.cjs` to exercise the Formspree integration in Chromium with intercepted provider responses.
 
-The public forms submit directly to the Formspree endpoint configured in [site_data.py](site_data.py). Formspree manages receipt and notification delivery. The local preview uses its private `POST /api/quote` test receiver. WHC serves static files.
+The public forms submit directly to the Formspree endpoint configured in [site_data.py](site_data.py). Visitors may attach up to three JPEG, PNG or HEIC/HEIF photos, up to 5 MiB each. Formspree manages attachments and notification delivery. Confirm file uploads are enabled on the receiving plan before production use. The local preview uses its private `POST /api/quote` test receiver. WHC serves static files.
 
 The [WHC deployment guide](docs/WHC_DEPLOY.md) covers document-root setup, origin checks, DNS cutover, localized 404s, Formspree delivery verification and rollback.
