@@ -477,13 +477,61 @@ def package_city_examples(page):
 <ul>{"".join(items[:3])}</ul>{more}</section>'''
 
 
+def local_example_finder(page):
+    t = page.t
+    city_names = quote_city_locations(page.lang)
+    cities = {}
+    by_package = {}
+    for guide_slug, guide in CITY_PAGES.items():
+        for number, example in enumerate(guide["examples"], start=1):
+            city_slug = example.get("city", guide_slug)
+            city = city_names[city_slug].removesuffix(", ON")
+            cities[city_slug] = city
+            title = example["title"][page.i]
+            package = example["package"]
+            guide_link = page.link(guide_slug, title, "local-example-link", f"#project-{number}")
+            quote_url = escape(package_quote_url(page, package, city_slug), quote=True)
+            quote_label = t("Request a similar setup", "Demander une configuration semblable")
+            quote_context = escape(f"{quote_label} · {city} · {title}", quote=True)
+            row = f'''<li data-example-city="{escape(city_slug)}"><div>
+<span class="local-example-city">{escape(city)}</span>{guide_link}</div>
+<a class="textlink" href="{quote_url}" aria-label="{quote_context}">{quote_label}</a></li>'''
+            by_package.setdefault(package, []).append((city, title, row))
+
+    city_options = "".join(f'<option value="{escape(slug)}">{escape(name)}</option>'
+                           for slug, name in sorted(cities.items(), key=lambda item: item[1].casefold()))
+    package_options = []
+    groups = []
+    for slug in sorted(by_package, key=lambda key: OFFERINGS[key]["name"][page.i].casefold()):
+        name = escape(OFFERINGS[slug]["name"][page.i])
+        package_options.append(f'<option value="{slug}">{name}</option>')
+        rows = "".join(row for _, _, row in sorted(by_package[slug]))
+        groups.append(f'''<details data-example-group="{slug}"><summary>{name}</summary>
+<ul>{rows}</ul></details>''')
+
+    return f'''<section class="frame local-examples" id="local-examples" aria-labelledby="local-examples-title">
+<h2 id="local-examples-title">{t("Ontario project examples", "Exemples de projets en Ontario")}</h2>
+<p>{t("Browse fictional jobs by type of access. Open an example for local site details, or request a quote for a similar setup.", "Parcourez les scénarios fictifs par type d’accès. Consultez un exemple pour connaître les particularités du chantier ou demandez une soumission pour une configuration semblable.")}</p>
+<div class="example-filters" hidden>
+<label for="example-city">{t("City", "Ville")}<select id="example-city" aria-controls="example-results">
+<option value="">{t("All cities", "Toutes les villes")}</option>{city_options}</select></label>
+<label for="example-package">{t("Type of access", "Type d’accès")}<select id="example-package" aria-controls="example-results">
+<option value="">{t("All types", "Tous les types")}</option>{"".join(package_options)}</select></label>
+<div class="example-feedback"><span id="example-count" role="status"></span>
+<button id="example-reset" type="button" hidden>{t("Clear filters", "Effacer les filtres")}</button></div></div>
+<p id="example-empty" hidden>{t("Choose another city or type of access to see more examples.", "Choisissez une autre ville ou un autre type d’accès pour voir des exemples.")}</p>
+<div id="example-results">{"".join(groups)}</div></section>'''
+
+
 def render_examples(page):
     t = page.t
     cards = []
     for slug, example in EXAMPLES.items():
         city_slug = example["city"]
-        city = CITY_PAGES[city_slug]["city"]
-        guide = page.link(city_slug, t(f"Scaffolding guide for {city}", f"Guide des échafaudages à {city}"), "textlink")
+        city_guide = CITY_PAGES[city_slug]
+        city = city_name(city_guide, page.lang)
+        location = city_guide.get("in_city_fr", f"à {city}")
+        guide = page.link(city_slug, t(f"Scaffolding guide for {city}", f"Guide des échafaudages {location}"), "textlink")
         quote = package_quote_link(page, slug, t("Request a similar setup", "Demander une configuration semblable"), city_slug)
         label = OFFERINGS[slug]["name"][page.i]
         cards.append(f"""<article class="example-story" id="{slug}">
@@ -491,6 +539,7 @@ def render_examples(page):
 <h2>{example["name"][page.i]}</h2><p>{example["brief"][page.i]}</p>
 <dl><dt>{t("What to send", "Renseignements à fournir")}</dt><dd>{example["request"][page.i]}</dd>
 <dt>{t("What to review in the quote", "À vérifier dans la soumission")}</dt><dd>{example["review"][page.i]}</dd></dl>
-<div class="example-actions">{quote}{guide}{page.link(slug, label, "textlink")}</div></div></article>""")
+<div class="example-actions">{quote}{guide}{page.link(slug, label, "textlink", "#" + urlencode({"city": city_slug}))}</div></div></article>""")
     return f"""<section class="frame project-examples">{page.intro()}
-{"".join(cards)}</section>"""
+<a class="textlink local-examples-jump" href="#local-examples">{t("Find an Ontario project example", "Trouver un exemple de projet en Ontario")}</a>
+{"".join(cards)}</section>{local_example_finder(page)}<script src="{asset_url('examples.js')}" defer></script>"""

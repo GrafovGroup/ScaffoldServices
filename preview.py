@@ -23,13 +23,15 @@ from urllib.parse import urlsplit
 import uuid
 import warnings
 from offerings import OFFERINGS
+from quote_flow import START_WINDOWS
 
 MAX_FILE = 5 * 1024 * 1024
 MAX_FILES = 3
 MAX_BODY = MAX_FILES * MAX_FILE + 128 * 1024
 MAX_PIXELS = 52_000_000  # Includes typical 48 MP phone photos.
 FIELDS = {"name": 120, "email": 254, "phone": 40, "company": 160, "location": 140,
-          "scope": 4000, "access": 1500, "service": 12, "package": 60, "target_date": 10, "duration": 100,
+          "scope": 4000, "access": 1500, "service": 12, "package": 60, "start_window": 20,
+          "target_date": 10, "duration": 100,
           "height": 16, "height_unit": 2, "preferred_language": 2, "locale": 2,
           "request_id": 36, "website": 128}
 MESSAGES = {
@@ -110,7 +112,7 @@ def validated_parts(content_type, body):
                                 and 7 <= len(re.findall(r"\d", fields["phone"])) <= 23):
         errors["phone"] = "phone"
     for key, choices in (("service", {"", "exterior", "interior"}), ("preferred_language", {"", "en", "fr"}),
-                         ("height_unit", {"", "ft", "m"}), ("locale", {"en", "fr"})):
+                         ("start_window", START_WINDOWS), ("height_unit", {"", "ft", "m"}), ("locale", {"en", "fr"})):
         if fields[key] not in choices:
             errors[key] = "choice"
     if fields["package"]:

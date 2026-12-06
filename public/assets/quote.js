@@ -16,7 +16,7 @@
   const photos = [];
   const photoInput = input("photos");
   const fieldNames = ["name", "email", "phone", "company", "location", "scope", "access",
-    "service", "package", "preferred_language", "target_date", "duration", "height", "height_unit"];
+    "service", "package", "preferred_language", "start_window", "target_date", "duration", "height", "height_unit"];
   let requestId = live ? "" : crypto.randomUUID();
   let busy = false;
   let acceptedReference = null;

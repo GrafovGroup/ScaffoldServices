@@ -8,6 +8,15 @@ from offerings import OFFERINGS
 from site_data import FORMSPREE_ENDPOINT, PHONE_DISPLAY, PHONE_E164, QUOTE_EMAIL, RELEASE_PAGES, ROUTES
 
 
+START_WINDOWS = {
+    "": ("Still deciding", "À déterminer"),
+    "this-month": ("This month", "Ce mois-ci"),
+    "next-month": ("Next month", "Le mois prochain"),
+    "later": ("After next month", "Après le mois prochain"),
+    "flexible": ("My timing is flexible", "Mes dates sont flexibles"),
+}
+
+
 def render_quote(lang, release_candidate=False):
     french = lang.lower().startswith("fr")
     locale = "fr" if french else "en"
@@ -25,11 +34,12 @@ def render_quote(lang, release_candidate=False):
     def field_error(name):
         return f'<span id="q-error-{name}" class="q-error" hidden></span>'
 
-    def select_field(name, label, choices):
+    def select_field(name, label, choices, hint_id=None):
         options = ''.join(f'<option value="{value}">{escape(caption)}</option>'
                           for value, caption in choices)
+        description = f"{hint_id} q-error-{name}" if hint_id else f"q-error-{name}"
         return (f'<div class="q-field"><label for="q-{name}">{label}</label>'
-                f'<select id="q-{name}" name="{name}" aria-describedby="q-error-{name}">'
+                f'<select id="q-{name}" name="{name}" aria-describedby="{description}">'
                 f'{options}</select>{field_error(name)}</div>')
 
     optional = t("optional", "facultatif")
@@ -44,6 +54,8 @@ def render_quote(lang, release_candidate=False):
     language = select_field("preferred_language", t("Preferred contact language", "Langue de communication souhaitée"),
                             [("", t("No preference", "Aucune préférence")), ("en", t("English", "Anglais")), ("fr", t("French", "Français"))])
     unit = select_field("height_unit", t("Unit", "Unité"), [("ft", t("Feet", "Pieds")), ("m", t("Metres", "Mètres"))])
+    start_window = select_field("start_window", t("Approximate start", "Période de début souhaitée"),
+                                [(value, t(*labels)) for value, labels in START_WINDOWS.items()], "q-timing-help")
     mail = input_field("email", t("Email", "Courriel"), 'type="email" autocomplete="email" maxlength="254"', False)
     phone = input_field("phone", t("Phone", "Téléphone"), 'type="tel" autocomplete="tel" maxlength="40"', False)
     city_locations = quote_city_locations(locale)
@@ -117,9 +129,10 @@ def render_quote(lang, release_candidate=False):
         </div>
         <details class="q-details"><summary>{t("Add timing and dimensions", "Préciser le calendrier et les dimensions")} <small>({optional})</small></summary>
           <div class="q-optional">
-            <p>{t("Share the details you know. You can request a quote before confirming dates or height.", "Indiquez ce que vous savez déjà. Vous pouvez demander une soumission même si la date ou la hauteur reste à préciser.")}</p>
-            <div class="q-pair">{input_field("target_date", t("Target start date", "Date de début souhaitée"), 'type="date"')}
-              {input_field("duration", t("Rental duration", "Durée de location"), 'maxlength="100"')}</div>
+            <p id="q-timing-help">{t("Choose a start window or enter a target date. If you give both, we’ll use the date to plan your quote.", "Choisissez une période ou indiquez une date de début. Si vous précisez les deux, nous utiliserons la date pour préparer votre soumission.")}</p>
+            <div class="q-pair">{start_window}
+              {input_field("target_date", t("Target start date", "Date de début souhaitée"), 'type="date"')}</div>
+            {input_field("duration", t("Rental duration", "Durée de location"), 'maxlength="100"')}
             <div class="q-height">{input_field("height", t("Approximate work height", "Hauteur de travail approximative"), 'type="number" min="0.01" max="10000" step="any" inputmode="decimal"')}
               {unit}</div>
           </div>

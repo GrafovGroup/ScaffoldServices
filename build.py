@@ -197,15 +197,25 @@ class Page:
         t = self.t
         services = (
             ("exterior", "facade", t("Exterior access", "Accès extérieur"),
-             t("Storefront glazing, brickwork and façade repairs.", "Vitrines, maçonnerie et réparations de façade.")),
+             t("Reach a storefront or low-rise façade while planning around entrances and deliveries.",
+               "Accédez à une devanture ou à une façade de faible hauteur en tenant compte des entrées et des livraisons."),
+             (("glazing-bay", t("Storefront glazing", "Vitrines")),
+              ("masonry-repointing", t("Brick repointing", "Rejointoiement")),
+              ("sign-band", t("Shop signs", "Enseignes")))),
             ("interior", "interior", t("Interior access", "Accès intérieur"),
-             t("Atrium lighting, lobby ceilings and stairwells.", "Éclairage d’atrium, plafonds de hall et cages d’escalier.")),
+             t("Reach high walls and ceilings around stairs, furniture and occupied spaces.",
+               "Accédez aux murs en hauteur et aux plafonds en tenant compte des escaliers, du mobilier et des espaces occupés."),
+             (("atrium-lighting", t("Atrium lighting", "Éclairage d’atrium")),
+              ("stairwell-painting", t("Stairwell painting", "Peinture en cage d’escalier")),
+              ("lobby-ceiling", t("Lobby ceilings", "Plafonds de hall")))),
         )
         cards = []
-        for key, asset, label, summary in services:
-            cards.append(f'''<a class="home-service" href="{self.url(key)}" aria-labelledby="home-{key}" aria-describedby="home-{key}-summary">
+        for key, asset, label, summary, tasks in services:
+            task_links = "".join(f"<li>{self.link(slug, task)}</li>" for slug, task in tasks)
+            cards.append(f'''<div class="home-service-choice"><a class="home-service" href="{self.url(key)}" aria-labelledby="home-{key}" aria-describedby="home-{key}-summary">
 {self.photo(asset, hero=key == "exterior")}
-<div class="home-service-caption"><h2 id="home-{key}">{label}</h2><p id="home-{key}-summary">{summary}</p></div></a>''')
+<div class="home-service-caption"><h2 id="home-{key}">{label}</h2><p id="home-{key}-summary">{summary}</p></div></a>
+<ul class="home-service-tasks" aria-labelledby="home-{key}">{task_links}</ul></div>''')
         resources = (
             ("catalogue", t("Compare access packages", "Comparer les forfaits"),
              t("Match the platform to the trade and the work area.", "Choisissez une configuration selon les travaux et la zone à atteindre.")),
@@ -242,7 +252,7 @@ class Page:
 <section class="home-examples" aria-labelledby="home-examples-title"><div class="home-width">
 <div class="home-examples-intro"><div><h2 id="home-examples-title">{t("Project examples", "Exemples de projets")}</h2>
 <p>{t("These fictional projects show how opening hours and the delivery route shape a scaffold request.", "Ces projets fictifs montrent comment les heures d’ouverture et le trajet de livraison influencent la demande de soumission.")}</p></div>
-{self.link("examples", t("See all project examples", "Voir tous les exemples"), "textlink")}</div>
+{self.link("examples", t("Find examples by city and type of work", "Trouver des exemples par ville et par type de travaux"), "textlink", "#local-examples")}</div>
 <div class="home-projects">{"".join(stories)}</div></div></section>
 <section class="faq"><div class="home-width faq-inner"><h2>{t("Before you request a quote", "Avant de demander une soumission")}</h2><div>{faqs}</div></div></section>{self.cta()}'''
 
@@ -414,6 +424,8 @@ class Page:
             scoped_css = f'<link rel="stylesheet" href="{asset_url(scoped_css)}">'
         if self.key == "catalogue":
             scoped_css += f'<link rel="stylesheet" href="{asset_url("catalogue.css")}">'
+        if self.key == "examples":
+            scoped_css += f'<link rel="stylesheet" href="{asset_url("examples.css")}">'
         robots = "index,follow" if self.release_candidate and self.key not in SEARCH_EXCLUDED else "noindex,nofollow"
         referrer = "strict-origin-when-cross-origin" if self.release_candidate and self.key == "quote" else "no-referrer"
         return f'''<!doctype html>

@@ -114,6 +114,8 @@ async function run() {
     await page.locator("#q-email").fill("demo@example.invalid");
     await page.locator("#q-scope").fill("Synthetic access to glazing.");
     await page.locator("#q-location").fill("SyntheticProjectLocation");
+    await page.locator(".q-details summary").click();
+    await page.locator("#q-start_window").selectOption("next-month");
     const picker = page.locator("#q-photos");
     await picker.setInputFiles(workFace);
     await checkChecklist(page, "/site-visit-checklist/", 1);
@@ -122,6 +124,7 @@ async function run() {
     const submit = page.locator("#q-submit");
     assert.equal(await page.locator("#q-scope").inputValue(), "Synthetic access to glazing.");
     assert.equal(await page.locator("#q-location").inputValue(), "SyntheticProjectLocation");
+    assert.equal(await page.locator("#q-start_window").inputValue(), "next-month");
     assert.match(await page.locator("#q-photo-status").textContent(), /sélectionnez de nouveau/i);
     assert.equal(await page.locator("#q-files li").count(), 0);
     provider.status = 422;
@@ -168,6 +171,7 @@ async function run() {
     assert.equal(fields._language, "fr");
     assert.equal(fields.location, "SyntheticProjectLocation");
     assert.equal(fields.scope, "Synthetic access to glazing.");
+    assert.equal(fields.start_window, "next-month");
     assert.equal(fields.email, "demo2@example.invalid");
     assert.equal(fields.package, link.searchParams.get("package"));
     assert.equal(fields.service, link.searchParams.get("service"));
@@ -214,6 +218,8 @@ async function run() {
     await plain.locator("#q-name").fill("Example Native");
     await plain.locator("#q-location").fill("Ottawa, ON");
     await plain.locator("#q-scope").fill("Synthetic indoor scope");
+    await plain.locator(".q-details summary").click();
+    await plain.locator("#q-start_window").selectOption("flexible");
     await plain.locator('[name="reply_contact"]').fill("613 555-0100");
     await plain.locator("#q-photos").setInputFiles([entrance, workFace]);
     await plain.locator("#q-submit").click();
@@ -222,6 +228,7 @@ async function run() {
     assertFiles(submissions.at(-1), [entrance, workFace]);
     assert.equal(nativeFields.reply_contact, "613 555-0100");
     assert.equal(nativeFields.location, "Ottawa, ON");
+    assert.equal(nativeFields.start_window, "flexible");
     await native.close();
     console.log("Formspree loopback checks passed for bilingual checklists, draft recovery, photo validation, multipart bytes, retries and native submission.");
   } finally {

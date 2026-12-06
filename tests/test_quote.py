@@ -120,6 +120,15 @@ class QuoteJourney(unittest.TestCase):
         self.assertIn("Demande d’essai reçue", render_quote("fr"))
         self.assertIn("What needs to stay open while the work is underway?", render_quote("en"))
 
+    def test_approximate_start_window_can_be_sent_without_a_date(self):
+        status, error = self.post(dict(self.values, start_window="unknown-window"))
+        self.assertEqual(status, 422)
+        self.assertIn("start_window", error["fields"])
+        self.assertEqual(self.post(dict(self.values, start_window="next-month"))[0], 200)
+        [(content,)] = self.rows("SELECT details FROM enquiries")
+        details = json.loads(content)
+        self.assertEqual((details["start_window"], details["target_date"]), ("next-month", ""))
+
     def test_package_is_validated_against_its_service(self):
         for package, service in (("unknown-package", "interior"), ("interior-tower", "exterior")):
             with self.subTest(package=package, service=service):

@@ -319,6 +319,23 @@ class BilingualSite(unittest.TestCase):
                         self.assertEqual(link.get("target"), "_blank")
                         self.assertIn("noopener", link.get("rel", "").split())
 
+    def test_local_example_finder_links_match_city_scenarios(self):
+        for index, path in enumerate(ROUTES["examples"]):
+            finder = self.pages[path][2].find(".//section[@id='local-examples']")
+            expected = {}
+            for slug in GUIDE_CITIES:
+                guide = guide_path(slug, index)
+                for article in self.pages[guide][2].findall(".//main//article"):
+                    quote = next(a.get("href") for a in article.findall(".//a") if "package=" in a.get("href"))
+                    expected[f'{guide}#{article.get("id")}'] = quote
+            actual = {}
+            for row in finder.findall(".//li[@data-example-city]"):
+                guide, quote = [a.get("href") for a in row.findall(".//a")]
+                self.assertEqual(urlsplit(quote).fragment, "city=" + row.get("data-example-city"))
+                self.assertNotIn(guide, actual)
+                actual[guide] = quote
+            self.assertEqual(actual, expected)
+
     def test_buyer_resources_and_quote_form_link_to_localized_worksheet(self):
         for index, worksheet in enumerate(ROUTES["worksheet"]):
             with self.subTest(worksheet=worksheet):
