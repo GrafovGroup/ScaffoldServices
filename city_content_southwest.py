@@ -177,7 +177,9 @@ SOUTHWEST_GUIDES = {
     },
     "guelph": {
         "city": "Guelph",
-        "title": ("Commercial scaffolding in Guelph", "Échafaudages commerciaux à Guelph"),
+        "title": ("Commercial Scaffold Rental & Installation in Guelph",
+                  "Location d’échafaudages commerciaux avec montage à Guelph"),
+        "compact_french_heading": True,
         "description": (
             "Request scaffold access for stonework on Wyndham Street or a workshop repair in Guelph’s Ward neighbourhood. See which dimensions to include.",
             "Demandez un échafaudage pour un mur de pierre de la rue Wyndham ou un atelier du quartier St. Patrick’s Ward à Guelph. Voyez quelles mesures fournir.",
@@ -221,7 +223,9 @@ SOUTHWEST_GUIDES = {
     },
     "cambridge": {
         "city": "Cambridge",
-        "title": ("Commercial scaffolding in Cambridge", "Échafaudages commerciaux à Cambridge"),
+        "title": ("Commercial Scaffold Rental & Installation in Cambridge",
+                  "Location d’échafaudages commerciaux avec montage à Cambridge"),
+        "compact_french_heading": True,
         "description": (
             "Plan access for a window survey in Galt or acoustic panel work in Hespeler. Explore Cambridge scaffold examples and request a quote for your site.",
             "Planifiez l’accès pour un relevé de fenêtres à Galt ou des travaux acoustiques à Hespeler. Consultez les exemples à Cambridge et demandez une soumission.",
