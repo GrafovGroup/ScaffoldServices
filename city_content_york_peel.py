@@ -150,7 +150,9 @@ YORK_PEEL_GUIDES = {
     },
     "richmond-hill": {
         "city": "Richmond Hill",
-        "title": ("Commercial scaffolding in Richmond Hill", "Échafaudages commerciaux à Richmond Hill"),
+        "title": ("Commercial Scaffold Rental & Installation in Richmond Hill",
+                  "Location d’échafaudages commerciaux avec montage à Richmond Hill"),
+        "compact_french_heading": True,
         "description": (
             "Explore scaffold access for masonry behind a Yonge Street sign and ceiling maintenance in Beaver Creek Business Park. Request a Richmond Hill quote.",
             "Planifiez l’accès à la maçonnerie d’un commerce de la rue Yonge ou au plafond d’un bureau de Beaver Creek. Demandez une soumission à Richmond Hill.",

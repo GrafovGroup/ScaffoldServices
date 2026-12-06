@@ -15,7 +15,9 @@ BROCKVILLE_STREETS_BYLAW = "https://brockville.com/wp-content/uploads/2023/03/Ca
 CENTRAL_EAST_GUIDES = {
     "oshawa": {
         "city": "Oshawa",
-        "title": ("Commercial scaffolding in Oshawa", "Échafaudages commerciaux à Oshawa"),
+        "title": ("Commercial Scaffold Rental & Installation in Oshawa",
+                  "Location d’échafaudages commerciaux avec montage à Oshawa"),
+        "compact_french_heading": True,
         "description": (
             "Plan scaffold access for a King Street shop sign or painting above a Northwood warehouse corridor. Request an Oshawa quote around opening hours and shifts.",
             "Prévoyez l’accès à une enseigne rue King ou à un soffite dans un entrepôt de Northwood. Demandez une soumission à Oshawa selon vos heures d’activité.",
