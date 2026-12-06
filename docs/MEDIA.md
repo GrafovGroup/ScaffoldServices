@@ -2,7 +2,7 @@
 
 ## Catalogue and city-guide redesign, 5 December 2026
 
-The site assigns 148 editorial scenes to 74 English and 74 French placements. Each language has its own scenes for the homepages, service and audience pages, market guides, project examples and access catalogue. The 44 city guides account for 88 placements and the 11 package detail pages for 22. Each homepage has an original hero render of its own.
+The redesign uses 148 generated editorial scenes, one for each of 74 English and 74 French placements. Each language has its own scenes for the homepages, service and audience pages, market guides, project examples and access catalogue. The 44 city guides account for 88 placements and the 11 package detail pages for 22. Each homepage has an original hero render of its own.
 
 | Homepage | Scene | Source |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Scaffold Services project status
 
-**5 December 2026 · Catalogue and media redesign.** This build adds 22 localized package pages and distinct English and French editorial scenes. The public HTTPS and hosting checks below apply to the preceding WHC release. Publication and search submission of the redesign are unverified.
+**5 December 2026 · Published on WHC.** Release `594c2ff06f6a313add0cd596a45eb899ca935aa6` adds 22 localized package pages and distinct English and French editorial scenes. All 470 public resources matched the tested build over HTTPS. [Public site](https://scaffoldservices.ca/) · [Git revision](https://github.com/GrafovGroup/ScaffoldServices/commit/594c2ff06f6a313add0cd596a45eb899ca935aa6)
 
 The owner selected **Crossbrace** for Scaffold Services. The bilingual design pairs the original outlined wordmark and braced emblem with a light masthead, black ink, an off-white ground and construction orange. The Climvora reference informs the three-line headline and photo-and-details composition. Headings use self-hosted Zalando Sans Expanded Black and body copy uses Inter. The [brand guide](design/BRAND_GUIDE.md) identifies the artwork, font sources and sizing rules.
 
@@ -16,7 +16,7 @@ The owner selected **Crossbrace** for Scaffold Services. The bilingual design pa
 | Existing domain | The public apex served a Spaceship sale page at the research baseline. The owner’s existing WHC plan now serves the release from a dedicated document root. The apex A record in the WHC registrar zone points to the new origin, with www following its existing CNAME. | [Original baseline](docs/RESEARCH.md) and [release checks](docs/WHC_DEPLOY.md) |
 | Exclusions | Equipment-only hire, covered walkways, engineering, shoring, swing stages and emergency dispatch | Outside the two approved launch offers |
 | Source | GitHub repository GrafovGroup/ScaffoldServices, branch codex/bilingual-preview, based on `36cea3b372b93e8b4b619bffacf5d1d14405bad1`. Run `git rev-parse HEAD` for the exact current checkout revision. | Original prompt blob `7d5c49ddb70477314ba5caca0b048609d18551a4` |
-| Hosting | At the preceding WHC launch, both the apex and `www` passed public HTTPS verification, including checks of the English and French quote pages. | [Public site](https://scaffoldservices.ca/) and [deployment record](docs/WHC_DEPLOY.md) |
+| Hosting | WHC serves the redesign over HTTPS. Public checks verified the English and French homes, quote pages, localized errors and redirects from HTTP and www. | [Public site](https://scaffoldservices.ca/) and [deployment record](docs/WHC_DEPLOY.md) |
 
 The owner authorized pushing the Crossbrace preview to `codex/bilingual-preview` in the supplied GitHub repository.
 
@@ -31,6 +31,9 @@ Customers can request nine types of trade access and two installed equipment con
 The release sitemap includes 130 marketing URLs with language alternates and editorial image references. The preview sitemap includes all 134 regular paths. Each of the 148 editorial placements has a localized description and requires dedicated 1440 × 960 and 720 × 480 WebPs, for 296 scene files. The build checks missing derivatives, missing alt text and reused placement IDs. The regression suite checks actual WebP dimensions, duplicate image data across both languages, catalogue links, quote context and social preview metadata. [Scene briefs](source-media/scene-briefs.json) · [Alt text manifest](media-manifest.json) · [Site tests](tests/test_site.py)
 
 ## Earlier verification checkpoints
+
+- At the December 5 redesign launch, all 17 automated regression tests passed. Chromium verified 88 localized city pages, 10 private quote submissions, and English and French Formspree success and error handling with intercepted responses. All 148 editorial scenes received a visual review and a localized description. A perceptual comparison of full, mirrored and cropped images flagged no duplicate scenes.
+- Bing accepted an IndexNow submission containing all 130 URLs in the public sitemap on December 5 at 11:18 p.m. Toronto time. HTTP 202 acknowledges receipt with key validation pending. Search indexing and positions are unverified. Google Search Console and Bing Webmaster Tools sitemap submissions are pending confirmation of the property owner account. [Public sitemap](https://scaffoldservices.ca/sitemap.xml) · [IndexNow response codes](https://www.indexnow.org/documentation#response)
 
 - The preceding WHC release had 114 localized paths, including two 404s, and 108 marketing URLs in its sitemap. City and catalogue content was present in the initial HTML. Search indexing and rankings remain unverified.
 - WHC served a trusted Let’s Encrypt certificate for the apex and `www` after cPanel installed the leaf certificate and intermediate chain on the site’s virtual host. Both localized quote pages passed public HTTPS verification. The renewal hook and private daily log are documented in the [certificate maintenance guide](docs/WHC_DEPLOY.md#maintain-the-whc-certificate).
