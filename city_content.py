@@ -24,7 +24,8 @@ HAMILTON_PERMIT = (
 CITY_PAGES = {
     "toronto": {
         "city": "Toronto",
-        "title": ("Commercial scaffolding in Toronto", "Échafaudages commerciaux à Toronto"),
+        "title": ("Commercial Scaffold Rental & Installation in Toronto",
+                  "Location d’échafaudages commerciaux avec montage à Toronto"),
         "description": (
             "Plan scaffold access for Toronto storefront glazing and commercial façades. Explore local project examples and request a quote for your site.",
             "Planifiez l’accès aux vitrines et aux façades commerciales à Toronto. Consultez les exemples de projets et demandez une soumission pour votre chantier.",
@@ -156,7 +157,8 @@ CITY_PAGES = {
     },
     "ottawa": {
         "city": "Ottawa",
-        "title": ("Commercial scaffolding in Ottawa", "Échafaudages commerciaux à Ottawa"),
+        "title": ("Commercial Scaffold Rental & Installation in Ottawa",
+                  "Location d’échafaudages commerciaux avec montage à Ottawa"),
         "description": (
             "Plan access for atrium lighting and stairwell painting in Ottawa. Explore project examples for occupied buildings and request a scaffold quote.",
             "Planifiez l’accès aux luminaires d’un atrium ou aux murs d’un escalier à Ottawa. Découvrez des exemples en bâtiment occupé et demandez une soumission.",
