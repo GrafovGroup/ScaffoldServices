@@ -10,7 +10,9 @@ BURLINGTON_PERMITS = (
 HALTON_GUIDES = {
     "oakville": {
         "city": "Oakville",
-        "title": ("Commercial scaffolding in Oakville", "Échafaudages commerciaux à Oakville"),
+        "title": ("Commercial Scaffold Rental & Installation in Oakville",
+                  "Location d’échafaudages commerciaux avec montage à Oakville"),
+        "compact_french_heading": True,
         "description": (
             "Plan scaffold access for upper windows in Kerr Village or ceiling repairs in Bronte Village. See two Oakville examples and request a quote.",
             "Planifiez l’accès aux fenêtres en hauteur à Kerr Village ou à un plafond à Bronte Village. Consultez deux exemples à Oakville et demandez une soumission.",
@@ -54,7 +56,9 @@ HALTON_GUIDES = {
     },
     "burlington": {
         "city": "Burlington",
-        "title": ("Commercial scaffolding in Burlington", "Échafaudages commerciaux à Burlington"),
+        "title": ("Commercial Scaffold Rental & Installation in Burlington",
+                  "Location d’échafaudages commerciaux avec montage à Burlington"),
+        "compact_french_heading": True,
         "description": (
             "Request scaffolding for masonry repairs in Aldershot or overhead work in a downtown Burlington gallery. See what measurements and schedules to include.",
             "Demandez un échafaudage pour des travaux de maçonnerie à Aldershot ou en hauteur dans une galerie du centre-ville de Burlington. Voyez quels détails fournir.",
