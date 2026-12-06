@@ -104,7 +104,9 @@ YORK_PEEL_GUIDES = {
     },
     "markham": {
         "city": "Markham",
-        "title": ("Commercial scaffolding in Markham", "Échafaudages commerciaux à Markham"),
+        "title": ("Commercial Scaffold Rental & Installation in Markham",
+                  "Location d’échafaudages commerciaux avec montage à Markham"),
+        "compact_french_heading": True,
         "description": (
             "Explore scaffold access for a Unionville storefront window or an office stairwell in Markham Centre. Use the examples to prepare a quote request.",
             "Préparez une demande de soumission pour un échafaudage devant une vitrine à Unionville ou dans une cage d’escalier de bureaux à Markham Centre.",

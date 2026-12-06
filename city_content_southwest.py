@@ -26,7 +26,9 @@ CAMBRIDGE_PERMIT = (
 SOUTHWEST_GUIDES = {
     "london": {
         "city": "London",
-        "title": ("Commercial scaffolding in London, Ontario", "Échafaudages commerciaux à London, en Ontario"),
+        "title": ("Commercial Scaffold Rental & Installation in London, Ontario",
+                  "Location d’échafaudages commerciaux avec montage à London, en Ontario"),
+        "compact_french_heading": True,
         "description": (
             "Plan scaffold access for sign work in Old East Village or stairwell painting on Richmond Row. See London project examples and request a quote.",
             "Préparez des travaux d’enseigne dans Old East Village ou de peinture sur Richmond Row. Voyez des exemples à London et demandez une soumission.",
