@@ -228,7 +228,7 @@ class Page:
         t = self.t
         panorama = self.panorama()
         services = (
-            ("exterior", t("facade", "exterior-service"), t("Exterior access", "Accès extérieur"),
+            ("exterior", "facade-access-photo", t("Exterior access", "Accès extérieur"),
              t("Reach a storefront or low-rise façade while planning around entrances and deliveries.",
                "Accédez à une devanture ou à une façade de faible hauteur en tenant compte des entrées et des livraisons."),
              (("glazing-bay", t("Storefront glazing", "Vitrines")),
@@ -310,7 +310,7 @@ class Page:
                 self.t("Floor finishes, occupied areas and access times agreed with building management.", "Revêtements de sol, espaces occupés et heures d’accès convenues avec la gestion de l’immeuble.")]
             ex = self.t("Changing lights over an atrium? Include a photo looking up at the fixtures and one looking back toward the delivery entrance.","Vous remplacez des luminaires dans un atrium? Ajoutez une photo des appareils en hauteur et une vue du trajet vers l’entrée de livraison.")
         body = ''.join(f'<li>{s}</li>' for s in bullets)
-        return f'''<section class="detail-hero frame"><div>{self.intro()}<p>{ex}</p>{self.quote(self.key)}</div>{self.photo("facade" if exterior else "interior",True)}</section>
+        return f'''<section class="detail-hero frame"><div>{self.intro()}<p>{ex}</p>{self.quote(self.key)}</div>{self.photo("facade-access-photo" if exterior else "interior",True)}</section>
 <section class="frame text-grid"><div><h2>{self.t("What to include","Renseignements à fournir")}</h2><ul>{body}</ul>{self.link("checklist", style="textlink")}</div><div><h2>{self.t("What affects the quote","Ce qui influence le prix")}</h2><p>{self.t("Transport depends on the delivery location and unloading route. Erection and dismantling depend on the access layout and the time available on site. Rental duration is listed separately. If the job runs longer, ask us to review the extension and pickup date.","Le transport dépend du lieu de livraison et du trajet de déchargement. Le montage et le démontage dépendent de la configuration et des heures d’accès. La durée de location est indiquée séparément. Si les travaux se prolongent, nous révisons avec vous la durée et la date de reprise.")}</p></div></section>
 {render_related(self,self.key)}
 <section class="frame reading"><h2>{self.t("What happens next","Après votre demande")}</h2><p>{self.t("We check the site details and crew availability, follow up on open questions and prepare a written scope. Your trade carries out the repair or maintenance. Installation dates are agreed after you review the quote.","Nous vérifions les détails et la disponibilité de l’équipe, précisons les points en suspens et préparons une soumission écrite. Votre entrepreneur effectue la réparation ou l’entretien. Nous convenons des dates de montage après l’examen de la soumission.")}</p><p>{self.link("safety", self.t("Review scaffold safety requirements before booking", "Consulter les exigences de sécurité avant de réserver"), "textlink")}</p>{self.quote(self.key)}</section>'''

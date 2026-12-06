@@ -1,5 +1,18 @@
 # Editorial media
 
+## Unsplash exterior-access photographs
+
+Four photographs from the [Unsplash scaffold collection](https://unsplash.com/s/photos/scaffold) show details of exterior scaffold access. Each photographer’s page identifies the [Unsplash License](https://unsplash.com/license), which permits commercial use and cropping. The photographs appear on general service pages and homepage service cards. They illustrate equipment and access conditions without identifying these locations as Scaffold Services projects.
+
+| Placement | Subject | Photographer and source | Uncropped editing file |
+| --- | --- | --- | --- |
+| English homepage, Exterior access | Timber decks and steel braces along an orange wall | [Jackson Allan](https://unsplash.com/photos/brown-metal-electric-post-under-blue-sky-during-daytime-M48wzb6VlEA) | [JPEG](../source-media/unsplash/M48wzb6VlEA.jpg) |
+| French homepage, Accès extérieur | Ladders, platforms and their shadows on a wall | [Ricardo Gomez Angel](https://unsplash.com/photos/grayscale-photography-of-piled-racks-EqUFBrTIdeE) | [JPEG](../source-media/unsplash/EqUFBrTIdeE.jpg) |
+| English storefront and façade service | A run of yellow-edged landings and scaffold stairs in Berlin | [Reto Simonet](https://unsplash.com/photos/grey-and-brown-concrete-building-WN9QRESOu5c) | [JPEG](../source-media/unsplash/WN9QRESOu5c.jpg) |
+| French storefront and façade service | Red-edged platforms along a façade in Hamburg | [Etienne Girardet](https://unsplash.com/photos/a-man-standing-on-a-scaffold-in-front-of-a-building-y-IbPO2pLS0) | [JPEG](../source-media/unsplash/y-IbPO2pLS0.jpg) |
+
+The editing files are uncropped JPEGs from Unsplash with a 2400-pixel long edge. Both web sizes use a centred 3:2 crop. The site serves these WebPs locally, and the exterior service pages also use them for social previews.
+
 ## Catalogue and city-guide redesign, 5 December 2026
 
 The redesign uses 148 generated editorial scenes, one for each of 74 English and 74 French placements. Each language has its own scenes for the homepages, service and audience pages, market guides, project examples and access catalogue. The 44 city guides account for 88 placements and the 11 package detail pages for 22. Each homepage has an original hero render of its own.
