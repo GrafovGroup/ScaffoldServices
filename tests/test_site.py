@@ -182,16 +182,21 @@ class BilingualSite(unittest.TestCase):
                             self.assertTrue((self.dist / url.path.lstrip("/")).is_file())
 
     def test_crossbrace_lockups_keep_the_vector_proportions_in_both_languages(self):
-        approved = {"/assets/brand/" + filename for filename in
-                    ("crossbrace.svg", "crossbrace-reverse.svg", "crossbrace-mono.svg")}
-        for route, (_, locale_index, root) in self.pages.items():
+        for route, (key, locale_index, root) in self.pages.items():
+            with self.subTest(route=route):
+                nav = root.find(".//header//nav[@id='site-navigation']")
+                self.assertIsNotNone(nav)
+                self.assertEqual([link.get("href") for link in nav.findall("a")], [
+                    "#services" if key == "home" else ROUTES["services"][locale_index],
+                    ROUTES["examples"][locale_index], ROUTES["area"][locale_index],
+                ])
             for landmark in ("header", "footer"):
                 with self.subTest(route=route, landmark=landmark):
                     home = ROUTES["home"][locale_index]
-                    candidates = root.findall(f".//{landmark}//a[@href='{home}']//img")
-                    marks = [image for image in candidates if image.get("src") in approved]
+                    marks = root.findall(f".//{landmark}//a[@href='{home}']//img")
                     self.assertEqual(len(marks), 1)
                     image = marks[0]
+                    self.assertEqual(image.get("src"), "/assets/brand/crossbrace-reverse.svg")
                     self.assertEqual(image.get("alt"), "Scaffold Services")
                     drawing = ET.parse(self.dist / image.get("src").lstrip("/")).getroot()
                     _, _, width, height = map(float, drawing.get("viewBox").split())

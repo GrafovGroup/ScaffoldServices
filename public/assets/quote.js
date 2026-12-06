@@ -116,6 +116,14 @@
     const link = event.target.closest("a[href]");
     if (!link || link.origin !== location.origin || event.defaultPrevented ||
         event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    // A same-page jump should leave the city fragment available for a refresh or a shared link.
+    if (citySlug && link.getAttribute("href") === "#main") {
+      event.preventDefault();
+      const main = document.getElementById("main");
+      main.focus({preventScroll: true});
+      main.scrollIntoView();
+      return;
+    }
     const targetLocale = link.hreflang || link.dataset.localeSwitch || "";
     const other = locale === "en" ? "fr" : "en";
     if (link.hasAttribute("data-locale-switch") && targetLocale.toLowerCase().startsWith(locale)) {

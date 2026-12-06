@@ -1,5 +1,7 @@
 # Scaffold Services project status
 
+**6 December 2026 · Sitewide header preview.** The preview extends the homepage’s compact dark header, reverse wordmark and visible mobile quote action to all English and French routes. Services jumps to the two service choices on each homepage and opens the localized Services overview everywhere else. Projects and Service area use the same destinations throughout.
+
 **6 December 2026 · Service selector published on WHC.** Both homepages open with exterior and interior access choices. The compact dark header keeps the quote action visible on mobile. WHC installed the six changed files from revision `613d5a40f44b2505f0935c920f7ae0fd3d9740d9` after verifying a private backup. All 472 public resources matched the release build over HTTPS. [English homepage](https://scaffoldservices.ca/) · [French homepage](https://scaffoldservices.ca/fr/) · [Published revision](https://github.com/GrafovGroup/ScaffoldServices/commit/613d5a40f44b2505f0935c920f7ae0fd3d9740d9)
 
 **5 December 2026 · Published on WHC.** Release `594c2ff06f6a313add0cd596a45eb899ca935aa6` adds 22 localized package pages and distinct English and French editorial scenes. All 470 public resources matched the tested build over HTTPS. [Public site](https://scaffoldservices.ca/) · [Git revision](https://github.com/GrafovGroup/ScaffoldServices/commit/594c2ff06f6a313add0cd596a45eb899ca935aa6)

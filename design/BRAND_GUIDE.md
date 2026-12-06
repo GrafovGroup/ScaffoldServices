@@ -7,7 +7,7 @@ The owner selected Crossbrace on 5 December 2026 for the English and Canadian Fr
 | Use | File |
 | --- | --- |
 | Light backgrounds | [Primary editable SVG](../public/assets/brand/crossbrace.svg) |
-| Dark backgrounds, including the footer | [Reverse SVG](../public/assets/brand/crossbrace-reverse.svg) |
+| Dark backgrounds, including the shared header and footer | [Reverse SVG](../public/assets/brand/crossbrace-reverse.svg) |
 | Single-ink reproduction | [Monochrome SVG](../public/assets/brand/crossbrace-mono.svg) |
 | Small square placements where the name already appears nearby | [Compact emblem](../public/assets/brand/crossbrace-compact.svg) |
 | Browser tab | [Favicon](../public/assets/brand/favicon.svg) |
@@ -32,7 +32,9 @@ At a rendered width of 136 px, the light and reverse versions both have 39 px of
 
 Set display headings in **Zalando Sans Expanded Black (900)** and body copy, navigation and forms in **Inter**. The self-hosted display webfont contains the publisher’s full French character repertoire. Its outlines, metrics, font names and licence metadata are preserved from the static Expanded Black release. [Publisher’s source](https://github.com/zalando/sans/blob/4e44d0864c4e37ab67fa549cd188aec8776dc948/fonts/ttf/ZalandoSans-ExpandedBlack.ttf) · [Webfont](../public/assets/fonts/zalando-sans-expanded-900.woff2) · [SIL Open Font License](../public/assets/fonts/Zalando-Sans-Expanded-OFL.txt)
 
-The Service selector, chosen on 6 December 2026 for the bilingual homepage preview, uses the reverse lockup in a compact dark header. Give exterior and interior access equal prominence, with a distinct scene and a direct link to each service. Keep the quote action pinned on mobile and clear of the page content. Below the selector, use the original corner-building render in English and the architectural model in French. Other pages use the shared light masthead. The dark footer uses the reverse lockup throughout. [Media record](../docs/MEDIA.md)
+Use the reverse lockup in the compact dark header on every public-facing English and French route. Its three primary links are Services, Projects and Service area, localized as Services, Projets and Territoire desservi. On a homepage, Services jumps to the service selector. Elsewhere it opens the Services overview in the current language. Keep the language switch visible and the mobile quote action pinned, including when the menu is open. The dark footer also uses the reverse lockup.
+
+The Service selector gives exterior and interior access equal prominence on each homepage, with a distinct scene and a direct link to each service. Below the selector, use the original corner-building render in English and the architectural model in French. [Media record](../docs/MEDIA.md)
 
 The 5 December public release used the Climvora-inspired three-line headline and a light masthead above its storefront image and service details.
 

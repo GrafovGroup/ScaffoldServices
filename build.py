@@ -61,11 +61,10 @@ class Page:
         label = self.t("Request a quote", "Demander une soumission")
         return f'<a class="button primary" href="{escape(self.quote_url(service))}">{label}</a>'
 
-    def wordmark(self, *, dark_background=False):
-        filename = "crossbrace-reverse.svg" if dark_background else "crossbrace.svg"
+    def wordmark(self):
         label = self.t(f"{BRAND} home", f"{BRAND} – Accueil")
         return (f'<a class="wordmark" href="{self.url("home")}" aria-label="{label}">'
-                f'<img src="/assets/brand/{filename}" width="298" height="89" alt="{BRAND}"></a>')
+                f'<img src="/assets/brand/crossbrace-reverse.svg" width="298" height="89" alt="{BRAND}"></a>')
 
     def photo(self, asset, hero=False):
         if self.key in CITY_PAGES:
@@ -91,30 +90,25 @@ class Page:
     def header(self):
         locales = [f'<a lang="{code}-CA" hreflang="{code}-CA" data-locale-switch href="{ROUTES[self.key][j]}"' +
                    (' aria-current="true"' if self.i == j else '') + f'>{code.upper()}</a>' for j, code in enumerate(LANGUAGES)]
-        skip = f'<a class="skip" href="#main">{self.t("Skip to content","Aller au contenu")}</a>'
-        if self.key == "home":
-            return f'''{skip}
-<header class="mast home-mast"><div class="home-bar">
-{self.wordmark(dark_background=True)}
-<button class="menu-toggle home-menu" type="button" aria-controls="site-navigation" aria-expanded="false">Menu</button>
-<nav id="site-navigation" class="site-nav home-links" aria-label="{self.t("Main navigation","Navigation principale")}"><a href="#services">Services</a>{self.link("examples", self.t("Projects","Projets"))}{self.link("area", self.t("Service area","Territoire desservi"))}</nav>
-<div class="home-tools"><nav class="home-languages" aria-label="{self.t("Language","Langue")}">{''.join(locales)}</nav>
-<a class="home-quote nav-quote" href="{self.url("quote")}" aria-label="{self.t("Request a quote","Demander une soumission")}">{self.t("Get a quote","Soumission")}</a></div>
-</div></header>'''
-        brand = self.wordmark()
-        labels = {"home": self.t("Home", "Accueil"), "services": "Services", "examples": self.t("Projects", "Projets"), "area": self.t("Service area", "Territoire"), "about": self.t("About", "À propos")}
-        active = {"catalogue": "services", "ontario": "area"}.get(self.key, self.key)
-        if self.key in SERVICES or self.key in OFFERINGS:
+        active = self.key
+        if self.key in SERVICES or self.key in OFFERINGS or self.key == "catalogue":
             active = "services"
-        elif self.key in CITY_PAGES:
+        elif self.key in CITY_PAGES or self.key == "ontario":
             active = "area"
-        nav = ''.join(f'<a href="{self.url(k)}"'+(' aria-current="page"' if k == self.key else ' class="current"' if k == active else '')+f'>{v}</a>' for k,v in labels.items())
-        return f'''{skip}
-<div class="notice"><span>{self.t("Planning a scaffold rental in Ontario?", "Un projet d’échafaudage en Ontario?")}</span> {self.link("ontario",self.t("Find your city guide","Consultez le guide de votre ville"))}</div>
-<header class="mast"><div class="mast-inner"><div class="mast-brand">{brand}</div><nav id="site-navigation" class="site-nav" aria-label="{self.t("Main navigation","Navigation principale")}">{nav}</nav>
-<div class="utilities"><nav class="languages" aria-label="{self.t("Language","Langue")}">{locales[0]}<span aria-hidden="true">/</span>{locales[1]}</nav>
-<a class="button nav-quote" href="{escape(self.quote_url(), quote=True)}" aria-label="{self.t("Request a quote","Demander une soumission")}">{self.t("Get a quote","Soumission")}</a>
-<button type="button" class="menu-toggle" aria-controls="site-navigation" aria-expanded="false" aria-label="Menu"><span></span><span></span></button></div></div></header>'''
+        links = []
+        for key, label in (("services", "Services"), ("examples", self.t("Projects","Projets")),
+                           ("area", self.t("Service area","Territoire desservi"))):
+            href = "#services" if self.key == "home" and key == "services" else self.url(key)
+            current = ' aria-current="page"' if key == self.key else ' class="current"' if key == active else ''
+            links.append(f'<a href="{href}"{current}>{label}</a>')
+        quote = "#main" if self.key == "quote" else self.quote_url(self.key if self.key in SERVICES else "")
+        return f'''<a class="skip" href="#main">{self.t("Skip to content","Aller au contenu")}</a>
+<header class="mast"><div class="mast-inner">{self.wordmark()}
+<button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu</button>
+<nav id="site-navigation" class="site-nav" aria-label="{self.t("Main navigation","Navigation principale")}">{''.join(links)}</nav>
+<div class="utilities"><nav class="languages" aria-label="{self.t("Language","Langue")}">{''.join(locales)}</nav>
+<a class="nav-quote" href="{escape(quote, quote=True)}" aria-label="{self.t("Request a quote","Demander une soumission")}">{self.t("Get a quote","Soumission")}</a>
+</div></div></header>'''
 
     def footer(self):
         links = (self.link("services", "Services"), self.link("catalogue", self.t("Access packages", "Forfaits d’accès")),
@@ -122,7 +116,7 @@ class Page:
                  self.link("buyers", self.t("Contractors & property managers", "Entrepreneurs et gestionnaires")),
                  self.link("ontario", "Ontario"), self.link("area", self.t("Service area", "Territoire desservi")),
                  self.link("about", self.t("About", "À propos")), self.link("privacy", self.t("Privacy", "Confidentialité")))
-        return f'''<footer><div class="frame footer-row"><div>{self.wordmark(dark_background=True)}<p>ScaffoldServices.ca</p></div>
+        return f'''<footer><div class="frame footer-row"><div>{self.wordmark()}<p>ScaffoldServices.ca</p></div>
 <nav aria-label="{self.t("Footer","Pied de page")}">{"".join(links)}</nav></div></footer>'''
 
     def service_cards(self):
