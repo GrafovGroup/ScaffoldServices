@@ -8,7 +8,7 @@ PHONE_DISPLAY = "(833) 696 - 9996"
 PHONE_E164 = "+18336969996"
 QUOTE_EMAIL = "info@scaffoldservices.ca"
 FORMSPREE_ENDPOINT = "https://formspree.io/f/xoewqdng"
-CONFIRMED_AREAS = ()
+SERVICE_COUNTRY = "Canada"
 SERVICES = ("exterior", "interior")
 LANGUAGES = {"en": "en-CA", "fr": "fr-CA"}
 ROUTES = {
@@ -41,7 +41,7 @@ PAGES = {
     "buyers": (("Contractors & property managers", "Entrepreneurs et gestionnaires immobiliers"),
                ("Estimating and coordination checklists for commercial trades and property managers planning scaffold access.", "Préparez les renseignements nécessaires à l’estimation et à la coordination de travaux en hauteur dans un immeuble commercial.")),
     "area": (("Scaffolding enquiries by Canadian city", "Demandes d’échafaudage par ville au Canada"),
-             ("Start with Ontario or find your city by province or territory. Check scaffold rental, delivery and crew availability for a commercial project.", "Commencez par l’Ontario ou cherchez votre ville par province ou territoire. Vérifiez la disponibilité du matériel, de la livraison et de l’équipe pour un chantier commercial.")),
+             ("We serve all ten provinces and three territories. Choose your city to plan delivery, installation and pickup for your commercial scaffold rental.", "Nous desservons les dix provinces et les trois territoires. Choisissez votre ville pour planifier la livraison, le montage et la reprise de vos échafaudages commerciaux.")),
     "ontario": (("Scaffold rental planning in Ontario", "Planifier une location d’échafaudage en Ontario"),
                 ("Prepare a commercial scaffold enquiry in Ontario, from Toronto and Ottawa to Windsor, Sudbury and Thunder Bay. Select your city and plan access around the site.", "Préparez une demande pour un échafaudage commercial en Ontario, de Toronto et Ottawa à Windsor, Sudbury et Thunder Bay. Choisissez votre ville et précisez les accès au chantier.")),
     "catalogue": (("Scaffold access packages and rental equipment", "Forfaits d’accès et matériel d’échafaudage"),
@@ -58,7 +58,7 @@ PAGES = {
                ("Plan a scaffold rental with Ontario construction requirements, references for other Canadian jurisdictions and a downloadable safety guide.",
                 "Préparez une location d’échafaudage grâce aux exigences des chantiers ontariens, aux références pour les autres provinces et territoires et au guide à télécharger.")),
     "about": (("About Scaffold Services", "À propos de Scaffold Services"),
-              ("See how Scaffold Services reviews the scope, coordinates the rental and agrees a delivery and removal schedule with you.", "Découvrez comment nous étudions les besoins, coordonnons la location et convenons avec vous des dates de livraison et de démontage.")),
+              ("Scaffold Services is a Canadian brand. We coordinate commercial scaffold rentals for contractors and property managers across Canada.", "Scaffold Services est une marque créée au Canada. Nous coordonnons la location d’échafaudages commerciaux pour les entrepreneurs et les gestionnaires immobiliers partout au pays.")),
     "quote": (("Request a scaffold quote", "Demander une soumission"),
               ("Describe your site, access needs and preferred timing. Add photos if available to request a scaffold estimate.", "Décrivez le chantier, les accès nécessaires et les dates souhaitées. Vous pouvez joindre des photos à votre demande de soumission.")),
     "privacy": (("Privacy and project photos", "Confidentialité et photos de chantier"),

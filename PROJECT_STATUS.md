@@ -8,7 +8,7 @@
 
 **5 December 2026 · Published on WHC.** Release `594c2ff06f6a313add0cd596a45eb899ca935aa6` adds 22 localized package pages and distinct English and French editorial scenes. All 470 public resources matched the tested build over HTTPS. [Public site](https://scaffoldservices.ca/) · [Git revision](https://github.com/GrafovGroup/ScaffoldServices/commit/594c2ff06f6a313add0cd596a45eb899ca935aa6)
 
-The owner selected **Crossbrace** for Scaffold Services. Both languages use the original outlined wordmark and braced emblem, black ink, an off-white ground and construction orange. The December 5 release paired a light masthead with a three-line headline and a storefront scene inspired by the Climvora layout. Headings use self-hosted Zalando Sans Expanded Black and body copy uses Inter. The [brand guide](design/BRAND_GUIDE.md) identifies the artwork, font sources and sizing rules.
+The owner selected **Crossbrace** for Scaffold Services. Both languages use the original outlined wordmark and braced emblem, black ink, an off-white ground and construction orange. The December 5 release paired a light masthead with a three-line headline and a storefront scene inspired by the Climvora layout. The current preview uses self-hosted Barlow Semi Condensed for the menus and headings, with Barlow for running text. The [brand guide](design/BRAND_GUIDE.md) identifies the artwork, font sources and sizing rules.
 
 ## Scope and evidence
 
@@ -16,7 +16,7 @@ The owner selected **Crossbrace** for Scaffold Services. Both languages use the 
 | --- | --- | --- |
 | Offering | Commercial scaffolding for storefronts and low-rise façades, and interior access for maintenance. The customer’s trade does the repairs. | Owner-supplied project brief in the master prompt |
 | Buyers | Commercial trades, contractors, facility and property managers | Project brief |
-| Location | Ontario has first priority. The two guides cover 96 Canadian enquiry locations, including 45 in Ontario. Delivery, dates and crews are checked for each site. | Operator to confirm any geographic claims |
+| Location | The business serves all ten provinces and three territories, with Ontario as its priority market. Delivery, dates and crews are checked for each site. | Owner confirmation, 6 December 2026 |
 | Contact | The release uses Formspree for English and French quote requests. The private preview has its own test receiver. | Confirm notification delivery at the intended recipient |
 | Project imagery | The redesign assigns one editorial scene to each of 148 placements, 74 per language, including two original homepage building renders. The 44 city guides contain 88 fictional local briefs, available in both languages. | [Media provenance](docs/MEDIA.md) and [brand guide](design/BRAND_GUIDE.md) |
 | Existing domain | The public apex served a Spaceship sale page at the research baseline. The owner’s existing WHC plan now serves the release from a dedicated document root. The apex A record in the WHC registrar zone points to the new origin, with www following its existing CNAME. | [Original baseline](docs/RESEARCH.md) and [release checks](docs/WHC_DEPLOY.md) |

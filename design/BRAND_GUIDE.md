@@ -30,7 +30,9 @@ At a rendered width of 136 px, the light and reverse versions both have 39 px of
 | Ground | `#EFEFEC` | Light page ground and reverse lettering |
 | Construction orange | `#FF5A1F` | Crossbrace emblem and accent |
 
-Set display headings in **Zalando Sans Expanded Black (900)** and body copy, navigation and forms in **Inter**. The self-hosted display webfont contains the publisher’s full French character repertoire. Its outlines, metrics, font names and licence metadata are preserved from the static Expanded Black release. [Publisher’s source](https://github.com/zalando/sans/blob/4e44d0864c4e37ab67fa549cd188aec8776dc948/fonts/ttf/ZalandoSans-ExpandedBlack.ttf) · [Webfont](../public/assets/fonts/zalando-sans-expanded-900.woff2) · [SIL Open Font License](../public/assets/fonts/Zalando-Sans-Expanded-OFL.txt)
+Set menus in **Barlow Semi Condensed 600**, headings in **Barlow Semi Condensed 700**, and running text and form fields in **Barlow**. Self-host the Latin webfonts for both languages and keep the Crossbrace wordmark as outlined artwork. [Font files and licences](../public/assets/fonts/)
+
+Three lettering studies pair the existing emblem with different outlined typefaces for review. [Barlow Semi Condensed](logos/type-options/barlow-semi-condensed.svg) · [Archivo Black](logos/type-options/archivo-black.svg) · [Space Mono](logos/type-options/space-mono.svg)
 
 Use the reverse lockup in the compact dark header on every public-facing English and French route. Its three primary links are Services, Projects and Service area, localized as Services, Projets and Territoire desservi. On a homepage, Services jumps to the service selector. Elsewhere it opens the Services overview in the current language. Keep the language switch visible and the mobile quote action pinned, including when the menu is open. The dark footer also uses the reverse lockup.
 

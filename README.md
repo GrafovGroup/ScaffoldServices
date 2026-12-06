@@ -1,6 +1,6 @@
 # ScaffoldServices.ca
 
-A bilingual static site for the two services in the [project master prompt](ScaffoldServices-Codex-Master-Prompt.md). Both languages use the approved Crossbrace lockup, an ink, off-white and orange palette, Zalando Sans Expanded Black headlines and Inter body text. In the local preview, start with the [Ontario project guide](http://127.0.0.1:43189/service-area/ontario/), [Canadian city directory](http://127.0.0.1:43189/service-area/), [access packages](http://127.0.0.1:43189/services/access-packages/) or [project examples](http://127.0.0.1:43189/project-examples/). The original design studies are at `/design/` in the preview. English starts at `/` and Canadian French at `/fr/`.
+A bilingual static site for the two services in the [project master prompt](ScaffoldServices-Codex-Master-Prompt.md). Both languages use the approved Crossbrace lockup, an ink, off-white and orange palette, Barlow Semi Condensed headings and navigation, and Barlow body text. In the local preview, start with the [Ontario project guide](http://127.0.0.1:43189/service-area/ontario/), [Canadian city directory](http://127.0.0.1:43189/service-area/), [access packages](http://127.0.0.1:43189/services/access-packages/) or [project examples](http://127.0.0.1:43189/project-examples/). The original design studies are at `/design/` in the preview. English starts at `/` and Canadian French at `/fr/`.
 
 ## Run the preview
 

@@ -19,7 +19,7 @@ RUN_MODE: "RESUME"
 BRAND_STATUS: "APPROVED — Crossbrace; use the assets and proportions in design/BRAND_GUIDE.md"
 CONFIRMED_FACTS: "Use the two launch offers in the project brief. Verify operational claims before publication."
 EXCLUSIONS: "Marketplace, standalone DIY hire, unconfirmed covered walkways, shoring, swing stages, engineering, emergency dispatch"
-GEOGRAPHIC_SCOPE: "Canada-wide enquiries; confirm actual service by site and crew availability"
+GEOGRAPHIC_SCOPE: "Canada-wide service, with Ontario as the priority market; confirm project dates and logistics per site"
 PHONE: "(833) 696-9996"
 EMAIL: "info@scaffoldservices.ca — proposed address; verify routing before use"
 HOSTING_TARGET: "UNDECIDED"
@@ -77,9 +77,9 @@ Use the same compact dark header on every public-facing route in English and Can
 
 #### Homepage copy and visual direction
 
-Use the Service selector chosen on 6 December 2026 for the English and Canadian French homepage preview. Retain the Crossbrace lockup and its original emblem-to-lettering ratio in both languages. Use ink `#0B0B0B`, ground `#EFEFEC` and construction orange `#FF5A1F`. Set display headlines in self-hosted Zalando Sans Expanded Black (900). Use Inter for running text and form fields. The brand guide documents the artwork and font files.
+Use the Service selector chosen on 6 December 2026 for the English and Canadian French homepage preview. Retain the Crossbrace lockup and its original emblem-to-lettering ratio in both languages. Use ink `#0B0B0B`, ground `#EFEFEC` and construction orange `#FF5A1F`. Use self-hosted Barlow Semi Condensed for menus (600) and headings (700). Use Barlow for running text and form fields. The brand guide documents the artwork and font files.
 
-Below the shared header, open with “Where do you need access?” in English and “Où faut-il un échafaudage?” in Canadian French. Explain the rental scope briefly. Present two equally prominent choices, exterior access and interior access, each linking directly to its localized service page.
+Below the shared header, open with “Where do you need access?” in English and “Où faut-il un échafaudage?” in Canadian French. State that Scaffold Services provides commercial scaffold rentals across Canada and is a brand proudly made in Canada. Present two equally prominent choices, exterior access and interior access, each linking directly to its localized service page.
 
 Give each service choice a distinct image showing the work area and platform clearly, including at phone widths. A glazier should recognize the exterior job and a facility manager the interior work from the scene alone. Use the original corner-building render on the English homepage and the architectural model on the French homepage farther down, after the service choices. Follow Section 7 when sourcing or generating imagery. Introduce hypothetical projects as planning examples in the body copy and check each image for physically plausible scaffold geometry. Avoid generic skyscrapers, unrelated lifts and depictions implying the company performed unverified work.
 
@@ -101,7 +101,7 @@ If live delivery credentials are missing, finish and exercise the flow with a lo
 
 Translate the whole journey into idiomatic Canadian French, including routes, navigation, metadata, field names, units, validation, file errors, privacy text and confirmation. Use terms such as “location d’échafaudages”, “montage et démontage” and “Demander une soumission”. Switch languages on the corresponding page. Preserve the service selection and entered fields when switching a form; if browser restrictions require selecting photos again, explain that clearly.
 
-Give each page a distinct title, description, H1 and self-referencing canonical on the production domain. Include reciprocal en-CA and fr-CA hreflang, correct document language, social preview metadata, crawlable links, XML sitemap and robots rules. Keep staging out of the index. Generate sitemap and language alternates from published routes. Avoid mass-produced city pages and nationwide availability claims. Add a local page when coverage and genuinely local information exist.
+Give each page a distinct title, description, H1 and self-referencing canonical on the production domain. Include reciprocal en-CA and fr-CA hreflang, correct document language, social preview metadata, crawlable links, XML sitemap and robots rules. Keep staging out of the index. Generate sitemap and language alternates from published routes. Use the owner-confirmed Canadian service area and keep crew schedules specific to each project. Add a local page when coverage and genuinely local information exist.
 
 Write visible, direct answers to real buyer questions: Does the quote include setup and removal? Can work be scheduled around opening hours? What photos are useful? What if the rental runs longer? Can I request a quote before I know the exact height? Lead each answer with the practical point and qualify what depends on the job. Use Organization, Service and BreadcrumbList markup where accurate. Add local business facts only when verified. Keep schema consistent with the rendered page and never promise search placement.
 

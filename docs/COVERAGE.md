@@ -1,6 +1,6 @@
 # Ontario and Canadian enquiry markets
 
-**Reviewed 5 December 2026.** Ontario is the owner’s priority. The city directory is a way to request and scope a commercial scaffold rental. The operator confirms crew, equipment, transport and dates for each site before quoting.
+**Reviewed 6 December 2026.** The owner confirmed service across Canada, with Ontario as the priority market. The city directory is a way to request and scope a commercial scaffold rental. The operator confirms crew, equipment, transport and dates for each site before quoting.
 
 ## Markets included
 
@@ -15,7 +15,7 @@ The two area guides contain **96 distinct selectable project locations**, includ
 | Region | Enquiry content | Operating evidence | Indexing status |
 | --- | --- | --- | --- |
 | Ontario | Bilingual Ontario guide, seven geographical groups, site-planning guidance and four municipal resources | Owner-selected priority. Crew locations, dispatch radius and site availability require operator confirmation. | Private preview with noindex. |
-| Other nine provinces and three territories | Localized city entry points, Canada-wide city/postal-code form and project-specific quote flow | Owner-authorized national enquiries. Delivery and installation depend on site review. | Private preview with noindex. |
+| Other nine provinces and three territories | Localized city entry points, Canada-wide city/postal-code form and project-specific quote flow | Owner-confirmed national service. Delivery and installation dates depend on site review. | Private preview with noindex. |
 
 Both hubs link all 45 listed Ontario municipalities to the 44 bilingual guides below. Each guide includes two explicitly fictional project scenarios, details to gather for an estimate, and the relevant municipal planning resource.
 

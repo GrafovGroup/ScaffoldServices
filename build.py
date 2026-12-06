@@ -13,7 +13,7 @@ from city_content import CITY_PAGES, city_name
 from city_landing import render_city
 from site_data import (
     BRAND, DOMAIN, FAQ, LANGUAGES, PAGES, PHONE_DISPLAY, PHONE_E164, PROCESS, QUOTE_EMAIL,
-    RELEASE_PAGES, ROUTES, SERVICES,
+    RELEASE_PAGES, ROUTES, SERVICE_COUNTRY, SERVICES,
 )
 from quote_flow import render_quote
 from quote_worksheet import render_quote_worksheet
@@ -200,7 +200,7 @@ class Page:
         faqs = ''.join(f'<details><summary>{q[self.i]}</summary><p>{a[self.i]}</p></details>' for q, a in FAQ)
         return f'''<section class="home-selector" id="services" aria-labelledby="home-question"><div class="home-width">
 <div class="home-intro"><h1 id="home-question">{t("Where do you need access?", "Où faut-il un échafaudage?")}</h1>
-<p>{t("Commercial scaffold rental, from delivery and installation to dismantling and pickup.", "Location d’échafaudages commerciaux, de la livraison et du montage jusqu’au démontage et à la reprise.")}</p></div>
+<p>{t("We rent commercial scaffolding across Canada. Our service includes delivery, installation, dismantling and pickup.", "Nous louons des échafaudages commerciaux partout au Canada. Notre service comprend la livraison, le montage, le démontage et la reprise.")}<br>{self.link("about", t("Proudly made in Canada", "Une marque fièrement créée au Canada"))}</p></div>
 <div class="home-services">{"".join(cards)}</div></div></section>
 <section class="home-planning" aria-labelledby="home-planning-title"><div class="home-width home-planning-grid">
 <h2 id="home-planning-title">{t("Plan your rental.", "Préparez votre location.")}</h2>
@@ -308,7 +308,7 @@ class Page:
             )
             return '<section class="frame service-index">'+self.intro()+self.service_cards()+'<div class="service-resources">'+''.join(resources)+'</div></section>'+self.steps()+self.cta()
         if self.key == "about":
-            return f'''{self.planning_intro()}<section class="frame reading"><h2>{self.t("What we coordinate","Ce que nous coordonnons")}</h2><p>{self.t("Scaffold Services is the point of contact for the rental, delivery, erection, dismantling and pickup of commercial scaffolding. Your contractor handles the glazing, painting, repair or maintenance work.","Scaffold Services coordonne la location, la livraison, le montage, le démontage et la reprise des échafaudages commerciaux. Votre entrepreneur effectue les travaux de vitrerie, de peinture, de réparation ou d’entretien.")}</p><p>{self.t("Share the work area, rental period and access constraints. We check whether the site can be served, clarify missing details and agree the scope with you in writing before scheduling.","Décrivez la zone de travail, la durée de location et les contraintes d’accès. Nous vérifions la possibilité de desservir le chantier, précisons les détails manquants et convenons par écrit de la portée des travaux avant de fixer les dates.")}</p></section>{self.steps()}{self.cta()}'''
+            return f'''{self.planning_intro()}<section class="frame reading"><h2>{self.t("What we coordinate","Ce que nous coordonnons")}</h2><p>{self.t("Scaffold Services is the point of contact for the rental, delivery, erection, dismantling and pickup of commercial scaffolding. Your contractor handles the glazing, painting, repair or maintenance work.","Scaffold Services coordonne la location, la livraison, le montage, le démontage et la reprise des échafaudages commerciaux. Votre entrepreneur effectue les travaux de vitrerie, de peinture, de réparation ou d’entretien.")}</p><p>{self.t("Share the work area, rental period and access constraints. We confirm crew availability and agree the scope with you in writing before scheduling.","Décrivez la zone de travail, la durée de location et les contraintes d’accès. Nous confirmons la disponibilité de l’équipe et convenons avec vous par écrit de la portée des travaux avant de fixer les dates.")}</p></section>{self.steps()}{self.cta()}'''
         if self.key == "404":
             return '<section class="frame reading">'+self.intro()+self.link("home",self.t("Back to home","Retour à l’accueil"),"button primary")+'</section>'
         if self.key in ("area", "ontario", "catalogue", "examples"):
@@ -332,7 +332,8 @@ class Page:
         if self.key != "404":
             meta = f'<link rel="canonical" href="{canonical}">'+''.join(f'<link rel="alternate" hreflang="{LANGUAGES[code]}" href="{DOMAIN}{path}">' for code,path in zip(LANGUAGES,ROUTES[self.key]))
             org = {"@type":"Organization","@id":DOMAIN+"/#organization","name":BRAND,"url":DOMAIN+"/",
-                   "logo": DOMAIN + "/assets/brand/crossbrace.png", "telephone": PHONE_E164}
+                   "logo": DOMAIN + "/assets/brand/crossbrace.png", "telephone": PHONE_E164,
+                   "areaServed": {"@type": "Country", "name": SERVICE_COUNTRY}}
             graph = [org]
             if self.key != "home":
                 parents = {"ontario": "area", "catalogue": "services", "checklist": "services", "worksheet": "buyers", "safety": "buyers", **dict.fromkeys(SERVICES, "services"), **dict.fromkeys(CITY_PAGES, "ontario")}
@@ -386,7 +387,7 @@ class Page:
 <title>{title}</title><meta name="description" content="{desc}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:locale" content="{LANGUAGES[self.lang].replace('-','_')}"><meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{DOMAIN}{image}"><meta property="og:image:width" content="{width}"><meta property="og:image:height" content="{height}"><meta property="og:image:alt" content="{escape(alt, quote=True)}">{meta}
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{asset_url('site.css')}">{scoped_css}<link rel="preload" href="/assets/fonts/zalando-sans-expanded-900.woff2" as="font" type="font/woff2" crossorigin><script src="{asset_url('site.js')}" defer></script></head>
+<link rel="stylesheet" href="{asset_url('site.css')}">{scoped_css}<link rel="preload" href="/assets/fonts/barlow-semi-condensed-700.woff2" as="font" type="font/woff2" crossorigin><script src="{asset_url('site.js')}" defer></script></head>
 <body>{self.header()}<main id="main" tabindex="-1">{crumb}{content}</main>{self.footer()}</body></html>'''
 
 
