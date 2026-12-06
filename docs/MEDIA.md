@@ -1,17 +1,36 @@
-# Illustrative media
+# Editorial media
 
-The built-in ImageGen tool generated these six scenes on 5 December 2026. The first three depict the brand’s services. The three project examples show hypothetical access requests. Keep this record and the originals outside the web root when reusing the assets. The website serves 720 px and 1440 px WebP derivatives with localized alt text describing the subject. Introduce fictional projects as planning examples. Keep production-method and media-type labels out of the image pixels, overlays, captions and adjacent copy in every locale. The master prompt’s media standard covers required attribution and disclosures.
+## Catalogue and city-guide redesign, 5 December 2026
 
-| Scene | Original | Main web asset | Placement |
-| --- | --- | --- | --- |
-| Storefront | [PNG](../source-media/storefront.png) | [WebP](../public/assets/storefront.webp) | Home hero and identity studies |
-| Low-rise façade | [PNG](../source-media/facade.png) | [WebP](../public/assets/facade.webp) | Exterior service |
-| Interior | [PNG](../source-media/interior.png) | [WebP](../public/assets/interior.webp) | Interior service |
-| Single glazing bay | [PNG](../source-media/glazing-bay.png) | [1440 px](../public/assets/glazing-bay.webp) · [720 px](../public/assets/glazing-bay-720.webp) | Storefront glazing example |
-| Masonry access along a work face | [PNG](../source-media/masonry-access.png) | [1440 px](../public/assets/masonry-access.webp) · [720 px](../public/assets/masonry-access-720.webp) | Repointing example |
-| Atrium pendant lighting | [PNG](../source-media/atrium-lighting.png) | [1440 px](../public/assets/atrium-lighting.webp) · [720 px](../public/assets/atrium-lighting-720.webp) | Interior lighting example |
+The site assigns 148 editorial scenes to 74 English and 74 French placements. Each language has its own scenes for the homepages, service and audience pages, market guides, project examples and access catalogue. The 44 city guides account for 88 placements and the 11 package detail pages for 22. Each homepage has an original hero render of its own.
 
-## Generation prompts
+| Homepage | Scene | Source |
+| --- | --- | --- |
+| English | Galvanized scaffolding wraps a three-storey brick commercial building. | [Original render](../source-media/commercial-scaffold-hero.png) |
+| French | A studio model shows scaffold bays along the front and side of a brick and limestone commercial building. | [Original render](../source-media/commercial-scaffold-maquette.png) |
+
+The [scene briefs](../source-media/scene-briefs.json) record the trade, setting and composition for each placement. The [alt text manifest](../media-manifest.json) maps each placement ID to a description of the visible subject in the page’s language. Check both records when a scene changes. The English Toronto brief, for example, follows the glazier who needs the upper part of a shop window. Its French counterpart follows the sign installer working above two entrances. Both scenarios appear in each version of the city guide.
+
+Each URL under `/assets/scenes/` uses the placement ID and locale, as in `toronto-guide-fr.webp`. Each placement requires a 1440 × 960 WebP and a 720 × 480 derivative with the suffix `-720.webp`, for 296 editorial WebPs. A page with editorial imagery also uses its first scene in its social preview. The sitemap references the larger image. Shared identity assets use their own directory.
+
+The [build](../build.py) checks for missing alt text, missing responsive files and reused scene IDs. The [site tests](../tests/test_site.py) compare rendered placements with the manifest, inspect WebP frame dimensions, detect duplicate image payloads and check each page’s social preview. Review scenes together to catch visually repeated compositions that file checks can miss. Inspect the scaffold geometry, work face and crop at desktop and phone sizes and check that the localized alt text describes the visible subject.
+
+The source renders and briefs depict hypothetical access requirements. Project text identifies them as planning examples. Claims about completed jobs require separate verified project records and permission. Keep provenance and production details in this internal record. Follow the [project master prompt’s media standard](../ScaffoldServices-Codex-Master-Prompt.md) for visible captions, accessible descriptions and required credits or disclosures.
+
+## Original six-scene preview
+
+ImageGen generated the following six source images for the earlier preview on 5 December 2026. The first three introduced the two core services. The other three accompanied hypothetical access requests. The private identity board also uses the original storefront image.
+
+| Scene | Original | Earlier placement |
+| --- | --- | --- |
+| Storefront | [PNG](../source-media/storefront.png) | Homepage and identity studies |
+| Low-rise façade | [PNG](../source-media/facade.png) | Exterior service |
+| Interior | [PNG](../source-media/interior.png) | Interior service |
+| Single glazing bay | [PNG](../source-media/glazing-bay.png) | Storefront glazing example |
+| Masonry access along a work face | [PNG](../source-media/masonry-access.png) | Repointing example |
+| Atrium pendant lighting | [PNG](../source-media/atrium-lighting.png) | Interior lighting example |
+
+## Original preview prompts
 
 ### Storefront
 

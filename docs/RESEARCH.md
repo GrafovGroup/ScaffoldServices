@@ -39,6 +39,21 @@ Opened home, detail and enquiry pages directly. Rendered representative URLs in 
 
 The five sites had canonicals on the sampled pages inspected in the browser. Castec, Johnson Playfair, ROGCS and Échafauds Plus included at least one JSON-LD block on their main service or commercial page. Fast’s /produits page had none in that inspection. Presence alone does not establish schema accuracy or ranking value. No competitor’s structured data or specifications were copied.
 
+## Ontario catalogue comparison
+
+Six additional Ontario providers were reviewed for how a buyer finds equipment, describes a trade’s work and requests a quote.
+
+| Provider | What its site offers | Decision for the bilingual catalogue |
+| --- | --- | --- |
+| Metro Scaffolding | Its service directory gives separate pages to eight applications, including access scaffolds, rolling towers, shoring and weather enclosures. [Service directory](https://metroscaffolding.ca/our-services/) | Give each installed package a page. Explain the stationary interior tower’s footprint and ask about a second work position. |
+| PEAK Scaffolding | The services page separates scaffold systems from consultation, rental, installation and dismantling. Its applications include siding and exterior finishes. [Services and applications](https://peakscaffolding.ca/services/) | Add low-rise cladding repair access and ask the contractor which adjacent trims and fasteners need to be reached. |
+| Riverson Scaffold | Its rental and sales hub links to equipment categories. Separate site-service pages cover support for material handling, public access and perimeter control. [Rental and sales](https://riversonscaffold.com/rental-sales/) · [Site services](https://riversonscaffold.com/site-services/) | Distinguish installed configurations from trade packages and specify who will handle replacement materials. |
+| STACS Scaffolding | Its service list pairs individual applications with enquiry links and provides a separate erection and dismantling page. [Services](https://www.stacsscaffolding.ca/our-services) · [Erection and dismantling](https://www.stacsscaffolding.ca/erection-and-dismantle) | Carry the selected package and parent service into each quote form, in either language. |
+| Scaffold.ca | The page groups scaffolding and shrink-wrap capabilities, then connects its project presentation to an enquiry about the site, work and timing. [Capabilities and enquiry](https://scaffold.ca/) | On window sealant and acoustic-panel pages, ask for the particular joints or panels, work positions and time windows that affect the estimate. |
+| Mammoth | Separate scaffold, shoring and entertainment pages address different buyers and answer questions specific to that work. [Scaffolding](https://mammotherection.com/scaffold) · [Shoring](https://mammotherection.com/shoring) · [Entertainment](https://mammotherection.com/entertainment) | Answer two practical estimating questions per package, such as the swing of a sign face or the clearance above a removable acoustic panel. |
+
+The three new scopes support a customer’s sealing, cladding or interior-finishing contractor within the existing two services. Dry hire, equipment sales, engineering, shoring, weather protection, event staging and emergency response would require a separate operating decision. Supplier inventories, credentials, load ratings and completed projects belong to the providers that publish them.
+
 ## Routes, language and conversion
 
 These are qualitative intent hypotheses drawn from the brief and observed terminology. A buyer may start with *commercial scaffold rental with installation* or *location d’échafaudages avec montage et démontage*, then qualify the job as a façade, stairwell or atrium. Use *devanture*, *échafaudage intérieur*, *gestionnaire immobilier* and *demander une soumission* in the appropriate context. The local-query sample does not establish our service coverage.

@@ -215,6 +215,14 @@ def city_name(guide, lang):
     return guide.get("city_fr", guide["city"]) if lang == "fr" else guide["city"]
 
 
+def quote_city_locations(lang):
+    locations = {slug: city_name(guide, lang) + ", ON" for slug, guide in CITY_PAGES.items()}
+    for guide in CITY_PAGES.values():
+        for name in guide.get("municipalities", ()):
+            locations[name.lower()] = name + ", ON"
+    return locations
+
+
 # The Ontario directory lists individual municipalities, including both members
 # of a shared guide. The quote form also accepts the shared guide's own slug.
 GUIDE_BY_MUNICIPALITY = {

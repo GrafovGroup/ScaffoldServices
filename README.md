@@ -18,11 +18,13 @@ The build uses the Python standard library and self-hosted fonts. The private te
 ## Source
 
 - [site_data.py](site_data.py) holds the brand name, locale routes, page metadata, scope, descriptions and estimating answers.
-- [build.py](build.py) pre-renders the pages, sitemap, language alternates and structured data. [Public assets](public/assets/) provide styles, scripts, responsive illustrations and fonts.
+- [build.py](build.py) pre-renders 136 localized paths, their language alternates and structured data. The release sitemap includes 130 marketing URLs, with image references for each page.
 - [geography.py](geography.py) maintains the Ontario and national enquiry guides. [city_content.py](city_content.py) assembles 44 bilingual guides covering all 45 Ontario directory entries. Kitchener and Waterloo share a guide that retains the selected municipality. Local project examples and municipal sources are grouped by [Durham](city_content_durham.py), [Halton](city_content_halton.py), [Peel and York](city_content_york_peel.py), [southwestern Ontario](city_content_southwest.py), [central and eastern Ontario](city_content_central_east.py), [Niagara](city_content_niagara.py) and [northern Ontario](city_content_north.py). [Coverage evidence](docs/COVERAGE.md) records the market definition and sources. [offerings.py](offerings.py) supplies the same package IDs to the catalogue, examples, quote form and receiver.
 - [quote_flow.py](quote_flow.py) renders the localized form. [preview.py](preview.py) provides a server-validated local test receiver.
-- [Identity board](design/index.html) and [brand record](design/BRAND_GUIDE.md) document the five concepts and the approved Crossbrace artwork. [Media record](docs/MEDIA.md) documents the generated illustrations.
-- [Research and bilingual sitemap](docs/RESEARCH.md) records the five-competitor comparison, factual baseline, page purposes and prioritized opportunities.
+- The catalogue has 11 dedicated package pages in each language. Window perimeter sealant, low-rise cladding repair and high-wall acoustic panels are the latest trade-access scopes. Each package explains what to prepare and links to a quote with the service and package filled in.
+- The 5 December 2026 redesign assigns a distinct scene to each of 148 editorial placements across English and French. Two original homepage renders and the planning examples are documented in the [media record](docs/MEDIA.md). The [scene briefs](source-media/scene-briefs.json) and [localized alt text](media-manifest.json) use the same placement IDs. Each scene requires two responsive WebPs, for 296 files in [the scenes directory](public/assets/scenes/).
+- The [identity board](design/index.html) and [brand record](design/BRAND_GUIDE.md) document the five concepts and the approved Crossbrace artwork.
+- [Research and bilingual sitemap](docs/RESEARCH.md) records the original five-provider comparison, a six-provider Ontario catalogue comparison, page purposes and the evidence behind the offerings.
 - [Project status](PROJECT_STATUS.md) records release constraints, decisions and verification.
 
 ## Test
@@ -35,11 +37,11 @@ node --check public/assets/quote.js
 node --check design/board.js
 ```
 
-For the end-to-end journeys, use a local Playwright Chromium installation and run `node tests/quote-browser.cjs`. The script can use an existing Chrome binary via `CHROME_PATH`. Set `NODE_PATH` if Playwright is installed outside this repository. It starts a separate loopback server and tests with synthetic records. There is no project-specific lint configuration.
+The site tests check every editorial placement against its localized alt text, both WebP dimensions, duplicate image payloads and page-specific social previews. For the end-to-end journeys, use a local Playwright Chromium installation and run `node tests/quote-browser.cjs`. The script can use an existing Chrome binary via `CHROME_PATH`. Set `NODE_PATH` if Playwright is installed outside this repository. It starts a separate loopback server and tests with synthetic records. There is no project-specific lint configuration.
 
 ## WHC release and quote delivery
 
-Run `python3 build.py --release-candidate` to generate the public site in `dist-release/`. Deploy only the contents of that directory, including both its root and French `.htaccess` files, to the dedicated WHC document root for `scaffoldservices.ca`. The release allows crawling and lists 108 marketing pages in the sitemap. The quote forms, privacy notices and error pages carry a noindex directive. The local preview in `dist/` also contains the owner’s private design board.
+Run `python3 build.py --release-candidate` to generate the public site in `dist-release/`. Deploy only the contents of that directory, including both its root and French `.htaccess` files, to the dedicated WHC document root for `scaffoldservices.ca`. The release allows crawling. The quote forms, privacy notices and error pages carry a noindex directive and stay out of its sitemap. The local preview in `dist/` also contains the owner’s private design board.
 
 With the public build generated, run `node tests/formspree-browser.cjs` to exercise the Formspree integration in Chromium with intercepted provider responses.
 

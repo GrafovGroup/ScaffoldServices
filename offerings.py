@@ -2,12 +2,13 @@
 from html import escape
 from urllib.parse import urlencode
 
-from city_content import CITY_PAGES
+from city_content import CITY_PAGES, quote_city_locations
 
 
 # Stable keys are used in quote links, the form and the private receiver.
 OFFERINGS = {
     "glazing-bay": {
+        "slug_fr": "vitrines",
         "service": "exterior",
         "name": ("Storefront glazing access", "Accès aux vitrines"),
         "scope": (
@@ -18,8 +19,19 @@ OFFERINGS = {
             "Mark the pane on a photo and tell us when customers use the door below.",
             "Indiquez la vitre sur une photo et précisez à quelles heures la clientèle utilise la porte située en dessous.",
         ),
+        "planning": (
+            "Trace the path from the glass truck to the opening. An upper pane may sit above a fixed display window while the replacement glass comes through a side entrance.",
+            "Tracez le trajet du camion de livraison jusqu’à l’ouverture. La vitre à remplacer peut se trouver au-dessus d’une vitrine fixe alors que le nouveau verre doit passer par une entrée latérale.",
+        ),
+        "faq": (
+            (("Which dimensions does the glazier need to share?", "Quelles dimensions le vitrier doit-il fournir?"),
+             ("Give the approximate size of each pane and its height above the sidewalk. Mark which side of the glass the glazier needs to reach.", "Indiquez les dimensions approximatives de chaque vitre, sa hauteur par rapport au trottoir et le côté du vitrage auquel le vitrier doit accéder.")),
+            (("What if the glass arrives on a separate day?", "Et si le verre arrive un autre jour?"),
+             ("List the delivery and glazing dates separately so the quote can identify when the platform needs to be in place.", "Précisez les dates de livraison et de pose séparément pour que la soumission indique à quel moment la plateforme doit être en place.")),
+        ),
     },
     "masonry-repointing": {
+        "slug_fr": "rejointoiement",
         "service": "exterior",
         "name": ("Masonry repointing access", "Accès pour le rejointoiement"),
         "scope": (
@@ -30,8 +42,19 @@ OFFERINGS = {
             "Show where the repair starts and ends. Identify delivery doors or neighbouring entrances along that stretch.",
             "Montrez les deux extrémités de la zone à réparer ainsi que les portes de livraison et les entrées voisines le long du mur.",
         ),
+        "planning": (
+            "A long wall may have only a few damaged sections. Mark the joints on a wide view, including any corner the mason needs to reach around, so the estimator can distinguish continuous access from separate work positions.",
+            "Un long mur peut ne compter que quelques sections abîmées. Sur une vue d’ensemble, situez les joints à reprendre, y compris ceux qui se prolongent sur un mur en retour, pour distinguer une zone continue de plusieurs postes de travail.",
+        ),
+        "faq": (
+            (("How should I describe a stepped wall?", "Comment décrire un mur qui longe un terrain en pente?"),
+             ("Give the joint height from the ground directly below each work area. A single measurement at the highest point can conceal a lower entrance or sloping lane.", "Mesurez la hauteur des joints depuis le sol au pied de chaque section. Une seule mesure au point le plus élevé peut masquer une entrée plus basse ou une voie en pente.")),
+            (("Can the mason work on different walls on different dates?", "Le maçon peut-il travailler sur les murs à des dates différentes?"),
+             ("Send the preferred sequence and the date each wall needs to be clear. Separate visits and changes in access can then be priced in the written quote.", "Indiquez l’ordre souhaité et la date à laquelle il faut dégager chaque mur. La soumission pourra chiffrer les visites et les changements de configuration.")),
+        ),
     },
     "sign-band": {
+        "slug_fr": "bandeaux-enseignes",
         "service": "exterior",
         "name": ("Fascia and sign-band access", "Accès au fascia et au bandeau d’enseigne"),
         "scope": (
@@ -42,8 +65,19 @@ OFFERINGS = {
             "Share the band length, any projecting awning and the agreed hours for work near the shop entrance.",
             "Précisez la longueur du bandeau, la présence d’un auvent en saillie et les heures de travail convenues près de l’entrée.",
         ),
+        "planning": (
+            "A recessed door or a fixed canopy can sit directly below the letters. Send a side view showing the distance from the face of the sign to the front edge of the canopy.",
+            "Une entrée en retrait ou un auvent fixe peut se trouver directement sous les lettres. Une vue de côté permet d’indiquer la distance entre la face de l’enseigne et le bord de l’auvent.",
+        ),
+        "faq": (
+            (("Does the sign face open?", "La face de l’enseigne s’ouvre-t-elle?"),
+             ("Ask the sign contractor which panel swings out or comes off. Its open position shows where the installer and the panel need room.", "Demandez à l’enseigniste quel panneau pivote ou se retire. Sa position ouverte indique l’espace nécessaire pour l’équipe et le panneau.")),
+            (("What if several tenants share the fascia?", "Et si plusieurs commerces partagent le même bandeau?"),
+             ("Mark each section and the door serving each tenant. Give the installer’s preferred order and the opening hours for those doors.", "Situez chaque section et la porte de chaque commerce. Indiquez l’ordre de travail souhaité par l’enseigniste ainsi que les heures d’ouverture.")),
+        ),
     },
     "stairwell-painting": {
+        "slug_fr": "peinture-cages-escalier",
         "service": "interior",
         "name": ("Stairwell painting access", "Accès pour peindre une cage d’escalier"),
         "scope": (
@@ -54,8 +88,19 @@ OFFERINGS = {
             "Photograph the staircase and landings from both ends. Tell us when occupants need to use the stairs.",
             "Photographiez l’escalier et les paliers depuis les deux extrémités. Précisez quand les occupants ont besoin de cet escalier.",
         ),
+        "planning": (
+            "Identify the flight or landing below each surface to be painted. A ceiling over an open stairwell may look as though it sits above a landing in a photo taken from the upper floor.",
+            "Pour chaque surface à peindre, précisez quelle volée ou quel palier se trouve en dessous. Sur une photo prise de l’étage, un plafond au-dessus du vide de l’escalier peut sembler surplomber le palier.",
+        ),
+        "faq": (
+            (("Which measurements help on a return stair?", "Quelles mesures prendre dans un escalier à demi-tour?"),
+             ("Give each flight’s clear width and the landing dimensions. Note handrails that project into the space and doors that swing onto the landing.", "Indiquez la largeur libre de chaque volée et les dimensions du palier. Situez les mains courantes en saillie et les portes qui s’ouvrent sur le palier.")),
+            (("How should we plan around residents or staff?", "Comment tenir compte des occupants et du personnel?"),
+             ("Ask the building manager to identify when the stair must remain available and any agreed alternative route. Include these constraints before setting painting dates.", "Demandez au gestionnaire quand l’escalier doit rester accessible et quel autre trajet a été convenu, le cas échéant. Précisez ces contraintes avant de fixer les dates de peinture.")),
+        ),
     },
     "atrium-lighting": {
+        "slug_fr": "luminaires-atrium",
         "service": "interior",
         "name": ("Atrium lighting access", "Accès aux luminaires d’un atrium"),
         "scope": (
@@ -66,8 +111,19 @@ OFFERINGS = {
             "Identify the fixtures on a photo, their spacing and the route from the unloading point to the atrium.",
             "Indiquez les luminaires sur une photo, précisez leur espacement et décrivez le trajet entre le point de déchargement et l’atrium.",
         ),
+        "planning": (
+            "On pendant lights, the ceiling connection and the lamp can be at different heights. Mark the part the electrician will service and the nearest fixed furniture beneath it.",
+            "Pour un luminaire suspendu, la fixation au plafond et la lampe se trouvent à des hauteurs différentes. Indiquez la pièce à laquelle l’électricien doit accéder et le mobilier fixe le plus proche au sol.",
+        ),
+        "faq": (
+            (("How should I describe a group of fixtures?", "Comment décrire un groupe de luminaires?"),
+             ("Number the lights on a sketch and give the spacing between them. Indicate whether the electrician needs access to all of them during the same visit.", "Numérotez les luminaires sur un croquis et indiquez la distance entre eux. Précisez si l’électricien doit tous les atteindre au cours d’une seule visite.")),
+            (("What changes when the work is over a reception area?", "Quelles précisions fournir au-dessus d’une réception?"),
+             ("Show the counter footprint and the time the reception team needs it back. Include time for installation and removal in the access window.", "Dessinez l’emprise du comptoir et indiquez l’heure à laquelle le personnel doit le récupérer. La plage d’accès doit tenir compte du montage et du démontage.")),
+        ),
     },
     "lobby-ceiling": {
+        "slug_fr": "plafonds-halls",
         "service": "interior",
         "name": ("Lobby ceiling maintenance access", "Accès pour l’entretien du plafond d’un hall"),
         "scope": (
@@ -78,8 +134,19 @@ OFFERINGS = {
             "Show the item to reach, reception desk locations and the periods when the lobby floor can be set aside.",
             "Montrez l’élément à atteindre et l’emplacement du comptoir d’accueil. Indiquez quand une partie du hall peut être réservée aux travaux.",
         ),
+        "planning": (
+            "Mark each access hatch or ceiling panel on a simple floor plan. Where a panel swings down, the maintenance crew should indicate its opening direction and the space they need below.",
+            "Situez chaque trappe ou panneau de plafond sur un plan sommaire du hall. Si un panneau s’ouvre vers le bas, demandez à l’équipe d’entretien d’indiquer le sens d’ouverture et l’espace nécessaire en dessous.",
+        ),
+        "faq": (
+            (("What if the ceiling tiles all look alike?", "Comment repérer la bonne dalle de plafond?"),
+             ("Identify the tile by a fixed point such as the elevator door or reception counter. A marked overall photo and a close view of the opening help locate the same spot.", "Situez la dalle par rapport à un repère fixe comme la porte d’ascenseur ou le comptoir d’accueil. Ajoutez une vue d’ensemble annotée et un gros plan de l’ouverture.")),
+            (("Can the lobby be handed back between visits?", "Peut-on libérer le hall entre deux visites?"),
+             ("Give the maintenance crew’s return date and the period the lobby must be clear. The estimator can assess separate setup and removal visits.", "Indiquez la date de retour de l’équipe d’entretien et la période où le hall doit être dégagé. L’estimateur pourra évaluer les visites de montage et de démontage nécessaires.")),
+        ),
     },
     "facade-platforms": {
+        "slug_fr": "plateformes-facade",
         "service": "exterior",
         "equipment": True,
         "name": ("Linked façade platforms", "Plateformes d’échafaudage en façade"),
@@ -91,8 +158,19 @@ OFFERINGS = {
             "Give the approximate frontage and point out corners, level changes and gaps between work areas. The quote identifies the proposed layout and rental period.",
             "Indiquez la longueur approximative, les angles, les différences de niveau et les interruptions entre les zones de travail. La soumission précise la configuration proposée et la durée de location.",
         ),
+        "planning": (
+            "Number the bays along the frontage. A row of upper windows can span several tenant entrances, each with its own deliveries or open hours. Note where the working run needs to start, stop or return around a corner.",
+            "Numérotez les travées le long de la façade. Une rangée de fenêtres peut surplomber plusieurs entrées de commerces aux horaires différents. Indiquez les limites de la zone de travail et tout retour à prévoir au coin du bâtiment.",
+        ),
+        "faq": (
+            (("Should I list the whole building width?", "Faut-il fournir la largeur de tout le bâtiment?"),
+             ("Mark the first and last work points and give the distance between them. Include any gaps where the trade does not need access.", "Situez le premier et le dernier point d’intervention et donnez la distance qui les sépare. Indiquez les intervalles où l’entrepreneur n’a pas besoin d’accès.")),
+            (("What if separate trades use the same frontage?", "Et si plusieurs corps de métier travaillent sur la même façade?"),
+             ("List the area, dates and work height for each trade. The written quote can identify where their access requirements coincide and where they differ.", "Pour chaque corps de métier, indiquez la zone, les dates et la hauteur de travail. La soumission pourra préciser les besoins communs et ceux qui exigent une autre configuration.")),
+        ),
     },
     "interior-tower": {
+        "slug_fr": "tour-interieure-fixe",
         "service": "interior",
         "equipment": True,
         "name": ("Stationary interior scaffold tower", "Tour d’échafaudage intérieure fixe"),
@@ -103,6 +181,58 @@ OFFERINGS = {
         "details": (
             "Send the work height if known, available floor space and narrowest doorway on the delivery route. We review the setup and removal windows with you.",
             "Indiquez la hauteur si vous la connaissez, l’espace au sol disponible et la largeur de la porte la plus étroite sur le trajet de livraison. Nous vérifions avec vous les plages de montage et de démontage.",
+        ),
+        "planning": (
+            "Start with the spot on the floor directly below the work. Show any counters or fixed seating there, then trace the route through doors, corridors and turns from the delivery entrance.",
+            "Repérez d’abord le point au sol directement sous les travaux. Situez les comptoirs ou les sièges fixes à cet endroit, puis tracez le trajet depuis la porte de livraison, y compris les couloirs et les virages.",
+        ),
+        "faq": (
+            (("Does a second work position need to be listed?", "Faut-il indiquer un deuxième emplacement de travail?"),
+             ("Yes. This is a stationary installation. Give the distance and floor conditions at the next point so a second setup can be reviewed and priced.", "Oui. Il s’agit d’une installation fixe. Indiquez la distance entre les deux points et l’état du sol au deuxième emplacement pour faire évaluer et chiffrer une autre installation.")),
+            (("What should I record about the delivery route?", "Quels détails fournir sur le trajet de livraison?"),
+             ("Give the narrowest doorway, tight turns and any lift dimensions or booking times. These details matter even if the work area itself is spacious.", "Indiquez la largeur de la porte la plus étroite, les virages serrés, les dimensions du monte-charge et ses heures de réservation, même si la zone de travail est dégagée.")),
+        ),
+    },
+    "window-sealant": {
+        "slug_fr": "joints-de-fenetres",
+        "service": "exterior",
+        "name": ("Window perimeter sealant access", "Accès aux joints de fenêtres"),
+        "scope": ("Scope installed access for a sealing contractor renewing the perimeter joints of upper windows on a low-rise commercial façade.", "Prévoyez un échafaudage pour l’entrepreneur qui renouvelle les joints au pourtour des fenêtres d’un bâtiment commercial de faible hauteur."),
+        "details": ("Mark the heads, sills and jambs that need new sealant and show how the ground level changes along the wall.", "Indiquez les traverses, les appuis et les montants dont il faut refaire les joints. Montrez les changements de niveau au pied du mur."),
+        "planning": ("A joint may run along one sill or around an entire opening. Count the affected windows and outline the edges on a photo so access to a single corner can be distinguished from a full row of frames.", "Le joint peut longer un seul appui ou entourer toute la fenêtre. Comptez les fenêtres visées et tracez les joints sur une photo pour distinguer une intervention ponctuelle d’une rangée complète de cadres."),
+        "faq": (
+            (("What if the contractor needs a second visit?", "Et si l’entrepreneur doit revenir?"),
+             ("Give the timing they expect for removal, application and follow-up. The quote can show how long access remains in place across those visits.", "Précisez les dates prévues pour le retrait des anciens joints, l’application et le suivi. La soumission indiquera pour quelle période l’échafaudage doit rester en place.")),
+            (("What should I show below the windows?", "Que faut-il montrer sous les fenêtres?"),
+             ("Include window wells, canopies and entrances. A side view shows the setback between the face of the frame and the ground area available for setup.", "Situez les margelles, les marquises et les entrées. Une vue de côté montre le retrait du cadre par rapport à la surface au sol disponible pour le montage.")),
+        ),
+    },
+    "cladding-repair": {
+        "slug_fr": "reparation-revetement-exterieur",
+        "service": "exterior",
+        "name": ("Low-rise cladding repair access", "Accès pour réparer le revêtement extérieur"),
+        "scope": ("Arrange scaffold access for your cladding contractor to replace a damaged panel or repair a section of siding on a low-rise commercial building.", "Prévoyez un échafaudage pour l’entrepreneur qui doit remplacer un panneau abîmé ou réparer une section de parement sur un bâtiment commercial de faible hauteur."),
+        "details": ("Mark the panel and the adjacent trims that need to come off. Give the panel dimensions and identify the route from unloading.", "Situez le panneau et les moulures voisines à retirer. Indiquez les dimensions du panneau et son trajet depuis le point de déchargement."),
+        "planning": ("The replacement panel may be wider than the damaged area. Ask the installer which edges they need to reach for the fasteners and where they plan to receive the replacement piece.", "Le panneau de remplacement peut dépasser la zone endommagée. Demandez à l’installateur quels bords il doit atteindre pour accéder aux fixations et où il prévoit réceptionner le panneau neuf."),
+        "faq": (
+            (("Does a corner panel change the brief?", "Que faut-il préciser pour un panneau d’angle?"),
+             ("Photograph both sides of the corner and give the length of each return. Indicate whether both sides need to be accessible at the same time.", "Photographiez les deux faces de l’angle et mesurez chaque retour. Précisez si l’entrepreneur doit pouvoir atteindre les deux faces en même temps.")),
+            (("Is handling the replacement panel included?", "La manutention du panneau neuf est-elle comprise?"),
+             ("Identify who will deliver and handle the panel, and what equipment they plan to use. Those arrangements need to be agreed separately from the scaffold access.", "Précisez qui livrera et manutentionnera le panneau ainsi que le matériel prévu. Ces modalités sont à convenir séparément de l’accès par échafaudage.")),
+        ),
+    },
+    "acoustic-panels": {
+        "slug_fr": "panneaux-acoustiques",
+        "service": "interior",
+        "name": ("High-wall acoustic panel access", "Accès aux panneaux acoustiques en hauteur"),
+        "scope": ("Plan scaffold access for a finishes contractor replacing acoustic panels high on an auditorium, meeting-room or commercial interior wall.", "Planifiez l’accès en hauteur pour l’entrepreneur en finition qui remplace des panneaux acoustiques sur le mur d’une salle de spectacle, de réunion ou d’un autre local commercial."),
+        "details": ("Number the panels on a wall photo and show any fixed seating, platform steps or floor-level cabinets below them.", "Numérotez les panneaux sur une photo du mur et situez les sièges fixes, les marches d’estrade et les armoires sous la zone visée."),
+        "planning": ("Replacement panels may need space to lift clear of their brackets. Give the installer’s panel size and the clearance to the ceiling, especially at the top row.", "Il faut parfois soulever les panneaux pour les dégager de leurs supports. Indiquez les dimensions fournies par l’installateur et le dégagement sous le plafond, surtout pour la rangée supérieure."),
+        "faq": (
+            (("Do you need the height from the stage or the aisle?", "Faut-il mesurer depuis la scène ou l’allée?"),
+             ("Measure from the surface directly below each panel group. If the floor steps down, mark that change on the sketch.", "Mesurez depuis la surface au sol qui se trouve à l’aplomb de chaque groupe de panneaux. Si le plancher change de niveau, indiquez-le sur le croquis.")),
+            (("Can work be planned between room bookings?", "Peut-on prévoir les travaux entre les réservations de la salle?"),
+             ("Send the time the room becomes available and the next booking. Include the installer’s expected work duration so setup and removal can be reviewed together.", "Indiquez l’heure à laquelle la salle se libère et celle de la prochaine réservation. Précisez la durée de l’intervention pour qu’on puisse aussi prévoir le montage et le démontage.")),
         ),
     },
 }
@@ -163,12 +293,16 @@ EXAMPLES = {
 }
 
 
+def package_quote_url(page, slug, city=None):
+    query = urlencode({"package": slug, "service": OFFERINGS[slug]["service"]})
+    fragment = "#" + urlencode({"city": city}) if city else ""
+    return f'{page.url("quote")}?{query}{fragment}'
+
+
 def package_quote_link(page, slug, text, city=None):
     offering = OFFERINGS[slug]
-    query = urlencode({"package": slug, "service": offering["service"]})
-    fragment = "#" + urlencode({"city": city}) if city else ""
     label = escape(f'{text} — {offering["name"][page.i]}', quote=True)
-    return (f'<a href="{page.url("quote")}?{escape(query, quote=True)}{fragment}" '
+    return (f'<a href="{escape(package_quote_url(page, slug, city), quote=True)}" '
             f'class="textlink" aria-label="{label}">{escape(text)}</a>')
 
 
@@ -176,7 +310,7 @@ def _entry(page, slug, offering):
     title = offering["name"][page.i]
     quote = package_quote_link(page, slug, page.t("Request this scope", "Demander une soumission"))
     return f"""<article class="scope-option" id="{slug}">
-<h3>{title}</h3><p>{offering["scope"][page.i]}</p><p class="scope-check">{offering["details"][page.i]}</p>
+<h3>{page.link(slug, title)}</h3><p>{offering["scope"][page.i]}</p>
 {quote}</article>"""
 
 
@@ -201,7 +335,8 @@ def render_catalogue(page):
                 cards.append(_entry(page, slug, offering))
         sections.append(f"""<section class="scope-group" id="{key}"><h2>{title}</h2><p>{description}</p>
 <div class="scope-options">{"".join(cards)}</div></section>""")
-    return f"""<div class="frame scope-catalogue">{page.intro()}
+    return f"""<section class="frame planning-intro"><div>{page.intro()}</div>{page.photo("overview", hero=True)}</section>
+<div class="frame scope-catalogue">
 <nav class="scope-jump" aria-label="{t("Catalogue sections", "Sections du catalogue")}">{jump}</nav>
 {"".join(sections)}
 {page.link("examples", t("See project examples", "Voir les exemples de projets"), "textlink")}
@@ -211,11 +346,31 @@ def render_catalogue(page):
 def render_related(page, service):
     group = ((slug, offering) for slug, offering in OFFERINGS.items() if offering["service"] == service)
     links = "".join(
-        f'<li>{page.link("catalogue", offering["name"][page.i], "textlink", "#" + slug)}</li>'
+        f'<li>{page.link(slug, offering["name"][page.i], "textlink")}</li>'
         for slug, offering in group
     )
     title = page.t("Exterior scaffold options", "Options d’échafaudage extérieur") if service == "exterior" else page.t("Interior scaffold options", "Options d’échafaudage intérieur")
     return f"""<section class="frame scope-related"><h2>{title}</h2><ul>{links}</ul></section>"""
+
+
+def render_package(page):
+    slug = page.key
+    offering = OFFERINGS[slug]
+    questions = "".join(
+        f'<details><summary>{escape(question[page.i])}</summary><p>{escape(answer[page.i])}</p></details>'
+        for question, answer in offering["faq"]
+    )
+    t = page.t
+    cities = " ".join(quote_city_locations(page.lang))
+    return f"""<section class="frame planning-intro package-intro" data-city-options="{escape(cities)}" data-city-quote-path="{page.url('quote')}">
+<div>{page.intro()}{page.quote()}</div>{page.photo("package-" + slug, hero=True)}</section>
+<section class="frame package-planning"><h2>{t("What to include in your request", "Renseignements à fournir")}</h2>
+<div><p>{escape(offering["details"][page.i])}</p><p>{escape(offering["planning"][page.i])}</p></div></section>
+<section class="faq"><div class="frame faq-inner"><h2>{t("Planning questions", "Questions de planification")}</h2>
+<div>{questions}</div></div></section>
+<nav class="frame package-nav" aria-label="{t("Related scaffold services", "Services d’échafaudage connexes")}">
+{page.link(offering["service"], style="textlink")}
+{page.link("catalogue", t("Compare all access packages", "Comparer tous les forfaits"), "textlink")}</nav>"""
 
 
 def render_examples(page):
@@ -232,6 +387,6 @@ def render_examples(page):
 <h2>{example["name"][page.i]}</h2><p>{example["brief"][page.i]}</p>
 <dl><dt>{t("What to send", "Renseignements à fournir")}</dt><dd>{example["request"][page.i]}</dd>
 <dt>{t("What to review in the quote", "À vérifier dans la soumission")}</dt><dd>{example["review"][page.i]}</dd></dl>
-<div class="example-actions">{quote}{guide}{page.link("catalogue", label, "textlink", "#" + slug)}</div></div></article>""")
+<div class="example-actions">{quote}{guide}{page.link(slug, label, "textlink")}</div></div></article>""")
     return f"""<section class="frame project-examples">{page.intro()}
 {"".join(cards)}</section>"""

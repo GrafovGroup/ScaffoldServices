@@ -90,11 +90,6 @@
   color: var(--sub);
 }
 
-.scope-check {
-  padding-top: .9rem;
-  border-top: 1px solid var(--line);
-}
-
 .scope-option .textlink {
   margin-top: auto;
   padding-top: 1.35rem;
@@ -188,6 +183,38 @@
   text-decoration: underline;
 }
 
+.package-intro h1 {
+  font-size: clamp(2rem, 4.4vw, 3.9rem);
+}
+
+.package-intro .button {
+  margin-top: 1.3rem;
+}
+
+.package-planning {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr);
+  gap: clamp(1.25rem, 4vw, 4rem);
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.package-planning h2 {
+  font-size: clamp(1.45rem, 2.65vw, 2.15rem);
+}
+
+.package-planning p + p {
+  margin-top: 1rem;
+}
+
+.package-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 2rem;
+  padding-block: 1.25rem var(--section-space);
+  border-top: 1px solid var(--line);
+}
+
 @media (max-width: 54rem) {
   .example-story {
     grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
@@ -197,6 +224,7 @@
 
 @media (max-width: 43rem) {
   .scope-group,
+  .package-planning,
   .scope-related ul,
   .example-story {
     grid-template-columns: minmax(0, 1fr);

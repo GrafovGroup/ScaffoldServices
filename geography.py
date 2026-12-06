@@ -123,7 +123,7 @@ def render_area(page):
     ontario = page.link("ontario", t("Plan an Ontario scaffold project", "Planifier un chantier en Ontario"), "textlink")
     featured = [city for _, cities in ONTARIO_GROUPS for city in cities
                 if city in GUIDE_BY_MUNICIPALITY]
-    return f'''<div class="frame geo-intro">{page.intro()}{_location_form(page)}</div>
+    return f'''{page.planning_intro(_location_form(page))}
 <section class="frame geo-section"><h2>{t("Ontario scaffold enquiries", "Demandes d’échafaudage en Ontario")}</h2>
 <p>{t("Choose a city for local project examples and a scaffold quote.", "Choisissez une ville pour consulter des exemples de projets locaux et demander une soumission.")}</p>
 {ontario}{_city_links(page, "ON", featured)}</section>

@@ -1,8 +1,9 @@
 """Render an Ontario project-planning guide from its bilingual city record."""
 from html import escape
+from urllib.parse import urlencode
 
 from city_content import CITY_PAGES, city_name
-from offerings import package_quote_link
+from offerings import OFFERINGS, package_quote_link
 
 
 def render_city(page):
@@ -11,16 +12,20 @@ def render_city(page):
     t = page.t
     city = escape(guide["city"])
     french_location = escape(guide.get("in_city_fr", "à " + city_name(guide, "fr")))
-    municipalities = guide.get("municipalities", ())
+    municipalities = tuple(name.lower() for name in guide.get("municipalities", ()))
     context = ""
     if municipalities:
-        slugs = " ".join(name.lower() for name in municipalities)
-        context = f' data-guide-municipalities="{escape(slugs)}"'
+        context = f' data-city-options="{escape(" ".join(municipalities))}"'
     examples = []
     for example in guide["examples"]:
-        quote = package_quote_link(page, example["package"], t("Request a similar setup", "Demander une configuration semblable"), city=example.get("city", page.key))
+        slug = example["package"]
+        project_city = example.get("city", page.key)
+        if project_city != page.key and project_city not in municipalities:
+            raise ValueError(f"Unknown example municipality {project_city} in {page.key}")
+        details = page.link(slug, OFFERINGS[slug]["name"][i], "textlink", "#" + urlencode({"city": project_city}))
+        quote = package_quote_link(page, slug, t("Request a similar setup", "Demander une configuration semblable"), city=project_city)
         examples.append(f'''<article>
-<h3>{escape(example["title"][i])}</h3><p>{escape(example["body"][i])}</p>{quote}</article>''')
+<h3>{escape(example["title"][i])}</h3><p>{escape(example["body"][i])}</p><div class="city-example-links">{details}{quote}</div></article>''')
     checklist = ''.join(f'<li>{escape(item[i])}</li>' for item in guide["checklist"])
     resources = []
     for resource in (guide["resource"], *guide.get("additional_resources", ())):

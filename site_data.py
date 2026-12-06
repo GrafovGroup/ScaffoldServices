@@ -1,5 +1,6 @@
 """Scaffold Services' bilingual catalogue and quote intake settings."""
 from city_content import CITY_PAGES
+from offerings import OFFERINGS
 
 BRAND = "Scaffold Services"
 DOMAIN = "https://scaffoldservices.ca"
@@ -50,6 +51,11 @@ PAGES = {
                 ("How the local preview handles sample contact details, scaffold enquiries and attachments.", "Comment l’aperçu local traite les coordonnées fictives, les demandes de soumission et les photos jointes.")),
     "404": (("Page not found", "Page introuvable"), ("Find scaffold services or start a quote.", "Consultez nos services d’échafaudage ou demandez une soumission."))
 }
+for package_slug, offering in OFFERINGS.items():
+    en_catalogue, fr_catalogue = ROUTES["catalogue"]
+    ROUTES[package_slug] = (f"{en_catalogue}{package_slug}/", f"{fr_catalogue}{offering['slug_fr']}/")
+    PAGES[package_slug] = (offering["name"], offering["scope"])
+
 for city_slug, guide in CITY_PAGES.items():
     en_parent, fr_parent = ROUTES["ontario"]
     ROUTES[city_slug] = (f"{en_parent}{city_slug}/", f"{fr_parent}{guide.get('slug_fr', city_slug)}/")

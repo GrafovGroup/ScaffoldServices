@@ -44,6 +44,53 @@ async function guideQuoteUrls(page) {
   return links.map(link => new URL(link)).filter(link => ["/quote/", "/fr/soumission/"].includes(link.pathname));
 }
 
+async function checkPackageCityJourneys(browser, origin) {
+  const page = await browser.newPage();
+  const journeys = [
+    ["/service-area/ontario/greater-sudbury/", 0, "fr-CA", "greater-sudbury", "Grand Sudbury"],
+    ["/fr/territoire-desservi/ontario/kitchener-waterloo/#city=kitchener", 1, "en-CA", "kitchener", "Kitchener"],
+    ["/service-area/ontario/kitchener-waterloo/#city=waterloo", 0, "fr-CA", "waterloo", "Waterloo"],
+  ];
+  for (const [guide, index, locale, slug, label] of journeys) {
+    await page.goto(origin + guide);
+    const example = page.locator(".city-example-links").nth(index);
+    const direct = new URL(await example.locator("a[href*='?package=']").getAttribute("href"), page.url());
+    const hash = "#city=" + slug;
+    assert.equal(direct.hash, hash);
+    await example.locator("a:not([href*='?'])").click();
+    assert.equal(new URL(page.url()).hash, hash);
+    const translated = page.locator(`[data-locale-switch][hreflang="${locale}"]`);
+    assert.equal(new URL(await translated.getAttribute("href"), page.url()).hash, hash);
+    await translated.click();
+    assert.equal(await page.locator("html").getAttribute("lang"), locale);
+    for (const link of await guideQuoteUrls(page)) {
+      assert.equal(link.search, direct.search);
+      assert.equal(link.hash, hash);
+    }
+    const heads = await page.locator('head link[rel="canonical"], head link[rel="alternate"]').evaluateAll(links => links.map(link => link.href));
+    assert(heads.every(href => !new URL(href).hash));
+    const packageURL = new URL(page.url());
+    await page.locator(".package-intro .button").click();
+    assert.equal(await page.locator("#q-location").inputValue(), label + ", ON");
+    assert.equal(await page.locator("#q-package").inputValue(), direct.searchParams.get("package"));
+    assert.equal(await page.locator("#q-service").inputValue(), direct.searchParams.get("service"));
+    packageURL.hash = "city=unlisted-private-address";
+    await page.goto(packageURL.href);
+    assert((await guideQuoteUrls(page)).every(link => !link.hash));
+    assert((await page.locator("[data-locale-switch]").evaluateAll(links => links.map(link => link.hash))).every(hash => !hash));
+  }
+  await page.close();
+  const native = await browser.newPage({javaScriptEnabled: false});
+  await native.goto(origin + "/fr/territoire-desservi/ontario/grand-sudbury/");
+  const direct = native.locator(".city-example-links a[href*='?package=']").first();
+  const href = await direct.getAttribute("href");
+  await direct.click();
+  assert.equal(native.url(), origin + href);
+  assert.equal(new URL(native.url()).hash, "#city=greater-sudbury");
+  assert.equal(await native.locator("#q-location").count(), 1);
+  await native.close();
+}
+
 async function checkCombinedGuide(browser, directory, origin, hubPath, quotePath, otherLocale) {
   const guidePath = hubPath + "kitchener-waterloo/";
   await directory.goto(origin + guidePath);
@@ -187,6 +234,7 @@ async function run() {
     const receiver = (await lines.next()).value?.match(/receiver: (.+?) \(cleared/)?.[1];
     assert.ok(url && receiver, "Build the site before running the browser journeys.");
     browser = await chromium.launch({ executablePath: chrome, headless: true });
+    await checkPackageCityJourneys(browser, url);
     await checkCityLinks(browser, url);
     const en = await browser.newPage({ viewport: { width: 1440, height: 1000 }, locale: "en-CA" });
     en.setDefaultTimeout(10000);

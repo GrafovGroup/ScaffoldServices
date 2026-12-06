@@ -86,7 +86,10 @@
   color: var(--sub);
 }
 
-.city-scenarios .textlink {
+.city-example-links {
+  display: grid;
+  justify-items: start;
+  gap: .65rem;
   margin-top: auto;
 }
 

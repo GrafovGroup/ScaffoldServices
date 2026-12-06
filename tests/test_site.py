@@ -1,5 +1,6 @@
 """Check the actual bilingual HTML output using only the Python standard library."""
 import json
+from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -12,6 +13,29 @@ from xml.etree import ElementTree as ET
 import build
 from offerings import OFFERINGS
 from site_data import DOMAIN, LANGUAGES, ROUTES, SERVICES
+
+
+def webp_frame(path):
+    """Read the dimensions and coded image payload, ignoring container metadata."""
+    data = path.read_bytes()
+    if data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+        raise ValueError(f"Invalid WebP header in {path}")
+    index = 12
+    while index + 8 <= len(data):
+        kind = data[index:index + 4]
+        length = int.from_bytes(data[index + 4:index + 8], "little")
+        payload = data[index + 8:index + 8 + length]
+        if len(payload) != length:
+            raise ValueError(f"Truncated WebP chunk in {path}")
+        if kind == b"VP8 " and len(payload) >= 10 and payload[3:6] == b"\x9d\x01\x2a":
+            width = int.from_bytes(payload[6:8], "little") & 0x3fff
+            height = int.from_bytes(payload[8:10], "little") & 0x3fff
+            return width, height, sha256(payload).digest()
+        if kind == b"VP8L" and len(payload) >= 5 and payload[0] == 0x2f:
+            header = int.from_bytes(payload[1:5], "little")
+            return (header & 0x3fff) + 1, ((header >> 14) & 0x3fff) + 1, sha256(payload).digest()
+        index += 8 + length + (length % 2)
+    raise ValueError(f"No still WebP image in {path}")
 
 
 def city_slug(name):
@@ -134,6 +158,7 @@ class BilingualSite(unittest.TestCase):
                 self.assertEqual(alternates, {locale: DOMAIN + path for locale, path in expected.items()})
 
     def test_links_assets_and_anchors_resolve(self):
+        city_destinations = {path for key in ("quote", *OFFERINGS) for path in ROUTES[key]}
         for route, (_, _, root) in self.pages.items():
             for element in root.iter():
                 targets = [element.get(attr) for attr in ("href", "src") if element.get(attr)]
@@ -145,7 +170,7 @@ class BilingualSite(unittest.TestCase):
                         url = urlsplit(urljoin(DOMAIN + route, target))
                         if url.netloc != urlsplit(DOMAIN).netloc or url.scheme != "https":
                             continue
-                        if url.path in ROUTES["quote"] and url.fragment.startswith("city="):
+                        if url.path in city_destinations and url.fragment.startswith("city="):
                             self.assertIn(url.fragment, CITY_FRAGMENTS)
                         elif url.path in ROUTES["kitchener-waterloo"] and url.fragment.startswith("city="):
                             self.assertIn(url.fragment, {"city=kitchener", "city=waterloo"})
@@ -202,6 +227,41 @@ class BilingualSite(unittest.TestCase):
                     )
                     self.assertTrue(name.strip(), f"Link needs a descriptive name: {link.get('href')}")
 
+    def test_localized_editorial_images_are_exclusive_responsive_and_shareable(self):
+        descriptions = build.scene_descriptions()
+        scenes = set()
+        frames = {}
+        for route, (key, index, root) in self.pages.items():
+            with self.subTest(route=route):
+                images = root.findall(".//main//img")
+                meta = {el.get("property"): el.get("content") for el in root.findall("head/meta[@property]")}
+                if key in {"quote", "privacy", "404"}:
+                    self.assertFalse(images)
+                    self.assertEqual(meta["og:image"], DOMAIN + "/assets/brand/social.png")
+                    continue
+                self.assertTrue(images)
+                self.assertEqual(meta["og:image"], DOMAIN + images[0].get("src"))
+                self.assertEqual(meta["og:image:alt"], images[0].get("alt"))
+                self.assertEqual((meta["og:image:width"], meta["og:image:height"]), ("1440", "960"))
+                for image in images:
+                    source = image.get("src")
+                    scene = Path(source).stem
+                    self.assertEqual(source, f"/assets/scenes/{scene}.webp")
+                    self.assertTrue(scene.endswith(("-en", "-fr")[index]))
+                    self.assertNotIn(scene, scenes, f"Scene reused on {route}")
+                    scenes.add(scene)
+                    self.assertEqual(image.get("alt"), descriptions[scene])
+                    self.assertEqual((image.get("width"), image.get("height")), ("1440", "960"))
+                    small = f"/assets/scenes/{scene}-720.webp"
+                    self.assertEqual(image.get("srcset"), f"{small} 720w, {source} 1440w")
+                    self.assertTrue(image.get("sizes"))
+                    for src, width, height in ((small, 720, 480), (source, 1440, 960)):
+                        actual_width, actual_height, digest = webp_frame(self.dist / src.lstrip("/"))
+                        self.assertEqual((actual_width, actual_height), (width, height), src)
+                        self.assertNotIn(digest, frames, f"{src} duplicates {frames.get(digest)}")
+                        frames[digest] = src
+        self.assertSetEqual(scenes, set(descriptions))
+
     def test_sitemap_and_structured_data_reflect_public_pages(self):
         urls = ET.parse(self.dist / "sitemap.xml").findall(".//{*}loc")
         expected = {DOMAIN + route for route, (key, _, _) in self.pages.items() if key != "404"}
@@ -218,8 +278,9 @@ class BilingualSite(unittest.TestCase):
                     continue
                 graph = {entry["@type"]: entry for entry in json.loads(data.text)["@graph"]}
                 self.assertEqual(graph["Organization"]["url"], DOMAIN + "/")
-                self.assertEqual("Service" in graph, key in SERVICES)
-                if key in SERVICES:
+                offers_service = key in SERVICES or key in OFFERINGS
+                self.assertEqual("Service" in graph, offers_service)
+                if offers_service:
                     self.assertEqual(graph["Service"]["url"], DOMAIN + route)
                     self.assertEqual(graph["Service"]["name"], root.findtext(".//h1"))
                     self.assertEqual(graph["Service"]["provider"]["@id"], graph["Organization"]["@id"])
@@ -235,6 +296,27 @@ class BilingualSite(unittest.TestCase):
                     self.assertEqual(items[-1]["item"], DOMAIN + route)
                     self.assertEqual([item["position"] for item in items], list(range(1, len(items) + 1)))
                     self.assertTrue(all(item["item"] in expected for item in items))
+
+    def test_catalogue_links_to_localized_package_pages_with_quote_context(self):
+        for index, catalogue_route in enumerate(ROUTES["catalogue"]):
+            catalogue = self.pages[catalogue_route][2]
+            graph = json.loads(catalogue.findtext(".//script[@type='application/ld+json']"))["@graph"]
+            listing = next(node for node in graph if node["@type"] == "ItemList")
+            self.assertCountEqual(
+                [item["url"] for item in listing["itemListElement"]],
+                [DOMAIN + ROUTES[slug][index] for slug in OFFERINGS],
+            )
+            for slug, package in OFFERINGS.items():
+                with self.subTest(catalogue=catalogue_route, package=slug):
+                    route = ROUTES[slug][index]
+                    self.assertTrue(route.startswith(catalogue_route))
+                    self.assertIsNotNone(catalogue.find(f".//main//a[@href='{route}']"))
+                    page = self.pages[route][2]
+                    quote_links = [urlsplit(link.get("href")) for link in page.findall(".//main//a[@href]")]
+                    self.assertIn(
+                        {"service": [package["service"]], "package": [slug]},
+                        [parse_qs(url.query) for url in quote_links if url.path == ROUTES["quote"][index]],
+                    )
 
     def test_city_guides_cover_major_markets_in_both_languages(self):
         # Named centres of all 41 Statistics Canada CMAs, all provincial and
@@ -334,14 +416,15 @@ class BilingualSite(unittest.TestCase):
                     example_sets.add(copy)
                     for example in examples:
                         quote_urls = [urlsplit(a.get("href")) for a in example.findall(".//a[@href]")]
-                        packages = [parse_qs(href.query, strict_parsing=True) for href in quote_urls
-                                    if href.path == quote and href.query]
-                        self.assertTrue(packages, "Each local example needs a quote link for its access package.")
-                        for params in packages:
-                            self.assertEqual(set(params), {"package", "service"})
-                            package, = params["package"]
-                            self.assertIn(package, OFFERINGS)
-                            self.assertEqual(params["service"], [OFFERINGS[package]["service"]])
+                        direct, = [href for href in quote_urls if href.path == quote]
+                        params = parse_qs(direct.query, strict_parsing=True)
+                        self.assertEqual(set(params), {"package", "service"})
+                        package, = params["package"]
+                        self.assertIn(package, OFFERINGS)
+                        self.assertEqual(params["service"], [OFFERINGS[package]["service"]])
+                        package_link, = [href for href in quote_urls if href.path == ROUTES[package][index]]
+                        self.assertEqual(package_link.query, "")
+                        self.assertEqual(package_link.fragment, direct.fragment)
 
     def test_release_candidate_sitemap_and_robots_match_the_public_content(self):
         # Exercise the release target alongside the default preview without
@@ -355,6 +438,14 @@ class BilingualSite(unittest.TestCase):
         self.assertIn("Allow: /", rules)
         self.assertNotIn("Disallow: /", rules)
         self.assertIn(f"Sitemap: {DOMAIN}/sitemap.xml", rules)
+        namespaces = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
+                      "image": "http://www.google.com/schemas/sitemap-image/1.1",
+                      "xhtml": "http://www.w3.org/1999/xhtml"}
+        sitemap = ET.parse(candidate / "sitemap.xml")
+        entries = {entry.findtext("s:loc", namespaces=namespaces): entry
+                   for entry in sitemap.findall("s:url", namespaces)}
+        self.assertEqual(len(entries), len(sitemap.getroot()))
+        self.assertFalse(ET.parse(self.dist / "sitemap.xml").findall(".//image:image", namespaces))
         published = []
         for route, (key, _, _) in self.pages.items():
             with self.subTest(route=route):
@@ -370,8 +461,14 @@ class BilingualSite(unittest.TestCase):
                     self.assertNotIn("nofollow", directives)
                     self.assertEqual(head.find("link[@rel='canonical']").get("href"), DOMAIN + route)
                     published.append(DOMAIN + route)
-        entries = ET.parse(candidate / "sitemap.xml").findall(".//{*}loc")
-        self.assertCountEqual([entry.text for entry in entries], published)
+                    entry = entries[DOMAIN + route]
+                    images = [image.text for image in entry.findall("image:image/image:loc", namespaces)]
+                    self.assertCountEqual(images, [DOMAIN + image.get("src") for image in root.findall(".//main//img")])
+                    alternates = [(link.get("hreflang"), link.get("href")) for link in
+                                  entry.findall("xhtml:link[@rel='alternate']", namespaces)]
+                    self.assertCountEqual(alternates, [(link.get("hreflang"), link.get("href")) for link in
+                                                       head.findall("link[@rel='alternate']")])
+        self.assertCountEqual(list(entries), published)
 
     def test_landmarks_labels_and_working_entry_points(self):
         for route, (key, index, root) in self.pages.items():

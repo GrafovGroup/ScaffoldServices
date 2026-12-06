@@ -10,10 +10,10 @@ from xml.etree import ElementTree as ET
 
 from city_content import CITY_PAGES, city_name
 from city_landing import render_city
-from site_data import BRAND, DOMAIN, FAQ, LANGUAGES, MEDIA, PAGES, PROCESS, QUOTE_EMAIL, RELEASE_PAGES, ROUTES, SERVICES
+from site_data import BRAND, DOMAIN, FAQ, LANGUAGES, PAGES, PROCESS, QUOTE_EMAIL, RELEASE_PAGES, ROUTES, SERVICES
 from quote_flow import render_quote
 from geography import render_area, render_ontario
-from offerings import OFFERINGS, render_catalogue, render_examples, render_related
+from offerings import OFFERINGS, package_quote_url, render_catalogue, render_examples, render_package, render_related
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'dist'
@@ -21,13 +21,19 @@ CANDIDATE_OUT = ROOT / 'dist-release'
 SEARCH_EXCLUDED = {'quote', 'privacy', '404'}
 
 
+def scene_descriptions():
+    return json.loads((ROOT / "media-manifest.json").read_text(encoding="utf-8"))
+
+
 class Page:
-    def __init__(self, key, lang, release_candidate=False):
+    def __init__(self, key, lang, release_candidate=False, descriptions=None):
         self.key = key
         self.lang = lang
         self.i = int(lang == "fr")
         self.release_candidate = release_candidate
         self.pages = RELEASE_PAGES if release_candidate else PAGES
+        self.descriptions = descriptions
+        self.scenes = {}
 
     def t(self, en, fr):
         return fr if self.i else en
@@ -42,6 +48,8 @@ class Page:
         return f'<a class="{style}" href="{self.url(key)}{query}">{escape(label or self.title(key))}</a>'
 
     def quote_url(self, service=""):
+        if self.key in OFFERINGS:
+            return package_quote_url(self, self.key)
         url = self.url("quote")
         if service:
             url += "?" + urlencode({"service": service})
@@ -60,10 +68,25 @@ class Page:
                 f'<img src="/assets/brand/{filename}" width="298" height="89" alt="{BRAND}"></a>')
 
     def photo(self, asset, hero=False):
+        if self.key in CITY_PAGES:
+            slot = f"{self.key}-guide"
+        elif asset == f"package-{self.key}":
+            slot = asset
+        else:
+            slot = f"{self.key}-{asset}"
+        scene = f"{slot}-{self.lang}"
+        if self.descriptions is None:
+            self.descriptions = scene_descriptions()
+        label = self.descriptions.get(scene)
+        if not isinstance(label, str) or not label.strip():
+            raise ValueError(f"Missing localized image description for {scene}")
+        if scene in self.scenes:
+            raise ValueError(f"The image {scene} appears twice on {self.url(self.key)}")
+        self.scenes[scene] = label
+        base = f'/assets/scenes/{scene}'
         loading = 'fetchpriority="high" loading="eager"' if hero else 'loading="lazy"'
         sizes = "(max-width: 760px) 100vw, (max-width: 1250px) 65vw, 830px" if hero else "(max-width: 760px) 100vw, (max-width: 1250px) 50vw, 600px"
-        alt = escape(MEDIA[asset][self.i], quote=True)
-        return f'<figure class="photo {asset}"><img src="/assets/{asset}.webp" srcset="/assets/{asset}-720.webp 720w, /assets/{asset}.webp 1440w" sizes="{sizes}" {loading} width="1440" height="960" alt="{alt}"></figure>'
+        return f'<figure class="photo {asset}"><img src="{base}.webp" srcset="{base}-720.webp 720w, {base}.webp 1440w" sizes="{sizes}" {loading} width="1440" height="960" alt="{escape(label, quote=True)}"></figure>'
 
     def header(self):
         locales = [f'<a lang="{code}-CA" hreflang="{code}-CA" data-locale-switch href="{ROUTES[self.key][j]}"' +
@@ -71,7 +94,7 @@ class Page:
         brand = self.wordmark()
         labels = {"home": self.t("Home", "Accueil"), "services": "Services", "examples": self.t("Projects", "Projets"), "area": self.t("Service area", "Territoire"), "about": self.t("About", "À propos")}
         active = {"catalogue": "services", "ontario": "area"}.get(self.key, self.key)
-        if self.key in SERVICES:
+        if self.key in SERVICES or self.key in OFFERINGS:
             active = "services"
         elif self.key in CITY_PAGES:
             active = "area"
@@ -80,7 +103,7 @@ class Page:
 <div class="notice"><span>{self.t("Planning a scaffold rental in Ontario?", "Un projet d’échafaudage en Ontario?")}</span> {self.link("ontario",self.t("Find your city guide","Consultez le guide de votre ville"))}</div>
 <header class="mast"><div class="mast-inner"><div class="mast-brand">{brand}</div><nav id="site-navigation" class="site-nav" aria-label="{self.t("Main navigation","Navigation principale")}">{nav}</nav>
 <div class="utilities"><nav class="languages" aria-label="{self.t("Language","Langue")}">{locales[0]}<span aria-hidden="true">/</span>{locales[1]}</nav>
-<a class="button nav-quote" href="{self.quote_url()}" aria-label="{self.t("Request a quote","Demander une soumission")}">{self.t("Get a quote","Soumission")}</a>
+<a class="button nav-quote" href="{escape(self.quote_url(), quote=True)}" aria-label="{self.t("Request a quote","Demander une soumission")}">{self.t("Get a quote","Soumission")}</a>
 <button type="button" class="menu-toggle" aria-controls="site-navigation" aria-expanded="false" aria-label="Menu"><span></span><span></span></button></div></div></header>'''
 
     def footer(self):
@@ -150,6 +173,9 @@ class Page:
         key = key or self.key
         return f'<div class="page-intro"><h1>{self.title(key)}</h1><p>{self.pages[key][1][self.i]}</p></div>'
 
+    def planning_intro(self, controls=""):
+        return f'<section class="frame planning-intro"><div>{self.intro()}{controls}</div>{self.photo("planning", hero=True)}</section>'
+
     def detail(self):
         exterior = self.key == "exterior"
         if exterior:
@@ -181,7 +207,7 @@ class Page:
               self.t("List floor finishes, door clearances and any after-hours access request. Confirm who can admit the crew.","Précisez les revêtements de sol, la largeur libre des portes et les besoins en dehors des heures d’ouverture. Indiquez qui accueillera l’équipe."),
               self.t("Tell us if the work dates or sequence change before dismantling so we can review the schedule together.","Avisez-nous d’un changement de dates ou de séquence avant le démontage pour que nous puissions réviser le calendrier avec vous.")])]
         cards = ''.join('<article><h2>'+h+'</h2><ul>'+''.join('<li>'+b+'</li>' for b in items)+'</ul></article>' for h,items in groups)
-        return '<section class="frame">'+self.intro()+f'<div class="text-grid buyers-grid">{cards}</div></section>'+self.cta()
+        return self.planning_intro()+f'<div class="frame text-grid buyers-grid">{cards}</div>'+self.cta()
 
     def privacy(self):
         if self.release_candidate:
@@ -204,6 +230,8 @@ class Page:
         return '<section class="frame reading">'+self.intro()+''.join(f'<h2>{h}</h2><p>{p}</p>' for h,p in pairs)+'</section>'
 
     def content(self):
+        if self.key in OFFERINGS:
+            return render_package(self)
         if self.key in CITY_PAGES:
             return render_city(self)
         if self.key in SERVICES:
@@ -213,7 +241,7 @@ class Page:
         if self.key == "services":
             return '<section class="frame service-index">'+self.intro()+self.service_cards()+'<div class="service-resources">'+self.link("catalogue",self.t("Compare access packages and equipment","Comparer les forfaits d’accès et le matériel"),"textlink")+self.link("examples",self.t("Browse project examples","Consulter les exemples de projets"),"textlink")+'</div></section>'+self.steps()+self.cta()
         if self.key == "about":
-            return f'''<section class="frame reading">{self.intro()}<h2>{self.t("What we coordinate","Ce que nous coordonnons")}</h2><p>{self.t("Scaffold Services is the point of contact for the rental, delivery, erection, dismantling and pickup of commercial scaffolding. Your contractor handles the glazing, painting, repair or maintenance work.","Scaffold Services coordonne la location, la livraison, le montage, le démontage et la reprise des échafaudages commerciaux. Votre entrepreneur effectue les travaux de vitrerie, de peinture, de réparation ou d’entretien.")}</p><p>{self.t("Share the work area, rental period and access constraints. We check whether the site can be served, clarify missing details and agree the scope with you in writing before scheduling.","Décrivez la zone de travail, la durée de location et les contraintes d’accès. Nous vérifions la possibilité de desservir le chantier, précisons les détails manquants et convenons par écrit de la portée des travaux avant de fixer les dates.")}</p></section>{self.steps()}{self.cta()}'''
+            return f'''{self.planning_intro()}<section class="frame reading"><h2>{self.t("What we coordinate","Ce que nous coordonnons")}</h2><p>{self.t("Scaffold Services is the point of contact for the rental, delivery, erection, dismantling and pickup of commercial scaffolding. Your contractor handles the glazing, painting, repair or maintenance work.","Scaffold Services coordonne la location, la livraison, le montage, le démontage et la reprise des échafaudages commerciaux. Votre entrepreneur effectue les travaux de vitrerie, de peinture, de réparation ou d’entretien.")}</p><p>{self.t("Share the work area, rental period and access constraints. We check whether the site can be served, clarify missing details and agree the scope with you in writing before scheduling.","Décrivez la zone de travail, la durée de location et les contraintes d’accès. Nous vérifions la possibilité de desservir le chantier, précisons les détails manquants et convenons par écrit de la portée des travaux avant de fixer les dates.")}</p></section>{self.steps()}{self.cta()}'''
         if self.key == "404":
             return '<section class="frame reading">'+self.intro()+self.link("home",self.t("Back to home","Retour à l’accueil"),"button primary")+'</section>'
         if self.key in ("area", "ontario", "catalogue", "examples"):
@@ -222,6 +250,13 @@ class Page:
         return {"home":self.home,"buyers":self.buyers,"privacy":self.privacy}[self.key]()
 
     def render(self):
+        self.scenes.clear()
+        content = self.content()
+        if self.scenes:
+            cover, alt = next(iter(self.scenes.items()))
+            image, width, height = f"/assets/scenes/{cover}.webp", 1440, 960
+        else:
+            image, width, height, alt = "/assets/brand/social.png", 1200, 630, BRAND
         title = escape(self.title(self.key)) + " | " + BRAND
         desc = escape(self.pages[self.key][1][self.i],quote=True)
         canonical = DOMAIN+self.url(self.key)
@@ -234,6 +269,7 @@ class Page:
             graph = [org]
             if self.key != "home":
                 parents = {"ontario": "area", "catalogue": "services", **dict.fromkeys(SERVICES, "services"), **dict.fromkeys(CITY_PAGES, "ontario")}
+                parents.update(dict.fromkeys(OFFERINGS, "catalogue"))
                 parts = [self.key]
                 while parts[0] in parents:
                     parts.insert(0, parents[parts[0]])
@@ -244,7 +280,7 @@ class Page:
                 items = [{"@type":"ListItem","position":n+1,"name":label,"item":DOMAIN+self.url(k)} for n,(label,k) in enumerate(zip(labels,parts))]
                 graph.append({"@type":"BreadcrumbList","itemListElement":items})
                 crumb = '<nav class="crumb frame" aria-label="'+self.t("Breadcrumb","Fil d’Ariane")+'">'+'<span aria-hidden="true">/</span>'.join(self.link(k,label) if k!=self.key else f'<span aria-current="page">{label}</span>' for k,label in zip(parts,labels))+'</nav>'
-            if self.key in SERVICES:
+            if self.key in SERVICES or self.key in OFFERINGS:
                 graph.append({"@type":"Service","name":self.title(self.key),"provider":{"@id":org["@id"]},"url":canonical})
             if self.key in CITY_PAGES:
                 guide = CITY_PAGES[self.key]
@@ -253,11 +289,11 @@ class Page:
                               "inLanguage":LANGUAGES[self.lang],"about":cities if len(cities) > 1 else cities[0]})
             if self.key == "catalogue":
                 graph.append({"@type": "ItemList", "name": self.title("catalogue"), "itemListElement": [
-                    {"@type": "ListItem", "position": n, "name": item["name"][self.i], "url": f"{canonical}#{slug}"}
+                    {"@type": "ListItem", "position": n, "name": item["name"][self.i], "url": DOMAIN + self.url(slug)}
                     for n, (slug, item) in enumerate(OFFERINGS.items(), start=1)
                 ]})
             meta += '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False)+'</script>'
-        scoped_css = '<link rel="stylesheet" href="/assets/offerings.css">' if self.key in (*SERVICES, "catalogue", "examples") else ""
+        scoped_css = '<link rel="stylesheet" href="/assets/offerings.css">' if self.key in (*SERVICES, "catalogue", "examples") or self.key in OFFERINGS else ""
         if self.key in CITY_PAGES:
             scoped_css = '<link rel="stylesheet" href="/assets/cities.css">'
         robots = "index,follow" if self.release_candidate and self.key not in SEARCH_EXCLUDED else "noindex,nofollow"
@@ -265,30 +301,54 @@ class Page:
         return f'''<!doctype html>
 <html lang="{LANGUAGES[self.lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="{robots}"><meta name="referrer" content="{referrer}">
 <title>{title}</title><meta name="description" content="{desc}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:locale" content="{LANGUAGES[self.lang].replace('-','_')}"><meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{DOMAIN}/assets/brand/social.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{BRAND}">{meta}
+<meta property="og:image" content="{DOMAIN}{image}"><meta property="og:image:width" content="{width}"><meta property="og:image:height" content="{height}"><meta property="og:image:alt" content="{escape(alt, quote=True)}">{meta}
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">{scoped_css}<link rel="preload" href="/assets/fonts/zalando-sans-expanded-900.woff2" as="font" type="font/woff2" crossorigin><script src="/assets/site.js" defer></script></head>
-<body>{self.header()}<main id="main" tabindex="-1">{crumb}{self.content()}</main>{self.footer()}</body></html>'''
+<body>{self.header()}<main id="main" tabindex="-1">{crumb}{content}</main>{self.footer()}</body></html>'''
+
+
+def add_sitemap_entry(sitemap, page):
+    if page.key == "404" or (page.release_candidate and page.key in SEARCH_EXCLUDED):
+        return
+    entry = ET.SubElement(sitemap, "url")
+    ET.SubElement(entry, "loc").text = DOMAIN + page.url(page.key)
+    if page.release_candidate:
+        for locale, path in zip(LANGUAGES.values(), ROUTES[page.key]):
+            ET.SubElement(entry, "xhtml:link", rel="alternate", hreflang=locale, href=DOMAIN + path)
+        for scene in page.scenes:
+            photo = ET.SubElement(entry, "image:image")
+            ET.SubElement(photo, "image:loc").text = f"{DOMAIN}/assets/scenes/{scene}.webp"
 
 
 def build(release_candidate=False):
     output = CANDIDATE_OUT if release_candidate else OUT
+    descriptions = scene_descriptions()
+    used_scenes = set()
     with TemporaryDirectory(prefix="scaffold-build-",dir=ROOT) as tmp:
         stage = Path(tmp)
         shutil.copytree(ROOT / 'public', stage, dirs_exist_ok=True)
         if not release_candidate:
             shutil.copytree(ROOT / 'design', stage / 'design')
-        ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
-        sitemap = ET.Element("urlset", xmlns=ns)
+        namespaces = {"xmlns": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        if release_candidate:
+            namespaces["xmlns:image"] = "http://www.google.com/schemas/sitemap-image/1.1"
+            namespaces["xmlns:xhtml"] = "http://www.w3.org/1999/xhtml"
+        sitemap = ET.Element("urlset", namespaces)
         for key in ROUTES:
             for lang in LANGUAGES:
-                page = Page(key,lang,release_candidate)
+                page = Page(key,lang,release_candidate,descriptions)
                 route = page.url(key)
                 dest = stage / route.strip("/") / "index.html"
                 dest.parent.mkdir(parents=True,exist_ok=True)
                 dest.write_text(page.render(),encoding="utf-8")
-                if key != "404" and (not release_candidate or key not in SEARCH_EXCLUDED):
-                    ET.SubElement(ET.SubElement(sitemap,"url"),"loc").text = DOMAIN + route
+                for scene in page.scenes:
+                    if scene in used_scenes:
+                        raise ValueError(f"The image {scene} is reused on {route}")
+                    used_scenes.add(scene)
+                    for filename in (f"{scene}.webp", f"{scene}-720.webp"):
+                        if not (stage / "assets" / "scenes" / filename).is_file():
+                            raise FileNotFoundError(f"Missing responsive image {filename} for {route}")
+                add_sitemap_entry(sitemap, page)
         ET.ElementTree(sitemap).write(stage/"sitemap.xml",encoding="utf-8",xml_declaration=True)
         rules = f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n" if release_candidate else "User-agent: *\nDisallow: /\n"
         (stage/"robots.txt").write_text(rules,encoding="utf-8")

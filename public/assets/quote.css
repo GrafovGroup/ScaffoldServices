@@ -197,8 +197,25 @@
 }
 
 .q-details summary {
+  position: relative;
   cursor: pointer;
-  padding: .8rem 0;
+  padding: .8rem 1.5rem .8rem 0;
+  list-style: none;
+}
+
+.q-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.q-details summary::after {
+  content: "+" / "";
+  position: absolute;
+  right: 0;
+  font-size: 1.25em;
+}
+
+.q-details[open] summary::after {
+  content: "−" / "";
 }
 
 .q-optional {
