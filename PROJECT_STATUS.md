@@ -1,6 +1,6 @@
 # Scaffold Services project status
 
-**6 December 2026 · Preview update.** Both quote forms accept optional project photos. Each language has a printable site visit checklist linked from the service pages, access packages and quote form. The last WHC publication is recorded below.
+**6 December 2026 · Photo uploads and site visit checklists published on WHC.** Both quote forms accept optional project photos. The checklists link from the services, access packages and quote forms. The public English and French checklists each printed on one Letter or A4 page. All 485 public files matched the release, and both localized 404 checks passed. [English checklist](https://scaffoldservices.ca/site-visit-checklist/) · [French checklist](https://scaffoldservices.ca/fr/liste-de-visite-de-chantier/) · [Published revision](https://github.com/GrafovGroup/ScaffoldServices/commit/2f686411006a2c50c4390616225f07cca91412df)
 
 **6 December 2026 · Sitewide dark header published on WHC.** All 136 English and French pages now share the homepage’s dark header, reverse wordmark and orange quote button. City, service and package pages carry the visitor’s selection into the localized quote form. Each stylesheet and script has a content-hashed filename so returning visitors receive the updated header despite WHC’s seven-day asset cache. WHC verified a private copy of the previous release files before publication. [English services](https://scaffoldservices.ca/services/) · [Services en français](https://scaffoldservices.ca/fr/services/) · [Published revision](https://github.com/GrafovGroup/ScaffoldServices/commit/602dc74a672f1c408b54cf0b21ee9d2b8c000171)
 
@@ -33,6 +33,8 @@ The current build has 68 regular page pairs and a pair of localized 404s, for 13
 Customers can request nine types of trade access and two installed equipment configurations. The new scopes serve window perimeter sealant, low-rise cladding repairs and high-wall acoustic panels. Each package has its own page in each language, with planning guidance, two practical questions and a quote link that carries the package and service. The forms preserve the city from a local project enquiry and support same-tab language switching. User-entered addresses and postal codes stay out of URLs. The preview receiver and Formspree release form accept up to three project photos, up to 5 MiB each. The release form submits directly to Formspree and displays a receipt after the provider confirms acceptance. Dates and an exact height may be left open.
 
 ## Current build checks
+
+One authorized test quote from each live form reached Formspree. The English Toronto and French Ottawa submissions each showed their distinct sample JPEG in the form’s submission archive. Both forms displayed a receipt in the submitting language.
 
 Public HTTPS checks matched all 479 files to the sitewide header release and confirmed both localized 404 responses. Chromium passed 48 mobile journeys across the two languages at 320 and 390 CSS pixels, covering new and returning visitors. The quote button stayed visible and tappable after scrolling and with the menu open. City and package selections reached the matching form, and activating the header on an open form preserved the edited draft.
 
