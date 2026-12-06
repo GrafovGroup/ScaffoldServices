@@ -1,0 +1,86 @@
+.bid-worksheet {
+  width: min(64rem, calc(100% - 2 * var(--gutter)));
+  margin-block: clamp(2rem, 5vw, 4rem) var(--section-space);
+}
+.bid-head h1 { max-width: 22ch; font-size: clamp(2rem, 5vw, 4.75rem); }
+.bid-head > p:not(.bid-print-brand) { margin-top: 1rem; max-width: 60ch; color: var(--sub); }
+.bid-head .button { margin-top: 1.2rem; }
+.bid-head [hidden], .bid-print-brand { display: none; }
+.bid-paper {
+  background: white;
+  border-top: .32rem solid var(--orange);
+  margin-top: 2rem;
+  padding: clamp(.9rem, 3vw, 2.5rem);
+}
+.bid-paper h2, .bid-table caption {
+  margin: 0 0 .85rem;
+  font: 800 clamp(1.1rem, 2.3vw, 1.6rem)/1.2 var(--body);
+  letter-spacing: -.025em;
+  text-align: left;
+  text-transform: none;
+}
+.bid-project-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 2rem; }
+.bid-project-field {
+  color: var(--sub);
+  border-bottom: 1px solid #797974;
+  padding-bottom: 1.5rem;
+  font-size: .95rem;
+}
+.bid-example { margin-block: 1.7rem; padding-inline-start: 1rem; border-inline-start: .2rem solid var(--orange); }
+.bid-example h2 { margin-bottom: .25rem; font-size: 1.05rem; }
+.bid-example p { max-width: 78ch; }
+.bid-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .94rem; }
+.bid-criterion { width: 37%; }
+.bid-table :is(th, td) {
+  height: 3rem;
+  padding: .5rem .7rem;
+  border: 1px solid #94948d;
+  line-height: 1.35;
+  text-align: start;
+  vertical-align: middle;
+}
+.bid-table thead th { background: var(--ink); color: white; }
+.bid-table tbody th { background: #f2f2ee; font-weight: 500; }
+.bid-table tbody tr:last-child th { font-weight: 750; }
+.bid-notes { margin-top: 1.5rem; }
+.bid-notes div { min-height: 4.25rem; border: 1px solid #94948d; }
+@media screen and (max-width: 35rem) {
+  .bid-head h1 { font-size: min(2rem, 8vw); }
+  .bid-project-fields { grid-template-columns: 1fr; gap: .8rem; }
+  .bid-paper { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+  .bid-table :is(th, td) { padding: .5rem .35rem; font-size: .875rem; }
+  .bid-table thead th { padding-inline: .25rem; }
+  .bid-criterion { width: 36%; }
+}
+
+@page { margin: 11mm 13mm; }
+@media print {
+  html, body { color: black; background: white; }
+  .mast, .skip, .crumb, body > footer, .bid-head .button, .bid-head noscript { display: none; }
+  .bid-worksheet { width: 100%; margin: 0; font: 10pt/1.2 Arial, sans-serif; }
+  .bid-print-brand { display: block; margin-bottom: 1mm; color: #444; font-size: 8.5pt; }
+  .bid-head h1 { max-width: none; font: bold 19pt/1.1 Arial, sans-serif; text-transform: none; }
+  .bid-head > p:not(.bid-print-brand) { max-width: none; margin: 1.5mm 0 0; color: black; }
+  .bid-paper { margin-top: 2.5mm; padding: 2.5mm 0 0; border-top: 1pt solid black; }
+  .bid-paper h2, .bid-table caption { margin-bottom: 1.5mm; font: bold 11pt/1.15 Arial, sans-serif; }
+  .bid-project-fields { gap: 1.5mm 8mm; }
+  .bid-project-field { padding-bottom: 5mm; border-color: #777; color: black; font-size: 9pt; }
+  .bid-example { margin-block: 2.5mm; border-color: #666; padding-inline-start: 2.5mm; }
+  .bid-example h2 { margin-bottom: .5mm; font-size: 10pt; }
+  .bid-example p { max-width: none; font-size: 9pt; }
+  .bid-criterion { width: 34%; }
+  .bid-table :is(th, td) {
+    height: 9mm;
+    padding: 1.25mm 2mm;
+    border: .6pt solid #666;
+    color: black;
+    background: white;
+    font: 9pt/1.15 Arial, sans-serif;
+  }
+  .bid-table thead th { height: 7mm; color: black; background: white; border-bottom: 1pt solid black; font-weight: bold; }
+  .bid-table tbody th { background: white; }
+  .bid-table tbody tr:last-child th { font-weight: bold; }
+  .bid-table tr, .bid-project, .bid-example, .bid-notes { break-inside: avoid; }
+  .bid-notes { margin-top: 2.5mm; }
+  .bid-notes div { min-height: 17mm; border: .6pt solid #666; }
+}

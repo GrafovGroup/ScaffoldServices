@@ -308,17 +308,28 @@ def package_quote_link(page, slug, text, city=None):
 
 
 SEARCH_TERMS = {
-    "glazing-bay": ("glass glazier display window", "verre vitrier vitrerie"),
-    "masonry-repointing": ("brick mortar bricklaying", "brique mortier maçonnerie"),
-    "sign-band": ("signage sign installer", "affichage enseigne signalisation"),
-    "window-sealant": ("caulking caulk window seals", "calfeutrage scellant fenêtres"),
-    "cladding-repair": ("siding panels exterior finish", "parement panneaux bardage"),
-    "stairwell-painting": ("stairs painter landing", "escalier peintre palier"),
-    "atrium-lighting": ("electrician light fixtures", "électricien éclairage luminaires"),
-    "lobby-ceiling": ("overhead ceiling tile", "plafond suspendu dalle hall"),
-    "acoustic-panels": ("auditorium sound panels", "auditorium panneaux acoustiques"),
-    "facade-platforms": ("connected exterior platforms", "plateformes reliées façade"),
-    "interior-tower": ("fixed indoor tower", "tour fixe intérieure"),
+    "glazing-bay": ("replace storefront glass display windows glaziers glazing",
+                    "remplacer changer une vitre vitrine vitriers vitrerie verre"),
+    "masonry-repointing": ("tuckpointing tuck pointing repointing brick repair bricks mortar joints bricklaying",
+                           "réparer un mur de briques rejointoyer refaire les joints réparation de maçonnerie mortier"),
+    "sign-band": ("exterior signage install replace storefront signs sign installer",
+                  "installer remplacer enseigne extérieure affichage commercial signalisation"),
+    "window-sealant": ("caulking recaulk recaulking caulk reseal resealing window seals",
+                       "calfeutrer calfeutrage calfeutreurs remplacer le scellant des fenêtres réfection des joints"),
+    "cladding-repair": ("replace repair damaged siding panels exterior finish",
+                        "réparation remplacer des panneaux de revêtement extérieur bardage"),
+    "stairwell-painting": ("repaint stairwell walls painters stairs staircase landing",
+                           "repeindre peinture murs cage escaliers peintres palier"),
+    "atrium-lighting": ("change changing replace light bulbs lightbulbs lamps lighting fixtures electricians",
+                        "changer remplacer ampoules lampes luminaires éclairage électriciens"),
+    "lobby-ceiling": ("replace overhead suspended drop ceiling tiles access hatch",
+                      "changer remplacer dalles plafond suspendu trappe de visite hall"),
+    "acoustic-panels": ("replace acoustic sound panels auditorium soundproofing",
+                        "installer remplacer panneaux acoustiques auditorium insonorisation"),
+    "facade-platforms": ("connected exterior platforms continuous scaffold bays",
+                         "plateformes reliées façade rangée de travées continues"),
+    "interior-tower": ("fixed indoor tower stationary scaffold platform",
+                       "tour fixe intérieure plateforme d’échafaudage stationnaire"),
 }
 
 
@@ -395,12 +406,13 @@ def render_catalogue(page):
 <nav class="scope-jump" aria-label="{t("Catalogue sections", "Sections du catalogue")}">{jump}</nav>
 <div class="scope-finder" hidden>
 <div><label for="scope-search">{t("Find a package", "Trouver un forfait")}</label>
-<input type="search" id="scope-search" placeholder="{t("Try glazing, caulking or lighting", "Vitrerie, calfeutrage ou éclairage")}" aria-controls="scope-results"></div>
+<input type="search" id="scope-search" placeholder="{t("Try brick repair or light bulbs", "Réparer des briques ou calfeutrer")}" aria-controls="scope-results"></div>
 <div><label for="scope-category">{t("Category", "Catégorie")}</label>
 <select id="scope-category" aria-controls="scope-results"><option value="">{t("All categories", "Toutes les catégories")}</option>
 {"".join(f'<option value="{key}">{name}</option>' for key, name, _ in groups)}</select></div>
 <div class="scope-feedback"><span role="status" aria-live="polite" id="scope-count"></span>
-<button type="button" id="scope-reset" hidden>{t("Clear filters", "Effacer les filtres")}</button></div></div>
+<button type="button" id="scope-reset" hidden>{t("Clear filters", "Effacer les filtres")}</button></div>
+<p id="scope-empty" hidden>{page.link("quote", t("Request a quote for another scaffold setup", "Demander une soumission pour une autre configuration d’échafaudage"), "textlink")}</p></div>
 {render_configuration_compare(page)}
 <div id="scope-results">
 {"".join(sections)}

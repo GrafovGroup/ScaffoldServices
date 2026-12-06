@@ -1,3 +1,5 @@
-const printChecklist = document.getElementById("visit-print");
-printChecklist.hidden = false;
-printChecklist.addEventListener("click", () => window.print());
+const printButton = document.querySelector("#visit-print, [data-print-sheet]");
+if (printButton) {
+  printButton.hidden = false;
+  printButton.addEventListener("click", () => window.print());
+}

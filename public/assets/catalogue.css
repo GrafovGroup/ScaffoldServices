@@ -41,6 +41,10 @@
   text-decoration: underline;
   cursor: pointer;
 }
+#scope-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+}
 @media (max-width: 40rem) {
   .scope-finder { grid-template-columns: minmax(0, 1fr); }
 }

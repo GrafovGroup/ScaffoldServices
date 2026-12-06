@@ -18,7 +18,7 @@ The build uses the Python standard library and self-hosted fonts. The private te
 ## Source
 
 - [site_data.py](site_data.py) holds the brand name, locale routes, page metadata, scope, descriptions and estimating answers.
-- [build.py](build.py) pre-renders 138 localized paths, including two printable site visit checklists, with language alternates and structured data. The release sitemap includes 132 indexable URLs and references to each page’s editorial images.
+- [build.py](build.py) pre-renders 140 localized paths, including printable site visit checklists and quote comparison worksheets in English and French. The release sitemap includes 134 indexable URLs and references to each page’s editorial images.
 - [geography.py](geography.py) maintains the Ontario and national enquiry guides. [city_content.py](city_content.py) assembles 44 bilingual guides covering all 45 Ontario directory entries. Kitchener and Waterloo share a guide that retains the selected municipality. Local project examples and municipal sources are grouped by [Durham](city_content_durham.py), [Halton](city_content_halton.py), [Peel and York](city_content_york_peel.py), [southwestern Ontario](city_content_southwest.py), [central and eastern Ontario](city_content_central_east.py), [Niagara](city_content_niagara.py) and [northern Ontario](city_content_north.py). [Coverage evidence](docs/COVERAGE.md) records the market definition and sources. [offerings.py](offerings.py) supplies the same package IDs to the catalogue, examples, quote form and receiver.
 - [quote_flow.py](quote_flow.py) renders the localized form. [preview.py](preview.py) provides a server-validated local test receiver.
 - The catalogue has 11 dedicated package pages in each language. Window perimeter sealant, low-rise cladding repair and high-wall acoustic panels are the latest trade-access scopes. Each package explains what to prepare and links to a quote with the service and package filled in.
@@ -38,6 +38,8 @@ node --check design/board.js
 ```
 
 The site tests check every editorial placement against its localized alt text, both WebP dimensions, duplicate image payloads and page-specific social previews. For the end-to-end journeys, use a local Playwright Chromium installation and run `node tests/quote-browser.cjs`. The script can use an existing Chrome binary via `CHROME_PATH`. Set `NODE_PATH` if Playwright is installed outside this repository. It starts a separate loopback server and tests with synthetic records. There is no project-specific lint configuration.
+
+Run `node tests/catalogue-browser.cjs` with the same Chrome settings to check English and French work descriptions, category filters, empty search results and browsing with JavaScript disabled.
 
 ## WHC release and quote delivery
 

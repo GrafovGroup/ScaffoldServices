@@ -123,6 +123,7 @@ def render_quote(lang, release_candidate=False):
               {unit}</div>
           </div>
         </details>
+        <p class="q-field"><a href="{ROUTES['worksheet'][french]}" target="_blank" rel="noopener">{t("Printable quote comparison worksheet (opens in a new tab)", "Grille de comparaison des soumissions à imprimer (s’ouvre dans un nouvel onglet)")}</a></p>
       </fieldset>
       <fieldset>
         <legend>{t("Contact details", "Vos coordonnées")}</legend>

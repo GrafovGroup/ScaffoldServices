@@ -246,7 +246,7 @@ class BilingualSite(unittest.TestCase):
             with self.subTest(route=route):
                 images = root.findall(".//main//img")
                 meta = {el.get("property"): el.get("content") for el in root.findall("head/meta[@property]")}
-                if key in {"checklist", "quote", "privacy", "404"}:
+                if key in {"checklist", "worksheet", "quote", "privacy", "404"}:
                     self.assertFalse(images)
                     self.assertEqual(meta["og:image"], DOMAIN + "/assets/brand/social.png")
                     continue
@@ -318,6 +318,28 @@ class BilingualSite(unittest.TestCase):
                     if key == "quote":
                         self.assertEqual(link.get("target"), "_blank")
                         self.assertIn("noopener", link.get("rel", "").split())
+
+    def test_buyer_resources_and_quote_form_link_to_localized_worksheet(self):
+        for index, worksheet in enumerate(ROUTES["worksheet"]):
+            with self.subTest(worksheet=worksheet):
+                guide = self.pages[ROUTES["buyers"][index]][2]
+                resources = guide.find(".//section[@aria-labelledby='buyer-resources']")
+                self.assertIsNotNone(resources.find(f".//a[@href='{worksheet}']"))
+                quote = self.pages[ROUTES["quote"][index]][2]
+                link = quote.find(f".//form[@id='quote-form']//a[@href='{worksheet}']")
+                self.assertIsNotNone(link)
+                self.assertEqual(link.get("target"), "_blank")
+                self.assertIn("noopener", link.get("rel", "").split())
+                sheet = self.pages[worksheet][2]
+                table = sheet.find(".//main//table")
+                supplier_headers = [header.text for header in table.findall("thead/tr/th[@scope='col']")][1:]
+                expected_headers = ["Fournisseur A", "Fournisseur B"] if index else ["Supplier A", "Supplier B"]
+                self.assertEqual(supplier_headers, expected_headers)
+                rows = table.findall("tbody/tr")
+                self.assertTrue(rows)
+                for row in rows:
+                    self.assertIsNotNone(row.find("th[@scope='row']"))
+                    self.assertEqual(len(row.findall("td")), 2)
 
     def test_catalogue_links_to_localized_package_pages_with_quote_context(self):
         for index, catalogue_route in enumerate(ROUTES["catalogue"]):

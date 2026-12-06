@@ -13,6 +13,7 @@ from city_content import CITY_PAGES, city_name
 from city_landing import render_city
 from site_data import BRAND, DOMAIN, FAQ, LANGUAGES, PAGES, PROCESS, QUOTE_EMAIL, RELEASE_PAGES, ROUTES, SERVICES
 from quote_flow import render_quote
+from quote_worksheet import render_quote_worksheet
 from site_checklist import render_checklist
 from geography import render_area, render_ontario
 from offerings import OFFERINGS, package_quote_url, render_catalogue, render_examples, render_package, render_related
@@ -249,6 +250,7 @@ class Page:
         resources = f'''<section class="frame reading" aria-labelledby="buyer-resources">
 <h2 id="buyer-resources">{t("Site planning resources", "Ressources pour préparer le chantier")}</h2>
 <p>{self.link("checklist", style="textlink")}<br>{t("Take this sheet on site to record the unloading route, entrances, working hours and views the estimator needs.", "Apportez cette fiche sur place pour noter le trajet de déchargement, les entrées, les heures de travail et les photos utiles à l’estimation.")}</p>
+<p>{self.link("worksheet", style="textlink")}<br>{t("Print the worksheet when you have two written quotes. Compare what each supplier includes, when extra charges apply and who arranges pickup.", "Imprimez la grille lorsque vous avez deux soumissions. Comparez ce que chaque fournisseur inclut, les frais supplémentaires possibles et qui organise la reprise du matériel.")}</p>
 <p>{self.link("catalogue", t("Installed scaffold options", "Options d’échafaudage avec montage"), "textlink")}<br>{t("Compare access for a single storefront bay, a longer façade or a work area inside the building.", "Comparez les options pour une seule vitrine, une longue façade ou une zone de travail à l’intérieur.")}</p>
 <p><a class="textlink" href="{ontario_guidance}">{t("Ontario construction hazards", "Dangers dans le secteur de la construction en Ontario")}</a><br>{t("Review the province’s guidance on falls from heights with the person coordinating safety on your Ontario project.", "Consultez les renseignements de la province sur les chutes de hauteur avec la personne responsable de la sécurité de votre chantier ontarien.")}</p>
 <p><a class="textlink" href="https://www.osha.gov/scaffolding" hreflang="en">{t("U.S. OSHA scaffolding overview", "Échafaudages aux États-Unis — OSHA (en anglais)")}</a><br>{t("For U.S. projects, OSHA lists scaffold hazards and links to the federal standards by industry.", "Pour les chantiers aux États-Unis, l’OSHA présente les dangers liés aux échafaudages et les normes fédérales par secteur.")}</p>
@@ -286,6 +288,8 @@ class Page:
             return render_quote(self.lang, self.release_candidate)
         if self.key == "checklist":
             return render_checklist(self)
+        if self.key == "worksheet":
+            return render_quote_worksheet(self)
         if self.key == "services":
             resources = (
                 self.link("catalogue", self.t("Compare access packages and equipment", "Comparer les forfaits d’accès et le matériel"), "textlink"),
@@ -321,7 +325,7 @@ class Page:
                    "logo": DOMAIN + "/assets/brand/crossbrace.png"}
             graph = [org]
             if self.key != "home":
-                parents = {"ontario": "area", "catalogue": "services", "checklist": "services", **dict.fromkeys(SERVICES, "services"), **dict.fromkeys(CITY_PAGES, "ontario")}
+                parents = {"ontario": "area", "catalogue": "services", "checklist": "services", "worksheet": "buyers", **dict.fromkeys(SERVICES, "services"), **dict.fromkeys(CITY_PAGES, "ontario")}
                 parents.update(dict.fromkeys(OFFERINGS, "catalogue"))
                 parts = [self.key]
                 while parts[0] in parents:
@@ -353,6 +357,8 @@ class Page:
             scoped_css = "home-selector.css"
         elif self.key == "checklist":
             scoped_css = "checklist.css"
+        elif self.key == "worksheet":
+            scoped_css = "quote-worksheet.css"
         elif self.key in (*SERVICES, "catalogue", "examples") or self.key in OFFERINGS:
             scoped_css = "offerings.css"
         if scoped_css:
