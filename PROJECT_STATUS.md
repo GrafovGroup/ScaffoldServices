@@ -1,6 +1,6 @@
 # Scaffold Services project status
 
-**6 December 2026 · Sitewide header preview.** The preview extends the homepage’s compact dark header, reverse wordmark and visible mobile quote action to all English and French routes. Services jumps to the two service choices on each homepage and opens the localized Services overview everywhere else. Projects and Service area use the same destinations throughout.
+**6 December 2026 · Sitewide dark header published on WHC.** All 136 English and French pages now share the homepage’s dark header, reverse wordmark and orange quote button. City, service and package pages carry the visitor’s selection into the localized quote form. Each stylesheet and script has a content-hashed filename so returning visitors receive the updated header despite WHC’s seven-day asset cache. WHC verified a private copy of the previous release files before publication. [English services](https://scaffoldservices.ca/services/) · [Services en français](https://scaffoldservices.ca/fr/services/) · [Published revision](https://github.com/GrafovGroup/ScaffoldServices/commit/602dc74a672f1c408b54cf0b21ee9d2b8c000171)
 
 **6 December 2026 · Service selector published on WHC.** Both homepages open with exterior and interior access choices. The compact dark header keeps the quote action visible on mobile. WHC installed the six changed files from revision `613d5a40f44b2505f0935c920f7ae0fd3d9740d9` after verifying a private backup. All 472 public resources matched the release build over HTTPS. [English homepage](https://scaffoldservices.ca/) · [French homepage](https://scaffoldservices.ca/fr/) · [Published revision](https://github.com/GrafovGroup/ScaffoldServices/commit/613d5a40f44b2505f0935c920f7ae0fd3d9740d9)
 
@@ -31,6 +31,8 @@ The current build has 67 regular page pairs and a pair of localized 404s, for 13
 Customers can request nine types of trade access and two installed equipment configurations. The new scopes serve window perimeter sealant, low-rise cladding repairs and high-wall acoustic panels. Each package has its own page in each language, with planning guidance, two practical questions and a quote link that carries the package and service. The forms preserve the city from a local project enquiry and support same-tab language switching. User-entered addresses and postal codes stay out of URLs. The private test flow supports project photos. The public form submits directly to Formspree and displays a receipt after the provider confirms acceptance. Dates and an exact height may be left open.
 
 ## Current build checks
+
+Public HTTPS checks matched all 479 files to the sitewide header release and confirmed both localized 404 responses. Chromium passed 48 mobile journeys across the two languages at 320 and 390 CSS pixels, covering new and returning visitors. The quote button stayed visible and tappable after scrolling and with the menu open. City and package selections reached the matching form, and activating the header on an open form preserved the edited draft.
 
 On December 6, live Chromium checks covered both homepages at 320, 360, 390, 768 and 1440 CSS pixels. The quote button remained visible and unobstructed at the top, midpoint and bottom of the page, including with the mobile menu open. Sixteen emulated touchscreen taps and two desktop clicks reached the correct localized quote forms over HTTPS.
 
