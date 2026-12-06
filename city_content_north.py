@@ -16,7 +16,9 @@ NORTHERN_GUIDES = {
         "city_fr": "Grand Sudbury",
         "slug_fr": "grand-sudbury",
         "in_city_fr": "dans le Grand Sudbury",
-        "title": ("Commercial scaffolding in Greater Sudbury", "Échafaudages commerciaux dans le Grand Sudbury"),
+        "title": ("Commercial Scaffold Rental & Installation in Greater Sudbury",
+                  "Location d’échafaudages commerciaux avec montage dans le Grand Sudbury"),
+        "compact_french_heading": True,
         "description": (
             "Plan scaffold access for an overhead repair in a Lively workshop or gable repointing in Capreol. Request a Greater Sudbury quote for your site.",
             "Prévoyez l’accès à un atelier de Lively ou à un pignon à rejointoyer à Capreol. Demandez une soumission d’échafaudage dans le Grand Sudbury.",
@@ -60,7 +62,9 @@ NORTHERN_GUIDES = {
     },
     "thunder-bay": {
         "city": "Thunder Bay",
-        "title": ("Commercial scaffolding in Thunder Bay", "Échafaudages commerciaux à Thunder Bay"),
+        "title": ("Commercial Scaffold Rental & Installation in Thunder Bay",
+                  "Location d’échafaudages commerciaux avec montage à Thunder Bay"),
+        "compact_french_heading": True,
         "description": (
             "Plan access for painted lettering on a Westfort wall or a projector in a Bay and Algoma screening room. Request a Thunder Bay scaffold quote.",
             "Planifiez l’accès à un lettrage mural à Westfort ou à un projecteur dans le quartier de Bay et Algoma. Demandez une soumission à Thunder Bay.",
