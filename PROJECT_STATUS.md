@@ -44,9 +44,9 @@ The release build’s sitemap includes 132 indexable URLs with language alternat
 
 ## Search engine verification
 
-Google verified the domain property `scaffoldservices.ca` on December 6, 2026, using a TXT record in the authoritative WHC DNS zone. Search Console marked the bilingual sitemap **Success**, recorded December 6 as the last read date, and reported 130 discovered pages. Keep the verification TXT record in place. [Google sitemap report](https://search.google.com/search-console/sitemaps?resource_id=sc-domain%3Ascaffoldservices.ca) · [Public sitemap](https://scaffoldservices.ca/sitemap.xml)
+Google verified the domain property `scaffoldservices.ca` on December 6, 2026, using a TXT record in the authoritative WHC DNS zone. After resubmission, Search Console reported **Success**, a December 6 read date and 132 discovered pages, including the two new checklists. Google also confirmed individual indexing requests for both checklist URLs and added them to its crawl queue. Keep the verification TXT record in place. [Google sitemap report](https://search.google.com/search-console/sitemaps?resource_id=sc-domain%3Ascaffoldservices.ca) · [Public sitemap](https://scaffoldservices.ca/sitemap.xml)
 
-Bing verified the HTTPS site on December 6 using its CNAME in the same WHC zone. Webmaster Tools accepted the sitemap and displayed **Processing**, with one known sitemap, zero errors and zero warnings at submission. Keep the Bing verification CNAME in place. The [Bing verification file](public/BingSiteAuth.xml) is also included in the release so it remains available after deployments. [Bing sitemap report](https://www.bing.com/webmasters/sitemaps?siteUrl=https%3A%2F%2Fscaffoldservices.ca%2F)
+Bing verified the HTTPS site on December 6 using its CNAME in the same WHC zone. Webmaster Tools processed the resubmitted sitemap and reported **Success** with 132 discovered URLs on December 6. IndexNow also returned HTTP 200 for the 132 updated URLs. Keep the verification CNAME and the repository’s Bing verification file in place. [Bing sitemap report](https://www.bing.com/webmasters/sitemaps?siteUrl=https%3A%2F%2Fscaffoldservices.ca%2F) · [Bing verification file](public/BingSiteAuth.xml)
 
 ## Earlier verification checkpoints
 
