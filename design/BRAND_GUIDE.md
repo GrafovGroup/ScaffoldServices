@@ -30,7 +30,7 @@ At the 136 CSS px mobile header width, the emblem and stacked words are each abo
 | Ground | `#EFEFEC` | Light page ground and reverse lettering |
 | Construction orange | `#FF5A1F` | Crossbrace emblem and accent |
 
-Set menus in **Barlow Semi Condensed 600**, headings in **Barlow Semi Condensed 700**, and running text and form fields in **Barlow**. Self-host the Latin webfonts for both languages and keep the Crossbrace wordmark as outlined artwork. [Font files and licences](../public/assets/fonts/)
+Set the main headings in **Zalando Sans Expanded 900**. Use **Inter** for menus, running text and form fields. Self-host the Latin webfonts for both languages and keep the Crossbrace wordmark as outlined artwork. [Font files and licences](../public/assets/fonts/)
 
 Earlier lettering studies paired the emblem with three other typefaces. [Barlow Semi Condensed](logos/type-options/barlow-semi-condensed.svg) · [Archivo Black](logos/type-options/archivo-black.svg) · [Space Mono](logos/type-options/space-mono.svg)
 

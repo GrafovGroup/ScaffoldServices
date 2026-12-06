@@ -14,7 +14,8 @@
 }
 .bid-paper h2, .bid-table caption {
   margin: 0 0 .85rem;
-  font: 700 clamp(1.1rem, 2.3vw, 1.6rem)/1.2 var(--heading);
+  font: 800 clamp(1.1rem, 2.3vw, 1.6rem)/1.2 var(--body);
+  letter-spacing: -.025em;
   text-align: left;
   text-transform: none;
 }
@@ -39,8 +40,8 @@
   vertical-align: middle;
 }
 .bid-table thead th { background: var(--ink); color: white; }
-.bid-table tbody th { background: #f2f2ee; font-weight: 400; }
-.bid-table tbody tr:last-child th { font-weight: 700; }
+.bid-table tbody th { background: #f2f2ee; font-weight: 500; }
+.bid-table tbody tr:last-child th { font-weight: 750; }
 .bid-notes { margin-top: 1.5rem; }
 .bid-notes div { min-height: 4.25rem; border: 1px solid #94948d; }
 @media screen and (max-width: 35rem) {

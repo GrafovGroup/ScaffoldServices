@@ -8,7 +8,7 @@
 
 **5 December 2026 · Published on WHC.** Release `594c2ff06f6a313add0cd596a45eb899ca935aa6` adds 22 localized package pages and distinct English and French editorial scenes. All 470 public resources matched the tested build over HTTPS. [Public site](https://scaffoldservices.ca/) · [Git revision](https://github.com/GrafovGroup/ScaffoldServices/commit/594c2ff06f6a313add0cd596a45eb899ca935aa6)
 
-The owner selected **Russo One** for the two-line Scaffold Services wordmark on 6 December 2026. The English and French previews align the original orange Crossbrace emblem to the full height of the lettering. Menus and headings use self-hosted Barlow Semi Condensed, with Barlow for running text. [Brand guide and sizing rules](design/BRAND_GUIDE.md)
+The owner selected **Russo One** for the two-line Scaffold Services wordmark on 6 December 2026. The English and French previews align the original orange Crossbrace emblem to the full height of the lettering. The site uses self-hosted Zalando Sans Expanded for its main headings and Inter for navigation and running text. [Brand guide and sizing rules](design/BRAND_GUIDE.md)
 
 ## Scope and evidence
 

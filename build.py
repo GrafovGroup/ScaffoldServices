@@ -390,7 +390,7 @@ class Page:
 <title>{title}</title><meta name="description" content="{desc}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:locale" content="{LANGUAGES[self.lang].replace('-','_')}"><meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{DOMAIN}{image}"><meta property="og:image:width" content="{width}"><meta property="og:image:height" content="{height}"><meta property="og:image:alt" content="{escape(alt, quote=True)}">{meta}
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{asset_url('site.css')}">{scoped_css}<link rel="preload" href="/assets/fonts/barlow-semi-condensed-700.woff2" as="font" type="font/woff2" crossorigin><script src="{asset_url('site.js')}" defer></script></head>
+<link rel="stylesheet" href="{asset_url('site.css')}">{scoped_css}<link rel="preload" href="/assets/fonts/zalando-sans-expanded-900.woff2" as="font" type="font/woff2" crossorigin><script src="{asset_url('site.js')}" defer></script></head>
 <body>{self.header()}<main id="main" tabindex="-1">{crumb}{content}</main>{self.footer()}</body></html>'''
 
 

@@ -92,7 +92,7 @@
   margin: 0 0 .2rem;
   font-family: var(--heading);
   font-size: clamp(1.15rem, 1.85vw, 1.6rem);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.1;
   text-transform: uppercase;
 }

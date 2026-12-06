@@ -54,7 +54,6 @@
 }
 .configuration-compare > summary {
   padding: 1rem .15rem;
-  font-family: var(--heading);
   font-weight: 700;
   cursor: pointer;
 }
