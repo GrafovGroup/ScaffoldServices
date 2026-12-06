@@ -11,7 +11,9 @@ WELLAND_PERMITS = "https://www.welland.ca/for-wellanders/permits-and-licences/ro
 NIAGARA_GUIDES = {
     "st-catharines": {
         "city": "St. Catharines",
-        "title": ("Commercial scaffolding in St. Catharines", "Échafaudages commerciaux à St. Catharines"),
+        "title": ("Commercial Scaffold Rental & Installation in St. Catharines",
+                  "Location d’échafaudages commerciaux avec montage à St. Catharines"),
+        "compact_french_heading": True,
         "description": (
             "Scope scaffold access for exterior shutters in Port Dalhousie or a theatre screen in downtown St. Catharines. Request a quote with your project details.",
             "Planifiez l’accès aux volets d’un commerce à Port Dalhousie ou à un écran de salle de spectacle au centre-ville de St. Catharines. Demandez une soumission.",
@@ -65,7 +67,9 @@ NIAGARA_GUIDES = {
     },
     "niagara-falls": {
         "city": "Niagara Falls",
-        "title": ("Commercial scaffolding in Niagara Falls", "Échafaudages commerciaux à Niagara Falls"),
+        "title": ("Commercial Scaffold Rental & Installation in Niagara Falls",
+                  "Location d’échafaudages commerciaux avec montage à Niagara Falls"),
+        "compact_french_heading": True,
         "description": (
             "Plan access for a Fallsview ballroom repair or exterior trim on a Lundy’s Lane motel. Request a Niagara Falls scaffold quote around guest bookings.",
             "Prévoyez l’accès à une salle de réception à Fallsview ou à une façade de motel sur Lundy’s Lane. Demandez une soumission à Niagara Falls.",
