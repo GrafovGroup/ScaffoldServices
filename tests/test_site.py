@@ -340,6 +340,28 @@ class BilingualSite(unittest.TestCase):
                         [parse_qs(url.query) for url in quote_links if url.path == ROUTES["quote"][index]],
                     )
 
+    def test_catalogue_categories_and_comparison_work_as_static_links(self):
+        for index, route in enumerate(ROUTES["catalogue"]):
+            with self.subTest(route=route):
+                root = self.pages[route][2]
+                groups = root.findall(".//*[@id='scope-results']/section")
+                self.assertEqual({group.get("id") for group in groups}, {"exterior", "interior", "equipment"})
+                for group in groups:
+                    category = group.get("id")
+                    self.assertIsNotNone(root.find(f".//nav/a[@href='#{category}']"))
+                    expected = [slug for slug, offer in OFFERINGS.items()
+                                if ("equipment" if offer.get("equipment") else offer["service"]) == category]
+                    self.assertCountEqual([card.get("id") for card in group.findall(".//article")], expected)
+                comparison = root.find(".//details[@id='compare-configurations']")
+                self.assertIsNotNone(comparison)
+                links = [urlsplit(a.get("href")) for a in comparison.findall(".//a[@href]")]
+                configurations = [slug for slug, offer in OFFERINGS.items() if offer.get("equipment")]
+                self.assertCountEqual([link.path for link in links if link.path != ROUTES["quote"][index]],
+                                      [ROUTES[slug][index] for slug in configurations])
+                self.assertCountEqual([parse_qs(link.query) for link in links if link.path == ROUTES["quote"][index]],
+                                      [{"service": [OFFERINGS[slug]["service"]], "package": [slug]}
+                                       for slug in configurations])
+
     def test_city_guides_cover_major_markets_in_both_languages(self):
         # Named centres of all 41 Statistics Canada CMAs, all provincial and
         # territorial capitals, and larger municipalities within those metros.
@@ -407,6 +429,7 @@ class BilingualSite(unittest.TestCase):
 
     def test_ontario_city_pages_and_example_quote_links(self):
         example_sets = set()
+        expected_backlinks = {}
         for slug, cities in GUIDE_CITIES.items():
             for index in range(2):
                 route = guide_path(slug, index)
@@ -447,6 +470,15 @@ class BilingualSite(unittest.TestCase):
                         package_link, = [href for href in quote_urls if href.path == ROUTES[package][index]]
                         self.assertEqual(package_link.query, "")
                         self.assertEqual(package_link.fragment, direct.fragment)
+                        anchor = example.get("id")
+                        self.assertTrue(anchor, "Each city example needs a destination for package links.")
+                        expected_backlinks.setdefault(package_link.path, []).append(f"{route}#{anchor}")
+        for slug in OFFERINGS:
+            for route in ROUTES[slug]:
+                with self.subTest(package_page=route):
+                    root = self.pages[route][2]
+                    links = root.findall(".//section[@class='frame package-examples']//a[@href]")
+                    self.assertCountEqual([a.get("href") for a in links], expected_backlinks.get(route, []))
 
     def test_release_candidate_sitemap_and_robots_match_the_public_content(self):
         # Exercise the release target alongside the default preview without

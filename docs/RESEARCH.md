@@ -96,6 +96,22 @@ Our starting state for the following opportunities was the parked page and brief
 
 **Evaluation after an authorized launch.** Have the operator count received enquiries, identify in-scope jobs and record which progress to a written quote. If measurement is approved, compare non-identifying form starts, completions and validation/drop-off by locale and service. With separately authorized search-console access review query/page impressions and clicks for the two jobs. Compare equivalent periods and report small samples plainly. Do not collect contact information, photo names or open-ended project text in measurement. No baseline, search gain, index submission or live delivery was established by this research.
 
+## North American supplier and safety references, 6 December 2026
+
+The bilingual access catalogue serves buyers arranging delivery, installation and removal. Its eleven entries cover nine trade jobs and two installed configurations. The table records the feature observed at each reference and how it informed the site.
+
+| Reference | What a visitor can do there | What we implemented |
+| --- | --- | --- |
+| [Layher North America](https://layherna.com/) | Browse by application or by scaffold system. | Filter by exterior work, interior work or equipment configuration. Searching a trade term such as “caulking” reaches the applicable package. |
+| [Scaffold USA](https://www.scaffoldusa.com/) | Search products, browse equipment categories and visit a project portfolio. | Search names, job descriptions and common trade terms in the current language. From a package, follow links to Ontario project-planning examples for that job. |
+| [USA Scaffolding](https://usascaffolding.com/) | Compare product options and consult a catalogue and other resources. | Compare linked façade platforms and a fixed interior tower by work area, measurements and delivery access. Each option opens a quote with the configuration and service selected. |
+| [Coronet Scaffolding](https://scaffolding.com/) | Navigate product families and project solutions, or open a downloadable catalogue. | Place installed configuration choices alongside trade packages. The buyer guide links to the catalogue and the printable site visit checklist. |
+| [Scafom-rux North America](https://www.scafom-rux-northamerica.com/en/home) | Explore equipment solutions and find supporting information in a downloads section. | Bring the planning checklist, installed options and official safety references together in both versions of the buyer guide. |
+| [Upright Scaffold USA](https://www.uprightscaffoldusa.com/) | Explore scaffold applications by work environment and industry, including commercial maintenance. | Link each package that has a matching Ontario scenario to the specific example in the local guide. Distinguish a fixed indoor work position from a run of exterior frontage in the comparison. |
+| [U.S. OSHA](https://www.osha.gov/scaffolding) | Find scaffolding hazard guidance, applicable U.S. standards and further resources from one overview. | Identify the jurisdiction beside each safety link. Ontario buyers get the province’s construction hazard guidance in their language. The OSHA overview is labeled as a U.S. reference. |
+
+The catalogue and scenario links are present in the initial HTML. JavaScript adds filtering and a result count. The comparison, printable checklist links and package-specific quote URLs also work as ordinary links or native HTML controls.
+
 ## Preview verification, 5 December 2026
 
 The starting domain showed a sale listing. The local build now contains nine core pages in each language and two localized missing-page templates. The public domain was outside this build’s release scope.

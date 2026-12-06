@@ -17,14 +17,14 @@ def render_city(page):
     if municipalities:
         context = f' data-city-options="{escape(" ".join(municipalities))}"'
     examples = []
-    for example in guide["examples"]:
+    for number, example in enumerate(guide["examples"], start=1):
         slug = example["package"]
         project_city = example.get("city", page.key)
         if project_city != page.key and project_city not in municipalities:
             raise ValueError(f"Unknown example municipality {project_city} in {page.key}")
         details = page.link(slug, OFFERINGS[slug]["name"][i], "textlink", "#" + urlencode({"city": project_city}))
         quote = package_quote_link(page, slug, t("Request a similar setup", "Demander une configuration semblable"), city=project_city)
-        examples.append(f'''<article>
+        examples.append(f'''<article id="project-{number}">
 <h3>{escape(example["title"][i])}</h3><p>{escape(example["body"][i])}</p><div class="city-example-links">{details}{quote}</div></article>''')
     checklist = ''.join(f'<li>{escape(item[i])}</li>' for item in guide["checklist"])
     resources = []

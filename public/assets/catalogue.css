@@ -1,0 +1,84 @@
+.catalogue-start { margin-top: 1.3rem; }
+.scope-catalogue [hidden] { display: none; }
+.scope-finder {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 1rem clamp(1rem, 4vw, 3rem);
+  border-block: 1px solid var(--ink);
+  padding: clamp(1.2rem, 3vw, 2rem) 0 1rem;
+}
+.scope-finder label {
+  display: block;
+  margin-bottom: .4rem;
+  font-weight: 700;
+}
+.scope-finder :is(input, select) {
+  width: 100%;
+  min-height: 3rem;
+  padding: .6rem .75rem;
+  border: 1px solid #777770;
+  border-radius: .2rem;
+  font: inherit;
+  color: var(--ink);
+  background-color: var(--white);
+}
+.scope-feedback {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  color: var(--sub);
+}
+.scope-feedback button {
+  min-height: 2.75rem;
+  border: 0;
+  padding: .3rem;
+  background: transparent;
+  font: inherit;
+  color: var(--ink);
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media (max-width: 40rem) {
+  .scope-finder { grid-template-columns: minmax(0, 1fr); }
+}
+.configuration-compare {
+  padding-block: .2rem;
+  border-bottom: 1px solid var(--ink);
+}
+.configuration-compare > summary {
+  padding: 1rem .15rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.configuration-compare > summary::marker { color: var(--rust); }
+.configuration-compare > summary h2 {
+  display: inline;
+  font: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.configuration-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding-bottom: 1rem;
+}
+.configuration-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--white);
+}
+.configuration-option h3 { font-size: clamp(1.1rem, 2vw, 1.5rem); }
+.configuration-option dl { margin: .25rem 0 1.3rem; }
+.configuration-option dl > div { margin-top: 1rem; }
+.configuration-option dt { font-weight: 700; }
+.configuration-option dd { margin: .25rem 0 0; color: var(--sub); }
+.configuration-option > a { margin-top: auto; }
+@media (max-width: 40rem) {
+  .configuration-columns { grid-template-columns: minmax(0, 1fr); }
+}

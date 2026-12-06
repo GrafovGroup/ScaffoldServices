@@ -2,7 +2,8 @@
 from html import escape
 from urllib.parse import urlencode
 
-from city_content import CITY_PAGES, quote_city_locations
+from assets import asset_url
+from city_content import CITY_PAGES, city_name, quote_city_locations
 
 
 # Stable keys are used in quote links, the form and the private receiver.
@@ -306,12 +307,65 @@ def package_quote_link(page, slug, text, city=None):
             f'class="textlink" aria-label="{label}">{escape(text)}</a>')
 
 
+SEARCH_TERMS = {
+    "glazing-bay": ("glass glazier display window", "verre vitrier vitrerie"),
+    "masonry-repointing": ("brick mortar bricklaying", "brique mortier maçonnerie"),
+    "sign-band": ("signage sign installer", "affichage enseigne signalisation"),
+    "window-sealant": ("caulking caulk window seals", "calfeutrage scellant fenêtres"),
+    "cladding-repair": ("siding panels exterior finish", "parement panneaux bardage"),
+    "stairwell-painting": ("stairs painter landing", "escalier peintre palier"),
+    "atrium-lighting": ("electrician light fixtures", "électricien éclairage luminaires"),
+    "lobby-ceiling": ("overhead ceiling tile", "plafond suspendu dalle hall"),
+    "acoustic-panels": ("auditorium sound panels", "auditorium panneaux acoustiques"),
+    "facade-platforms": ("connected exterior platforms", "plateformes reliées façade"),
+    "interior-tower": ("fixed indoor tower", "tour fixe intérieure"),
+}
+
+
 def _entry(page, slug, offering):
     title = offering["name"][page.i]
     quote = package_quote_link(page, slug, page.t("Request this scope", "Demander une soumission"))
-    return f"""<article class="scope-option" id="{slug}">
+    keywords = escape(SEARCH_TERMS.get(slug, ("", ""))[page.i], quote=True)
+    return f"""<article class="scope-option" id="{slug}" data-search-terms="{keywords}">
 <h3>{page.link(slug, title)}</h3><p>{offering["scope"][page.i]}</p>
 {quote}</article>"""
+
+
+def render_configuration_compare(page):
+    t = page.t
+    exterior, interior = "facade-platforms", "interior-tower"
+    columns = []
+    settings = (
+        (exterior,
+         t("Access along a row of storefront windows or several sections of masonry.",
+           "Travaux le long d’une rangée de vitrines ou de plusieurs sections de maçonnerie."),
+         t("Distance from the first work point to the last, approximate work height, and any gaps or corners.",
+           "Distance entre le premier et le dernier point de travail, hauteur approximative et présence d’interruptions ou d’angles."),
+         t("Show the unloading point, entrances along the frontage and the hours each must stay open.",
+           "Indiquez le point de déchargement, les entrées le long de la façade et les heures où chacune doit rester ouverte."),
+         t("Request façade platforms", "Demander des plateformes en façade")),
+        (interior,
+         t("A fixed work position below an overhead fixture or a group of high wall panels.",
+           "Poste de travail fixe sous un luminaire ou devant un groupe de panneaux muraux en hauteur."),
+         t("Approximate work height, clear floor space below the task and the narrowest door on the route.",
+           "Hauteur de travail approximative, espace libre au sol et largeur de la porte la plus étroite sur le trajet."),
+         t("Trace the route from the delivery entrance. Note tight turns, freight elevator bookings and occupied areas.",
+           "Décrivez le trajet depuis l’entrée de livraison, les virages serrés, les réservations du monte-charge et les zones occupées."),
+         t("Request an interior tower", "Demander une tour intérieure")),
+    )
+    for slug, setting, measurements, delivery, quote_label in settings:
+        details = (
+            (t("Work area", "Zone de travail"), setting),
+            (t("What to measure", "Mesures à prendre"), measurements),
+            (t("Delivery and access", "Livraison et accès"), delivery),
+        )
+        rows = "".join(f"<div><dt>{label}</dt><dd>{body}</dd></div>" for label, body in details)
+        columns.append(f'''<article class="configuration-option">
+<h3>{page.link(slug, style="textlink")}</h3><dl>{rows}</dl>
+{package_quote_link(page, slug, quote_label)}</article>''')
+    return f'''<details id="compare-configurations" class="configuration-compare">
+<summary><h2>{t("Compare installed configurations", "Comparer les configurations avec montage")}</h2></summary>
+<div class="configuration-columns">{"".join(columns)}</div></details>'''
 
 
 def render_catalogue(page):
@@ -335,13 +389,25 @@ def render_catalogue(page):
                 cards.append(_entry(page, slug, offering))
         sections.append(f"""<section class="scope-group" id="{key}"><h2>{title}</h2><p>{description}</p>
 <div class="scope-options">{"".join(cards)}</div></section>""")
-    return f"""<section class="frame planning-intro"><div>{page.intro()}</div>{page.photo("overview", hero=True)}</section>
-<div class="frame scope-catalogue">
+    return f"""<section class="frame planning-intro"><div>{page.intro()}
+<a class="button primary catalogue-start" href="#packages">{t("Find an access package", "Trouver un forfait d’accès")}</a></div>{page.photo("overview", hero=True)}</section>
+<div class="frame scope-catalogue" id="packages" data-catalogue>
 <nav class="scope-jump" aria-label="{t("Catalogue sections", "Sections du catalogue")}">{jump}</nav>
+<div class="scope-finder" hidden>
+<div><label for="scope-search">{t("Find a package", "Trouver un forfait")}</label>
+<input type="search" id="scope-search" placeholder="{t("Try glazing, caulking or lighting", "Vitrerie, calfeutrage ou éclairage")}" aria-controls="scope-results"></div>
+<div><label for="scope-category">{t("Category", "Catégorie")}</label>
+<select id="scope-category" aria-controls="scope-results"><option value="">{t("All categories", "Toutes les catégories")}</option>
+{"".join(f'<option value="{key}">{name}</option>' for key, name, _ in groups)}</select></div>
+<div class="scope-feedback"><span role="status" aria-live="polite" id="scope-count"></span>
+<button type="button" id="scope-reset" hidden>{t("Clear filters", "Effacer les filtres")}</button></div></div>
+{render_configuration_compare(page)}
+<div id="scope-results">
 {"".join(sections)}
+</div>
 <div class="service-resources">{page.link("examples", t("See project examples", "Voir les exemples de projets"), "textlink")}
 {page.link("checklist", style="textlink")}</div>
-</div>"""
+</div><script src="{asset_url('catalogue.js')}" defer></script>"""
 
 
 def render_related(page, service):
@@ -370,9 +436,33 @@ def render_package(page):
 {page.link("checklist", style="textlink")}</div></section>
 <section class="faq"><div class="frame faq-inner"><h2>{t("Planning questions", "Questions de planification")}</h2>
 <div>{questions}</div></div></section>
+{package_city_examples(page)}
 <nav class="frame package-nav" aria-label="{t("Related scaffold services", "Services d’échafaudage connexes")}">
 {page.link(offering["service"], style="textlink")}
 {page.link("catalogue", t("Compare all access packages", "Comparer tous les forfaits"), "textlink")}</nav>"""
+
+
+def package_city_examples(page):
+    examples = []
+    for key, guide in CITY_PAGES.items():
+        for number, example in enumerate(guide["examples"], start=1):
+            if example["package"] == page.key:
+                town = city_name(guide, page.lang)
+                if "city" in example:
+                    town = example["city"].capitalize()
+                label = f'{town} · {example["title"][page.i]}'
+                examples.append((town, page.link(key, label, "textlink", f"#project-{number}")))
+    if not examples:
+        return ""
+    items = [f"<li>{link}</li>" for _, link in sorted(examples)]
+    more = ""
+    if len(items) > 3:
+        count = len(items) - 3
+        summary = (page.t("Show one more example", "Voir un autre exemple") if count == 1 else
+                   page.t(f"Show {count} more examples", f"Voir les {count} autres exemples"))
+        more = f'<details><summary>{summary}</summary><ul>{"".join(items[3:])}</ul></details>'
+    return f'''<section class="frame package-examples"><h2>{page.t("Ontario planning examples", "Exemples de planification en Ontario")}</h2>
+<ul>{"".join(items[:3])}</ul>{more}</section>'''
 
 
 def render_examples(page):

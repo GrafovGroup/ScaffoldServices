@@ -243,7 +243,17 @@ class Page:
               self.t("List floor finishes, door clearances and any after-hours access request. Confirm who can admit the crew.","Précisez les revêtements de sol, la largeur libre des portes et les besoins en dehors des heures d’ouverture. Indiquez qui accueillera l’équipe."),
               self.t("Tell us if the work dates or sequence change before dismantling so we can review the schedule together.","Avisez-nous d’un changement de dates ou de séquence avant le démontage pour que nous puissions réviser le calendrier avec vous.")])]
         cards = ''.join('<article><h2>'+h+'</h2><ul>'+''.join('<li>'+b+'</li>' for b in items)+'</ul></article>' for h,items in groups)
-        return self.planning_intro(self.link("checklist", style="textlink"))+f'<div class="frame text-grid buyers-grid">{cards}</div>'+self.cta()
+        t = self.t
+        ontario_guidance = t("https://www.ontario.ca/page/hazards-construction-sector",
+                             "https://www.ontario.ca/fr/page/dangers-dans-le-secteur-de-la-construction")
+        resources = f'''<section class="frame reading" aria-labelledby="buyer-resources">
+<h2 id="buyer-resources">{t("Site planning resources", "Ressources pour préparer le chantier")}</h2>
+<p>{self.link("checklist", style="textlink")}<br>{t("Take this sheet on site to record the unloading route, entrances, working hours and views the estimator needs.", "Apportez cette fiche sur place pour noter le trajet de déchargement, les entrées, les heures de travail et les photos utiles à l’estimation.")}</p>
+<p>{self.link("catalogue", t("Installed scaffold options", "Options d’échafaudage avec montage"), "textlink")}<br>{t("Compare access for a single storefront bay, a longer façade or a work area inside the building.", "Comparez les options pour une seule vitrine, une longue façade ou une zone de travail à l’intérieur.")}</p>
+<p><a class="textlink" href="{ontario_guidance}">{t("Ontario construction hazards", "Dangers dans le secteur de la construction en Ontario")}</a><br>{t("Review the province’s guidance on falls from heights with the person coordinating safety on your Ontario project.", "Consultez les renseignements de la province sur les chutes de hauteur avec la personne responsable de la sécurité de votre chantier ontarien.")}</p>
+<p><a class="textlink" href="https://www.osha.gov/scaffolding" hreflang="en">{t("U.S. OSHA scaffolding overview", "Échafaudages aux États-Unis — OSHA (en anglais)")}</a><br>{t("For U.S. projects, OSHA lists scaffold hazards and links to the federal standards by industry.", "Pour les chantiers aux États-Unis, l’OSHA présente les dangers liés aux échafaudages et les normes fédérales par secteur.")}</p>
+</section>'''
+        return self.planning_intro()+f'<div class="frame text-grid buyers-grid">{cards}</div>'+resources+self.cta()
 
     def privacy(self):
         if self.release_candidate:
@@ -347,6 +357,8 @@ class Page:
             scoped_css = "offerings.css"
         if scoped_css:
             scoped_css = f'<link rel="stylesheet" href="{asset_url(scoped_css)}">'
+        if self.key == "catalogue":
+            scoped_css += f'<link rel="stylesheet" href="{asset_url("catalogue.css")}">'
         robots = "index,follow" if self.release_candidate and self.key not in SEARCH_EXCLUDED else "noindex,nofollow"
         referrer = "strict-origin-when-cross-origin" if self.release_candidate and self.key == "quote" else "no-referrer"
         return f'''<!doctype html>

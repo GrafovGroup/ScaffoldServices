@@ -203,6 +203,14 @@
   margin-top: 1rem;
 }
 
+.package-examples { padding-bottom: clamp(2rem, 4vw, 4rem); }
+.package-examples h2 { font-size: clamp(1.45rem, 2.65vw, 2.15rem); }
+.package-examples ul { list-style: none; padding: 0; margin: 1rem 0 0; }
+.package-examples li { border-top: 1px solid var(--line); }
+.package-examples li a { padding-block: .8rem; }
+.package-examples summary { padding-block: 1rem; font-weight: 700; cursor: pointer; }
+.package-examples summary::marker { color: var(--rust); }
+
 .package-nav {
   display: flex;
   flex-wrap: wrap;
